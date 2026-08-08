@@ -1,0 +1,226 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Phân quyền Người dùng (users)
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && (
+        request.auth.uid == userId ||
+        request.auth.token.email == "nguyendinhtri1987@gmail.com" ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ["owner", "it_staff"]
+      );
+      allow delete: if request.auth != null && (
+        request.auth.token.email == "nguyendinhtri1987@gmail.com" ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ["owner", "it_staff"]
+      );
+    }
+
+    // 2. Phòng ban (departments)
+    // Cho phép đọc công khai (để khách vãng lai chọn phòng ban khi đăng ký thủ công)
+    match /departments/{departmentId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // 3. Công việc (tasks) & Bình luận (comments)
+    match /tasks/{taskId} {
+      allow read, write: if request.auth != null;
+      
+      match /comments/{commentId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+
+    // 3.5 Quản lý Dự án & Wiki (Redmine-style)
+    match /projects/{projectId} {
+      allow read, write: if request.auth != null;
+      
+      match /wikis/{wikiId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+
+    // 4. Quản lý Tài sản (assets)
+    match /assets/{assetId} {
+      allow read, write: if request.auth != null;
+    }
+    match /assetCategories/{catId} {
+      allow read, write: if request.auth != null;
+    }
+    match /presetAssets/{presetId} {
+      allow read, write: if request.auth != null;
+    }
+    match /assetMovements/{movId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // 5. Thông báo (notifications)
+    match /notifications/{notifId} {
+      allow read, update, delete: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid);
+      allow create: if request.auth != null;
+    }
+
+    // 5.5 Kiểm kê (inventories)
+    match /inventories/{inventoryId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // 6. Lịch làm việc (workPlans)
+    match /workPlans/{planId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.email == "nguyendinhtri1987@gmail.com" ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ["owner", "it_staff"]
+      );
+    }
+
+    // 7. Danh mục lịch làm việc (workPlanCategories)
+    match /workPlanCategories/{catId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && (
+        request.auth.token.email == "nguyendinhtri1987@gmail.com" ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ["owner", "it_staff"]
+      );
+    }
+
+    // 8. Chat nội bộ (chatRooms & messages)
+    match /chatRooms/{roomId} {
+      allow read, write: if request.auth != null;
+      
+      match /messages/{messageId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+
+    // 9. Quản lý Mua hàng & Đối tác (purchasing)
+    match /purchasingSuppliers/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /purchasingProposals/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /purchasingPOs/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /purchasingPayments/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /purchasingContracts/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /purchasingCategories/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /purchasingBudgets/{id} {
+      allow read, write: if request.auth != null;
+    }
+
+    // 10. Quản lý Chống nhiễm khuẩn & Tiệt trùng CSSD
+    match /cssd_sets/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /cssd_batches/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /cssd_history_logs/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /cssd_logs/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /cssd_master_instruments/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /cssd_instrument_transactions/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /cssd_purchase_requests/{id} {
+      allow read, write: if request.auth != null;
+    }
+
+    // 11. Quản lý Thiết bị Y tế (Medical Equipment Management)
+    match /medical_equipments/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_logs/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_repairs/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_maintenance/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_quotas/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_categories/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_names/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_suppliers/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_amcs/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_transfers/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_capacities/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /medical_equipment_utilization_logs/{id} {
+      allow read, write: if request.auth != null;
+    }
+
+    // 12. Phân hệ Kho NPP (npp_catalog_items, npp_products, npp_transactions)
+    match /npp_catalog_items/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /npp_products/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /npp_transactions/{id} {
+      allow read, write: if request.auth != null;
+    }
+
+    // 13. Phân hệ CRM (feedbacks, accounts, contacts, leads, opportunities, emails, meetings, calls, tasks, kb)
+    match /crm_feedbacks/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /crm_accounts/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /crm_contacts/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /crm_leads/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /crm_opportunities/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /crm_emails/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /crm_meetings/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /crm_calls/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /crm_tasks/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /crm_kb/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /role_permissions/{id} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

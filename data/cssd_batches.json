@@ -1,0 +1,18 @@
+[
+  {
+    "id": "batch-20260628-710-id",
+    "_id": "batch-20260628-710-id",
+    "batchCode": "BATCH-20260628-710",
+    "sterilizerMachine": "Máy hấp Autoclave S1 (Hơi nước)",
+    "sterilizationMethod": "Steam",
+    "operatorName": "trind",
+    "cycleParameters": "134°C, 4 phút, 2.1 bar",
+    "chemicalIndicator": "Đạt",
+    "biologicalIndicator": "Đạt",
+    "status": "completed",
+    "createdAt": "2026-06-28T02:26:48.710Z",
+    "setIds": [
+      "itenv0y5iv"
+    ]
+  }
+]

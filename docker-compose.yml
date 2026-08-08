@@ -1,0 +1,58 @@
+services:
+  # Dịch vụ Cơ sở dữ liệu MongoDB (Tối ưu hóa bộ nhớ cache WiredTiger)
+  db:
+    image: mongo:6.0
+    container_name: ttsg-mongodb
+    restart: always
+    command: mongod --wiredTigerCacheSizeGB 1.5
+    ports:
+      - "127.0.0.1:27017:27017" # Chỉ mở localhost để bảo mật
+    environment:
+      MONGO_INITDB_DATABASE: ttsg_db
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  # Dịch vụ Ứng dụng chính (NodeJS + React Web App)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ttsg-app
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=production
+      - NODE_OPTIONS=--max-old-space-size=2048
+      # Đường dẫn kết nối tới MongoDB Container chạy nội bộ trong mạng compose
+      - MONGODB_URI=mongodb://db:27017/ttsg_db
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - APP_URL=${APP_URL:-http://localhost:3000}
+    volumes:
+      # Volume bảo toàn dữ liệu JSON fallback cục bộ phòng khi trục trặc
+      - local_app_data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+volumes:
+  mongodb_data:
+    driver: local
+  local_app_data:
+    driver: local

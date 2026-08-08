@@ -1,0 +1,12 @@
+[
+  {
+    "id": "smtp",
+    "host": "pro46.emailserver.vn",
+    "port": "465",
+    "secure": true,
+    "user": "trindn.d12@tmmchealthcare.com",
+    "pass": "",
+    "fromName": "Phòng Nhân sự TTSG",
+    "fromEmail": "trindn.d12@tmmchealthcare.com"
+  }
+]

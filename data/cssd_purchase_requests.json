@@ -1,0 +1,26 @@
+[
+  {
+    "type": "Mua mới",
+    "instrumentName": "Cán dao phẫu thuật số 3",
+    "quantity": 10,
+    "urgency": "Bình thường",
+    "reason": "dsas",
+    "status": "Chờ duyệt",
+    "createdAt": "2026-06-28T09:27:25.897Z",
+    "operatorName": "trind@bvtamtrisaigon.com.vn",
+    "id": "a98dfb02-53b4-4b5c-8902-8a9d1234abcd",
+    "_id": "a98dfb02-53b4-4b5c-8902-8a9d1234abcd"
+  },
+  {
+    "type": "Mua mới",
+    "instrumentName": "Cán dao phẫu thuật số 3",
+    "quantity": 10,
+    "urgency": "Bình thường",
+    "reason": "test",
+    "status": "Chờ duyệt",
+    "createdAt": "2026-06-28T10:58:47.599Z",
+    "operatorName": "trind@bvtamtrisaigon.com.vn",
+    "id": "5dda201b-fa55-4da1-a0c4-7d039e73815f",
+    "_id": "5dda201b-fa55-4da1-a0c4-7d039e73815f"
+  }
+]

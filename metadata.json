@@ -1,0 +1,8 @@
+{
+  "name": "Hệ Thống Quản Lý Khám Sức Khỏe Đoàn & Cổng Sở Y Tế (TT25)",
+  "description": "Hệ thống quản lý dữ liệu khám sức khỏe định kỳ đoàn, chuẩn hóa 173 cột tiêu chuẩn Sở Y Tế, xuất file Excel 4 tầng BHYT và kết nối phòng khám.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

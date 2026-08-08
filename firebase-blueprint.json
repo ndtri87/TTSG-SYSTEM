@@ -1,0 +1,282 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "leader", "member"] },
+        "departmentId": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["displayName", "email", "role"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Task management entity",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["todo", "doing", "completed", "overdue"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "category": { "type": "string" },
+        "departmentId": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "assigneeId": { "type": "string" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "commentsCount": { "type": "number" }
+      },
+      "required": ["title", "description", "status", "priority", "departmentId", "creatorId", "createdAt", "dueDate"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a task",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userDisplayName": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taskId", "userId", "content", "createdAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Organization department, floor, or building",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["building", "floor", "unit"] },
+        "parentId": { "type": "string" }
+      },
+      "required": ["name", "type"]
+    },
+    "AssetCategory": {
+      "title": "Asset Category",
+      "description": "Hierarchical asset categories",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "parentId": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "PresetAsset": {
+      "title": "Preset Asset",
+      "description": "Predefined standard asset templates",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "unit": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "categoryId", "unit"]
+    },
+    "Asset": {
+      "title": "Asset",
+      "description": "IT Asset management",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["hardware", "software", "license", "other"] },
+        "serialNumber": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "status": { "type": "string", "enum": ["available", "in-use", "broken", "maintenance"] },
+        "departmentId": { "type": "string" },
+        "userId": { "type": "string" },
+        "purchaseDate": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "categoryId", "status", "departmentId", "createdAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Internal chat room or DM conversation channel",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "isGroup": { "type": "boolean" },
+        "members": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageSenderName": { "type": "string" },
+        "avatarColor": { "type": "string" }
+      },
+      "required": ["isGroup", "members", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message in a chat room",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhotoURL": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["text", "image", "file"] },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" }
+      },
+      "required": ["roomId", "senderId", "senderName", "content", "createdAt", "type"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier / Vendor partner",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "shortName": { "type": "string" },
+        "taxCode": { "type": "string" },
+        "group": { "type": "string" },
+        "serviceProvided": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "website": { "type": "string" },
+        "fax": { "type": "string" },
+        "representative": { "type": "string" },
+        "position": { "type": "string" },
+        "authorizationLetter": { "type": "string" },
+        "beneficiaryName": { "type": "string" },
+        "bankAccount": { "type": "string" },
+        "bankName": { "type": "string" },
+        "bankAbbreviation": { "type": "string" },
+        "bankBranch": { "type": "string" },
+        "pgd": { "type": "string" },
+        "city": { "type": "string" },
+        "contactName": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "orderEmail": { "type": "string" },
+        "notes": { "type": "string" },
+        "rating": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["name", "taxCode", "contactName"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee profile for HR and payroll management",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "position": { "type": "string" },
+        "departmentId": { "type": "string" },
+        "basicSalary": { "type": "number" },
+        "allowance": { "type": "number" },
+        "deduction": { "type": "number" },
+        "pdfPassword": { "type": "string" }
+      },
+      "required": ["name", "employeeId", "email"]
+    },
+    "SMTPSetting": {
+      "title": "SMTPSetting",
+      "description": "SMTP settings for sending real emails",
+      "type": "object",
+      "properties": {
+        "host": { "type": "string" },
+        "port": { "type": "string" },
+        "secure": { "type": "boolean" },
+        "user": { "type": "string" },
+        "pass": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromEmail": { "type": "string" }
+      },
+      "required": ["host", "port", "user", "pass"]
+    },
+    "SentEmail": {
+      "title": "SentEmail",
+      "description": "Record of sent payslip emails (including mock deliveries)",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "recipientEmail": { "type": "string" },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "sentAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["sent", "failed", "mock_delivered"] },
+        "isRealSent": { "type": "boolean" },
+        "errorMessage": { "type": "string" },
+        "pdfPasswordUsed": { "type": "string" },
+        "pdfBase64": { "type": "string" },
+        "month": { "type": "number" },
+        "year": { "type": "number" },
+        "netSalary": { "type": "number" }
+      },
+      "required": ["employeeId", "employeeName", "recipientEmail", "subject", "sentAt", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tasks"
+    },
+    "/tasks/{taskId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Task comments"
+    },
+    "/departments/{departmentId}": {
+      "schema": "Department",
+      "description": "Departments"
+    },
+    "/assets/{assetId}": {
+      "schema": "Asset",
+      "description": "IT Assets"
+    },
+    "/assetCategories/{categoryId}": {
+      "schema": "AssetCategory",
+      "description": "Asset Categories"
+    },
+    "/presetAssets/{presetId}": {
+      "schema": "PresetAsset",
+      "description": "Preset standard assets"
+    },
+    "/chatRooms/{roomId}": {
+      "schema": "ChatRoom",
+      "description": "Internal chat rooms and direct messages"
+    },
+    "/chatRooms/{roomId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages sent in a specific chat room"
+    },
+    "/purchasingSuppliers/{id}": {
+      "schema": "Supplier",
+      "description": "Supplier partners"
+    },
+    "/hr_employees/{id}": {
+      "schema": "Employee",
+      "description": "Employee directory for HR management"
+    },
+    "/settings/smtp": {
+      "schema": "SMTPSetting",
+      "description": "SMTP server configurations for payroll emails"
+    },
+    "/sent_emails/{id}": {
+      "schema": "SentEmail",
+      "description": "Payslip email delivery transactions"
+    }
+  }
+}

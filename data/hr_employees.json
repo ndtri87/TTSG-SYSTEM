@@ -1,0 +1,38 @@
+[
+  {
+    "id": "85e54cf4-17fd-4c36-955b-03b5041437a7",
+    "employeeId": "TA2.8359",
+    "name": "Nguyễn Thanh Bảo Huy",
+    "email": "nguyendinhtri1987@gmail.com",
+    "position": "Nhân viên Hỗ trợ Vận hành",
+    "departmentId": "",
+    "pdfPassword": "123456789012",
+    "hireDate": "16/09/2024",
+    "noDependents": 0,
+    "standardWorkDays": 26,
+    "actualPaidDays": 26,
+    "basicSalary": 10000000,
+    "allowance": 500000,
+    "deduction": 1050000,
+    "phone": "123456789012",
+    "_id": "85e54cf4-17fd-4c36-955b-03b5041437a7"
+  },
+  {
+    "employeeId": "TA1.1234",
+    "name": "Lê Văn Thiều",
+    "email": "thieulv@tmmchealthcare.com",
+    "position": "GCEO",
+    "departmentId": "",
+    "pdfPassword": "987654321098",
+    "hireDate": "01/02/2023",
+    "noDependents": 1,
+    "standardWorkDays": 26,
+    "actualPaidDays": 24,
+    "basicSalary": 8000000,
+    "allowance": 500000,
+    "deduction": 840000,
+    "phone": "987654321098",
+    "id": "524cc04a-ee2b-4254-b943-b1691c3e4914",
+    "_id": "524cc04a-ee2b-4254-b943-b1691c3e4914"
+  }
+]
