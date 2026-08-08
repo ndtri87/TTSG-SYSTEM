@@ -49,20 +49,25 @@ import {
 } from './components/UI';
 import { Sidebar } from './components/Sidebar';
 import { LOGO_BASE64 } from './lib/logo';
-import { TeamManagement } from './components/TeamManagement';
-import { Settings } from './components/Settings';
-import { AssetManagement } from './components/AssetManagement';
-import { CSSDManagement } from './components/CSSDManagement';
-import { InfectionControl } from './components/InfectionControl';
-import { PurchasingManagement } from './components/PurchasingManagement';
 import { NotificationCenter } from './components/NotificationCenter';
-import { ChatManagement } from './components/ChatManagement';
-import { HRManagement } from './components/HRManagement';
-import { MedicalEquipmentManagement } from './components/MedicalEquipmentManagement';
-import { RedmineManagement } from './components/RedmineManagement';
-import { NPPManagement } from './components/NPPManagement';
-import { CRMManagement } from './components/CRMManagement';
-import { HealthCheckupManagement } from './components/HealthCheckupManagement';
+
+// Các module nghiệp vụ dưới đây rất lớn (nhiều file 5.000-11.000+ dòng). Trước đây toàn bộ được
+// import tĩnh nên MỌI người dùng đều phải tải về cả ~90.000 dòng code của tất cả 13 phân hệ ngay
+// từ lúc mở app, dù mỗi tài khoản (theo phân quyền) thường chỉ dùng 1-3 phân hệ. Chuyển sang
+// React.lazy() để mỗi phân hệ chỉ được tải khi người dùng thực sự mở tab tương ứng.
+const TeamManagement = React.lazy(() => import('./components/TeamManagement').then(m => ({ default: m.TeamManagement })));
+const Settings = React.lazy(() => import('./components/Settings').then(m => ({ default: m.Settings })));
+const AssetManagement = React.lazy(() => import('./components/AssetManagement').then(m => ({ default: m.AssetManagement })));
+const CSSDManagement = React.lazy(() => import('./components/CSSDManagement').then(m => ({ default: m.CSSDManagement })));
+const InfectionControl = React.lazy(() => import('./components/InfectionControl').then(m => ({ default: m.InfectionControl })));
+const PurchasingManagement = React.lazy(() => import('./components/PurchasingManagement').then(m => ({ default: m.PurchasingManagement })));
+const ChatManagement = React.lazy(() => import('./components/ChatManagement').then(m => ({ default: m.ChatManagement })));
+const HRManagement = React.lazy(() => import('./components/HRManagement').then(m => ({ default: m.HRManagement })));
+const MedicalEquipmentManagement = React.lazy(() => import('./components/MedicalEquipmentManagement').then(m => ({ default: m.MedicalEquipmentManagement })));
+const RedmineManagement = React.lazy(() => import('./components/RedmineManagement').then(m => ({ default: m.RedmineManagement })));
+const NPPManagement = React.lazy(() => import('./components/NPPManagement').then(m => ({ default: m.NPPManagement })));
+const CRMManagement = React.lazy(() => import('./components/CRMManagement').then(m => ({ default: m.CRMManagement })));
+const HealthCheckupManagement = React.lazy(() => import('./components/HealthCheckupManagement').then(m => ({ default: m.HealthCheckupManagement })));
 import { cn, ensureEmail, extractUsername, normalizeCategory, getTreeSortedDepartments } from './lib/utils';
 import { AppNotification, ChatRoom } from './types';
 import { format } from 'date-fns';
@@ -663,6 +668,12 @@ const MainApp: React.FC = () => {
                transition={{ duration: 0.2 }}
                className="h-full"
              >
+              <React.Suspense fallback={
+                <div className="h-full flex flex-col items-center justify-center gap-3">
+                  <div className="w-10 h-10 border-4 border-tmmc-dark border-t-transparent rounded-full animate-spin" />
+                  <p className="text-zinc-400 font-bold uppercase tracking-widest text-xs">Đang tải phân hệ...</p>
+                </div>
+              }>
                 {activeTab === 'npp-warehouse' && (
                   <NPPManagement currentUser={profile} users={users} departments={departments} />
                 )}
@@ -720,6 +731,7 @@ const MainApp: React.FC = () => {
                 {activeTab === 'settings' && (
                   <Settings profile={profile} departments={departments} />
                 )}
+              </React.Suspense>
              </motion.div>
            </AnimatePresence>
         </div>
