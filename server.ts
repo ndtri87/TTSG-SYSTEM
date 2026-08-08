@@ -127,6 +127,7 @@ async function initDb() {
   }
   await repairAndSyncUserAccounts();
   await reviewAndRepairAssets();
+  await pruneOldNotifications();
 }
 
 function ensureEmail(input: string): string {
@@ -264,6 +265,61 @@ async function reviewAndRepairAssets() {
     console.log(`Database asset health review complete. Repaired ${repairedCount} records.`);
   } catch (err) {
     console.error('Error during database asset health review:', err);
+  }
+}
+
+// Giới hạn dữ liệu thông báo (notifications) để tránh phình to vô hạn theo thời gian, đặc biệt
+// khi hệ thống chạy ở chế độ fallback JSON cục bộ (không có TTL index như MongoDB Atlas).
+const NOTIFICATIONS_MAX_PER_USER = 300;
+const NOTIFICATIONS_MAX_AGE_DAYS = 90;
+
+function toEpochMs(value: any): number {
+  if (!value) return 0;
+  if (typeof value === 'number') return value;
+  if (typeof value.seconds === 'number') return value.seconds * 1000;
+  const parsed = new Date(value).getTime();
+  return isNaN(parsed) ? 0 : parsed;
+}
+
+async function pruneOldNotifications() {
+  try {
+    const notifications = await getDbCollection('notifications');
+    if (notifications.length === 0) return;
+
+    const now = Date.now();
+    const maxAgeMs = NOTIFICATIONS_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+
+    const byUser = new Map<string, any[]>();
+    for (const n of notifications) {
+      const key = n.userId || '__no_user__';
+      if (!byUser.has(key)) byUser.set(key, []);
+      byUser.get(key)!.push(n);
+    }
+
+    const idsToDelete: string[] = [];
+
+    for (const userNotifs of byUser.values()) {
+      userNotifs.sort((a, b) => toEpochMs(b.createdAt) - toEpochMs(a.createdAt));
+
+      userNotifs.forEach((n, idx) => {
+        const isBeyondCap = idx >= NOTIFICATIONS_MAX_PER_USER;
+        const createdAtMs = toEpochMs(n.createdAt);
+        const isTooOldAndRead = !!n.read && createdAtMs > 0 && (now - createdAtMs) > maxAgeMs;
+        if (isBeyondCap || isTooOldAndRead) {
+          idsToDelete.push(n.id);
+        }
+      });
+    }
+
+    if (idsToDelete.length === 0) return;
+
+    console.log(`[PRUNE] Dọn dẹp ${idsToDelete.length} thông báo cũ / vượt hạn mức (>${NOTIFICATIONS_MAX_PER_USER}/user hoặc đã đọc quá ${NOTIFICATIONS_MAX_AGE_DAYS} ngày)...`);
+    for (const id of idsToDelete) {
+      await deleteDbDoc('notifications', id);
+    }
+    console.log('[PRUNE] Hoàn tất dọn dẹp thông báo.');
+  } catch (err) {
+    console.error('Error pruning old notifications:', err);
   }
 }
 
@@ -903,7 +959,10 @@ Cấu trúc JSON bắt buộc phải đầy đủ tất cả các trường sau:
       mabn: 'BN-2026-001'
     };
 
-    res.json({ success: true, text: JSON.stringify(fallbackKskJson, null, 2) });
+    // ⚠️ isMockFallback=true: đây KHÔNG phải dữ liệu OCR thật, mà là dữ liệu mẫu giả lập vì Gemini AI
+    // và trích xuất PDF cục bộ đều thất bại/không khả dụng. Frontend cần hiển thị cảnh báo rõ ràng
+    // cho người dùng thay vì âm thầm điền dữ liệu này như thể là kết quả khám thật.
+    res.json({ success: true, text: JSON.stringify(fallbackKskJson, null, 2), isMockFallback: true });
   } catch (err: any) {
     console.error('Error processing OCR with Gemini:', err);
     res.status(200).json({
@@ -1005,7 +1064,9 @@ Số bệnh phẩm: LAB-2026-${Math.floor(Math.random() * 899 + 100)}
 XN Chi tiết:
 ${detailsText}`;
 
-    res.json({ success: true, text: fallbackLabResult });
+    // ⚠️ isMockFallback=true: dữ liệu xét nghiệm mẫu giả lập, không phải kết quả OCR thật (xem ghi chú
+    // tương tự ở /api/ocr/process-pdf).
+    res.json({ success: true, text: fallbackLabResult, isMockFallback: true });
   } catch (err: any) {
     console.error('Error processing Lab PDF OCR:', err);
     res.status(200).json({ success: false, error: err.message });
@@ -2415,6 +2476,11 @@ async function startServer() {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running at http://0.0.0.0:${PORT}`);
   });
+
+  // Dọn dẹp thông báo cũ định kỳ mỗi 6 giờ để tránh notifications.json / collection phình to vô hạn
+  setInterval(() => {
+    pruneOldNotifications().catch(err => console.error('Scheduled notification prune failed:', err));
+  }, 6 * 60 * 60 * 1000);
 }
 
 startServer();
