@@ -4,6 +4,46 @@ Chào mừng bạn đến với tài liệu hướng dẫn kỹ thuật chi ti�
 
 ---
 
+## 🚀 0. CHẠY ỨNG DỤNG TRÊN MÁY LOCAL (LOCAL DEV QUICKSTART)
+
+### Lần đầu tiên (setup)
+1. Cài MongoDB Community qua Homebrew (chỉ 1 lần): `brew install mongodb-community`
+2. Tạo file `.env` ở thư mục gốc dự án với nội dung:
+   ```
+   MONGODB_URI=mongodb://127.0.0.1:27017/ttsg_db
+   ```
+   (Nếu không có file `.env` hoặc không set biến này, server tự động dùng JSON fallback tại `./data/` — vẫn chạy được, chỉ không khuyến khích dùng lâu dài vì không mở rộng tốt.)
+3. Cài dependencies: `npm install`
+
+### Mỗi lần muốn chạy app
+1. **Khởi động MongoDB** (nếu chưa chạy sẵn dạng service):
+   ```bash
+   brew services start mongodb-community
+   ```
+   Kiểm tra đã chạy chưa: `brew services list | grep mongo` (trạng thái phải là `started`).
+   > Mẹo: đăng ký qua `brew services` thì MongoDB sẽ **tự khởi động lại mỗi khi mở máy** — bước này thường chỉ cần làm 1 lần duy nhất.
+2. **Khởi động server**, đứng tại thư mục gốc dự án:
+   ```bash
+   npm run dev
+   ```
+   Log hiện `Successfully connected to MongoDB!` và `Server running at http://0.0.0.0:3000` là thành công.
+3. **Mở trình duyệt**: [http://localhost:3000](http://localhost:3000)
+4. **Xem/sửa dữ liệu trực quan**: mở MongoDB Compass, kết nối `mongodb://127.0.0.1:27017`, chọn database `ttsg_db`.
+
+### Dừng ứng dụng
+- Server: nhấn `Ctrl + C` tại terminal đang chạy `npm run dev`.
+- MongoDB (tuỳ chọn, thường không cần tắt): `brew services stop mongodb-community`
+
+### Sự cố thường gặp
+| Hiện tượng | Nguyên nhân / cách xử lý |
+| :--- | :--- |
+| Log báo `MONGODB_URI is not set` | Chưa tạo file `.env`, hoặc chạy lệnh không đứng đúng thư mục gốc dự án. |
+| Log báo `Failed to connect to MongoDB, falling back to local JSON storage` | MongoDB chưa được khởi động — chạy `brew services start mongodb-community`. |
+| `Error: listen EADDRINUSE: address already in use 0.0.0.0:3000` | Đã có 1 tiến trình `npm run dev` khác đang chạy — tìm và dừng: `lsof -tiTCP:3000 \| xargs kill -9` |
+| Sau khi `git pull` báo lỗi thiếu module | Chạy lại `npm install`. |
+
+---
+
 ## 📂 1. CẤU TRÚC THƯ CHỤC (PROJECT STRUCTURE)
 
 Ứng dụng của chúng ta là sự kết hợp tối ưu giữa **React + Vite (Frontend)** và **Express + MongoDB (Backend)**. Các tệp tin được bố trí khoa học:
