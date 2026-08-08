@@ -72,8 +72,9 @@ import { cn, ensureEmail, extractUsername, normalizeCategory, getTreeSortedDepar
 import { AppNotification, ChatRoom } from './types';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import { isSuperAdmin, hasRole } from './lib/permissions';
+import { hasRole } from './lib/permissions';
 import { isHardcodedOwner, resolveOwnerEmail } from './lib/ownerAccounts';
+import { useModuleAccess } from './lib/useModuleAccess';
 
 /**
  * ============================================================================
@@ -208,22 +209,25 @@ import { useToast } from './components/Toast';
 const MainApp: React.FC = () => {
   const { user, profile, loading, hasPermission } = useDatabase();
   const { showToast } = useToast();
-  // Điều kiện kiểm tra quyền Admin/IT Staff hoặc email chủ sở hữu đặc biệt
-  const isITStaffOrOwner = hasRole(profile, 'owner') || hasRole(profile, 'it_staff') || isHardcodedOwner({ email: profile?.email, uid: profile?.uid });
-  const isPurchasingOnly = hasRole(profile, 'purchasing_only');
-  const isAssetsOnly = hasRole(profile, 'assets_only');
-  const isCssdOnly = hasRole(profile, 'cssd_only');
-  
-  const isAdmin = hasRole(profile, 'owner') || isSuperAdmin(profile);
-  const hasTaskPermission = hasPermission('canViewAllTasks') || hasPermission('canCreateTasks') || hasPermission('canUpdateTaskStatus');
-  const hasPurchasingPermission = hasPermission('canManagePurchasing');
-  const hasAssetsPermission = hasPermission('canManageAssets');
-  const hasTbytPermission = hasPermission('tbyt_device_view') || hasPermission('tbyt_transfer_view') || hasPermission('tbyt_repair_view') || hasPermission('tbyt_report_view');
-  const hasUsersPermission = hasPermission('canManageUsers');
-  const hasDepartmentsPermission = hasPermission('canManageDepartments');
-  const hasHRPermission = hasPermission('canManageHR');
-  const hasInfectionControlPermission = hasPermission('infection_control_vouchers_view') || hasPermission('infection_control_process_view') || hasPermission('infection_control_inventory_view') || hasPermission('infection_control_catalog_view');
-  const hasFmcgPermission = hasPermission('canManageFMCG') || hasRole(profile, 'fmcg_only');
+  // Điều kiện kiểm tra quyền theo từng phân hệ - tính toán dùng chung với Sidebar.tsx qua useModuleAccess
+  const {
+    isITStaffOrOwner,
+    isAdmin,
+    isPurchasingOnly,
+    isAssetsOnly,
+    hasChatPermission,
+    hasTaskPermission,
+    hasPurchasingPermission,
+    hasAssetsPermission,
+    hasTbytPermission,
+    hasUsersPermission,
+    hasDepartmentsPermission,
+    hasHRPermission,
+    hasInfectionControlPermission,
+    hasFmcgPermission,
+    hasCrmPermission,
+    hasCssdPermission,
+  } = useModuleAccess(profile, hasPermission);
 
   // State quản trị Tab đang active ở thanh Sidebar trái
   const [activeTab, setActiveTab] = useState('');
@@ -231,8 +235,7 @@ const MainApp: React.FC = () => {
 
   useEffect(() => {
     if (!profile) return;
-    
-    const hasChatPermission = hasPermission('chat_view') || isAdmin || isITStaffOrOwner;
+
     const allowedTabs: string[] = ['settings'];
     if (isAdmin || hasFmcgPermission || isITStaffOrOwner) {
       allowedTabs.push('npp-warehouse');
@@ -240,8 +243,8 @@ const MainApp: React.FC = () => {
     if (hasChatPermission) {
       allowedTabs.push('chat');
     }
-    
-    if (isAdmin || hasPermission('cssd_workflow_view') || isCssdOnly) {
+
+    if (hasCssdPermission) {
       allowedTabs.push('cssd');
     }
     if (isAdmin || hasInfectionControlPermission) {
@@ -269,7 +272,7 @@ const MainApp: React.FC = () => {
     if (hasHRPermission) {
       allowedTabs.push('human-resources');
     }
-    if (isAdmin || hasPermission('crm_feedback_view') || isITStaffOrOwner) {
+    if (hasCrmPermission) {
       allowedTabs.push('crm-management');
     }
     allowedTabs.push('kham-suc-khoe');
@@ -703,7 +706,7 @@ const MainApp: React.FC = () => {
                 {activeTab === 'medical-equipment' && (isAdmin || hasTbytPermission || isITStaffOrOwner) && (
                   <MedicalEquipmentManagement users={users} departments={departments} currentUser={profile} />
                 )}
-                {activeTab === 'cssd' && (isAdmin || hasPermission('cssd_workflow_view') || isCssdOnly) && (
+                {activeTab === 'cssd' && hasCssdPermission && (
                   <CSSDManagement users={users} departments={departments} currentUser={profile} />
                 )}
                 {activeTab === 'infection-control' && (isAdmin || hasInfectionControlPermission) && (
@@ -722,7 +725,7 @@ const MainApp: React.FC = () => {
                 {activeTab === 'human-resources' && (isAdmin || hasHRPermission) && (
                   <HRManagement currentUser={profile} departments={departments} />
                 )}
-                {activeTab === 'crm-management' && (isAdmin || hasPermission('crm_feedback_view') || isITStaffOrOwner) && (
+                {activeTab === 'crm-management' && hasCrmPermission && (
                   <CRMManagement currentUser={profile} departments={departments} />
                 )}
                 {activeTab === 'kham-suc-khoe' && (

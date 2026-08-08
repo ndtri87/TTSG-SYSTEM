@@ -23,8 +23,8 @@ import {
   HeartHandshake
 } from 'lucide-react';
 import { useDatabase as useFirebase } from './FirebaseProvider';
-import { isSuperAdmin, hasRole } from '../lib/permissions';
-import { isHardcodedOwner } from '../lib/ownerAccounts';
+import { hasRole } from '../lib/permissions';
+import { useModuleAccess } from '../lib/useModuleAccess';
 import { motion, AnimatePresence } from 'motion/react';
 import { Button, Badge } from './UI';
 import { cn } from '../lib/utils';
@@ -53,25 +53,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const { profile, logOut, hasPermission } = useFirebase();
 
-  const isITStaffOrOwner = hasRole(profile, 'owner') || hasRole(profile, 'it_staff') || isHardcodedOwner({ email: profile?.email, uid: profile?.uid });
-  const isPurchasingOnly = hasRole(profile, 'purchasing_only');
-  const isCssdOnly = hasRole(profile, 'cssd_only');
-  const isAdmin = hasRole(profile, 'owner') || isSuperAdmin(profile);
-
-  const hasTaskPermission = hasPermission('canViewAllTasks') || hasPermission('canCreateTasks') || hasPermission('canUpdateTaskStatus');
-  const hasPurchasingPermission = hasPermission('canManagePurchasing');
-  const hasAssetsPermission = hasPermission('canManageAssets');
-  const hasUsersPermission = hasPermission('canManageUsers');
-  const hasDepartmentsPermission = hasPermission('canManageDepartments');
-  const hasHRPermission = hasPermission('canManageHR');
-  const hasCrmPermission = hasPermission('crm_feedback_view') || isAdmin || isITStaffOrOwner;
-
-  const hasTbytPermission = hasPermission('tbyt_device_view') || hasPermission('tbyt_transfer_view') || hasPermission('tbyt_repair_view') || hasPermission('tbyt_report_view');
-  const hasInfectionControlPermission = hasPermission('infection_control_vouchers_view') || hasPermission('infection_control_process_view') || hasPermission('infection_control_inventory_view') || hasPermission('infection_control_catalog_view');
-  const hasFmcgPermission = hasPermission('canManageFMCG') || hasRole(profile, 'fmcg_only');
-  const hasHealthCheckupPermission = hasPermission('health_checkup_records_view') || hasPermission('canManageHealthCheckup') || hasRole(profile, 'health_checkup_only') || isITStaffOrOwner || isAdmin;
-
-  const hasChatPermission = hasPermission('chat_view');
+  const {
+    isITStaffOrOwner,
+    isAdmin,
+    hasChatPermission,
+    hasTaskPermission,
+    hasPurchasingPermission,
+    hasAssetsPermission,
+    hasTbytPermission,
+    hasUsersPermission,
+    hasDepartmentsPermission,
+    hasHRPermission,
+    hasInfectionControlPermission,
+    hasFmcgPermission,
+    hasCrmPermission,
+    hasHealthCheckupPermission,
+    hasCssdPermission,
+  } = useModuleAccess(profile, hasPermission);
 
   const menuItems = [
     // Chat is visible for users who have the chat_view permission or is admin/owner
@@ -91,7 +89,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       { id: 'medical-equipment', label: 'Quản lý TBYT', icon: Stethoscope }
     ] : []),
     // CSSD infection control
-    ...(isAdmin || hasPermission('cssd_workflow_view') || isCssdOnly ? [
+    ...(hasCssdPermission ? [
       { id: 'cssd', label: 'Quản lý CSSD', icon: ShieldCheck }
     ] : []),
     // Infection Control
