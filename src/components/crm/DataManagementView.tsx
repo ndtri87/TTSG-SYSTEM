@@ -464,7 +464,7 @@ export const DataManagementView: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         
         {/* KHU VỰC NẠP / XÓA DỮ LIỆU */}
-        <div className="bg-white p-4 rounded-lg border border-zinc-200 shadow-2xs space-y-4">
+        <div className="bg-white p-4 rounded-none border border-zinc-200 shadow-2xs space-y-4">
           <div className="flex items-center gap-2 border-b border-zinc-100 pb-2">
             <Database className="w-5 h-5 text-zinc-700" />
             <h3 className="font-extrabold text-sm text-zinc-800 uppercase">Hệ thống Quản lý Dữ liệu</h3>
@@ -601,7 +601,7 @@ export const DataManagementView: React.FC = () => {
         </div>
 
         {/* KHU VỰC IMPORT CSV CHUẨN THEO BIỂU MẪU */}
-        <div className="bg-white p-4 rounded-lg border border-zinc-200 shadow-2xs space-y-4">
+        <div className="bg-white p-4 rounded-none border border-zinc-200 shadow-2xs space-y-4">
           <div className="flex items-center gap-2 border-b border-zinc-100 pb-2">
             <Upload className="w-5 h-5 text-zinc-700" />
             <h3 className="font-extrabold text-sm text-zinc-800 uppercase">Nhập dữ liệu (Import CSV)</h3>
@@ -623,7 +623,7 @@ export const DataManagementView: React.FC = () => {
 
           <div className="space-y-3">
             <label className="block text-zinc-700 font-bold">Chọn tệp CSV từ máy tính:</label>
-            <div className="border-2 border-dashed border-zinc-300 rounded-lg p-5 text-center hover:border-zinc-500 transition relative">
+            <div className="border-2 border-dashed border-zinc-300 rounded-none p-5 text-center hover:border-zinc-500 transition relative">
               <input
                 type="file"
                 accept=".csv"

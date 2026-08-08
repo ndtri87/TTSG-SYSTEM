@@ -1727,10 +1727,10 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
   return (
     <div className="space-y-6">
       {/* --- HEADER TITLE & SUB-NAV BAR --- */}
-      <div className="bg-white rounded-2xl p-5 border border-zinc-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-none p-5 border border-zinc-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-tmmc-light/10 text-tmmc-light flex items-center justify-center font-bold shrink-0">
+            <div className="w-10 h-10 rounded-none bg-tmmc-light/10 text-tmmc-light flex items-center justify-center font-bold shrink-0">
               <Activity className="w-6 h-6" />
             </div>
             <div>
@@ -1744,7 +1744,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
           <Button
             variant={activeTab === 'datagrid' ? 'primary' : 'outline'}
             onClick={() => setActiveTab('datagrid')}
-            className="text-xs rounded-xl h-10 font-bold flex items-center gap-2 shrink-0"
+            className="text-xs rounded-none h-10 font-bold flex items-center gap-2 shrink-0"
           >
             <Database className="w-4 h-4" />
             DataGrid 173 Cột ({records.length})
@@ -1753,7 +1753,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
           <Button
             variant={activeTab === 'import' ? 'primary' : 'outline'}
             onClick={() => setActiveTab('import')}
-            className="text-xs rounded-xl h-10 font-bold flex items-center gap-2 shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white border-transparent"
+            className="text-xs rounded-none h-10 font-bold flex items-center gap-2 shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white border-transparent"
           >
             <Upload className="w-4 h-4" />
             Nhập PDF Scan & eLab CSV
@@ -1762,7 +1762,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
           <Button
             variant={activeTab === 'report' ? 'primary' : 'outline'}
             onClick={() => setActiveTab('report')}
-            className="text-xs rounded-xl h-10 font-bold flex items-center gap-2 shrink-0"
+            className="text-xs rounded-none h-10 font-bold flex items-center gap-2 shrink-0"
           >
             <BarChart2 className="w-4 h-4" />
             Thống kê
@@ -1774,21 +1774,21 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
       {activeTab === 'datagrid' && (
         <div className="space-y-4">
           {/* Action & Filter Toolbar */}
-          <div className="bg-white rounded-2xl p-4 border border-zinc-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="bg-white rounded-none p-4 border border-zinc-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex flex-1 items-center gap-3 w-full md:w-auto flex-wrap">
               <div className="relative flex-1 min-w-[240px] max-w-md">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 <input
                   type="text"
                   placeholder="Tìm theo CCCD, Họ tên, Mã BN, Barcode eLab..."
-                  className="w-full pl-10 pr-4 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-tmmc-light/20 focus:bg-white"
+                  className="w-full pl-10 pr-4 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-medium focus:outline-none focus:ring-2 focus:ring-tmmc-light/20 focus:bg-white"
                   value={searchTerm}
                   onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
                 />
               </div>
 
               <select
-                className="px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium text-zinc-700 focus:outline-none focus:ring-2 focus:ring-tmmc-light/20"
+                className="px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-medium text-zinc-700 focus:outline-none focus:ring-2 focus:ring-tmmc-light/20"
                 value={statusFilter}
                 onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }}
               >
@@ -1799,7 +1799,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
               </select>
 
               <select
-                className="px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium text-zinc-700 focus:outline-none focus:ring-2 focus:ring-tmmc-light/20"
+                className="px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-medium text-zinc-700 focus:outline-none focus:ring-2 focus:ring-tmmc-light/20"
                 value={healthCategoryFilter}
                 onChange={(e) => { setHealthCategoryFilter(e.target.value); setCurrentPage(1); }}
               >
@@ -1814,7 +1814,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
 
             <div className="flex items-center gap-2 w-full md:w-auto justify-end flex-wrap">
               {selectedRowIds.length > 0 && (
-                <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl text-xs font-semibold text-blue-900 shadow-xs">
+                <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-none text-xs font-semibold text-blue-900 shadow-xs">
                   <CheckCircle className="w-4 h-4 text-blue-600 shrink-0" />
                   <span>Đã chọn <strong>{selectedRowIds.length}</strong> / {filteredRecords.length} hồ sơ</span>
                   <button
@@ -1834,7 +1834,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                     const newId = `KSK-2026-${String(records.length + 1).padStart(3, '0')}`;
                     setEditingRecord(createEmptyRecord(newId));
                   }}
-                  className="text-xs rounded-xl h-9 font-bold flex items-center gap-2 bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"
+                  className="text-xs rounded-none h-9 font-bold flex items-center gap-2 bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Thêm hồ sơ KSK
@@ -1846,7 +1846,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                   variant="outline"
                   disabled={isSeeding}
                   onClick={handleSeedSampleData}
-                  className="text-xs rounded-xl h-9 font-bold flex items-center gap-2 bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+                  className="text-xs rounded-none h-9 font-bold flex items-center gap-2 bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isSeeding ? 'animate-spin' : ''}`} />
                   Nạp 2 hồ sơ mẫu
@@ -1857,7 +1857,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                 <Button
                   variant="outline"
                   onClick={() => setIsClearAllConfirmOpen(true)}
-                  className="text-xs rounded-xl h-9 font-bold flex items-center gap-2 bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100"
+                  className="text-xs rounded-none h-9 font-bold flex items-center gap-2 bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100"
                 >
                   <Trash2 className="w-3.5 h-3.5 text-rose-600" />
                   Xóa dữ liệu
@@ -1867,7 +1867,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
               <Button
                 variant="outline"
                 onClick={handleExportExcel}
-                className={`text-xs rounded-xl h-9 font-bold flex items-center gap-2 transition-all ${
+                className={`text-xs rounded-none h-9 font-bold flex items-center gap-2 transition-all ${
                   selectedRowIds.length > 0
                     ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700 shadow-sm'
                     : 'border-zinc-200 text-zinc-700 hover:bg-zinc-100'
@@ -1883,7 +1883,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
           </div>
 
           {/* Top Quick Jump Navigation & Scrollbar Sync Bar */}
-          <div className="bg-zinc-900 text-white p-3 rounded-2xl shadow-sm border border-zinc-800 space-y-2">
+          <div className="bg-zinc-900 text-white p-3 rounded-none shadow-sm border border-zinc-800 space-y-2">
             <div className="flex items-center justify-between gap-2 text-xs font-semibold px-1">
               <span className="flex items-center gap-1.5 text-tmmc-light">
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
@@ -1899,7 +1899,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                   key={idx}
                   type="button"
                   onClick={() => scrollToColumnGroup(grp.startIndex)}
-                  className="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 text-zinc-100 rounded-lg whitespace-nowrap text-[11px] transition-all border border-zinc-700/80 font-bold flex items-center gap-1.5 shadow-sm hover:border-amber-400/60"
+                  className="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 text-zinc-100 rounded-none whitespace-nowrap text-[11px] transition-all border border-zinc-700/80 font-bold flex items-center gap-1.5 shadow-sm hover:border-amber-400/60"
                   title={`Nhảy nhanh tới nhóm: ${grp.name} (Từ cột ${grp.startIndex + 1} đến ${grp.endIndex + 1})`}
                 >
                   <span className="truncate max-w-[180px]">{grp.name}</span>
@@ -1914,7 +1914,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
             <div
               ref={topScrollRef}
               onScroll={handleTopScroll}
-              className="overflow-x-auto custom-scrollbar h-2.5 bg-zinc-800 rounded-md border border-zinc-700/80 cursor-pointer"
+              className="overflow-x-auto custom-scrollbar h-2.5 bg-zinc-800 rounded-none border border-zinc-700/80 cursor-pointer"
               title="Cuộn ngang ngay tại đây"
             >
               <div style={{ width: `${tableScrollWidth}px`, height: '1px' }} />
@@ -1922,7 +1922,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
           </div>
 
           {/* Large Table Container - Clean Natural Layout */}
-          <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-none border border-zinc-200/80 shadow-sm overflow-hidden">
             <div
               ref={tableScrollRef}
               onScroll={handleTableScroll}
@@ -2046,7 +2046,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                             <button
                               type="button"
                               onClick={() => setSelectedRecord(r)}
-                              className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                              className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-none transition-colors"
                               title="Xem chi tiết 173+ cột SYT"
                             >
                               <Eye className="w-4 h-4" />
@@ -2055,7 +2055,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                               <button
                                 type="button"
                                 onClick={() => setEditingRecord({ ...r })}
-                                className="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"
+                                className="p-1.5 text-amber-600 hover:bg-amber-50 rounded-none transition-colors"
                                 title="Sửa tất cả trường thông tin"
                               >
                                 <Edit3 className="w-4 h-4" />
@@ -2065,7 +2065,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                               <button
                                 type="button"
                                 onClick={() => setDeleteTargetId(r.id)}
-                                className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                                className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-none transition-colors"
                                 title="Xóa hồ sơ"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -2171,7 +2171,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                   variant="outline"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                  className="text-xs h-8 px-3 rounded-lg border-zinc-200"
+                  className="text-xs h-8 px-3 rounded-none border-zinc-200"
                 >
                   Trang trước
                 </Button>
@@ -2182,7 +2182,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                   variant="outline"
                   disabled={currentPage >= totalPages}
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                  className="text-xs h-8 px-3 rounded-lg border-zinc-200"
+                  className="text-xs h-8 px-3 rounded-none border-zinc-200"
                 >
                   Trang sau
                 </Button>
@@ -2196,9 +2196,9 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
       {activeTab === 'import' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Form PDF Handwritten Scan Upload */}
-          <div className="bg-white rounded-2xl p-6 border border-zinc-200/80 shadow-sm space-y-4">
+          <div className="bg-white rounded-none p-6 border border-zinc-200/80 shadow-sm space-y-4">
             <div className="flex items-center gap-3 border-b border-zinc-100 pb-4">
-              <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
@@ -2219,7 +2219,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
 
             <div
               onClick={() => !isOcrProcessingKsk && pdfInputRef.current?.click()}
-              className={`border-2 border-dashed border-blue-200 bg-blue-50/30 hover:bg-blue-50 hover:border-blue-400 transition-all rounded-2xl p-6 text-center cursor-pointer space-y-2 ${isOcrProcessingKsk ? 'opacity-70 pointer-events-none' : ''}`}
+              className={`border-2 border-dashed border-blue-200 bg-blue-50/30 hover:bg-blue-50 hover:border-blue-400 transition-all rounded-none p-6 text-center cursor-pointer space-y-2 ${isOcrProcessingKsk ? 'opacity-70 pointer-events-none' : ''}`}
             >
               <div className="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
                 {isOcrProcessingKsk ? (
@@ -2244,7 +2244,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                 <p className="text-xs font-bold text-zinc-700">Các file PDF đã chọn ({uploadedPdfFiles.length}):</p>
                 <div className="space-y-1.5 max-h-36 overflow-y-auto">
                   {uploadedPdfFiles.map((f, i) => (
-                    <div key={i} className="flex items-center justify-between p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs">
+                    <div key={i} className="flex items-center justify-between p-2.5 bg-zinc-50 border border-zinc-200 rounded-none text-xs">
                       <div className="flex items-center gap-2 truncate">
                         <FileCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span className="font-bold text-zinc-800 truncate">{f.name}</span>
@@ -2266,7 +2266,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
               <textarea
                 rows={5}
                 placeholder="Nội dung OCR từ Giấy KSK mẫu 03 sẽ tự động điền vào đây khi chọn file PDF..."
-                className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-tmmc-light/20"
+                className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-mono focus:outline-none focus:ring-2 focus:ring-tmmc-light/20"
                 value={pdfText}
                 onChange={(e) => setPdfText(e.target.value)}
               />
@@ -2274,9 +2274,9 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
           </div>
 
           {/* Form eLab CSV or PDF Lab Results Entry */}
-          <div className="bg-white rounded-2xl p-6 border border-zinc-200/80 shadow-sm space-y-4">
+          <div className="bg-white rounded-none p-6 border border-zinc-200/80 shadow-sm space-y-4">
             <div className="flex items-center gap-3 border-b border-zinc-100 pb-4">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-none bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                 <FileSpreadsheet className="w-5 h-5" />
               </div>
               <div>
@@ -2297,7 +2297,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
 
             <div
               onClick={() => !isOcrProcessingLab && csvInputRef.current?.click()}
-              className={`border-2 border-dashed border-emerald-200 bg-emerald-50/30 hover:bg-emerald-50 hover:border-emerald-400 transition-all rounded-2xl p-6 text-center cursor-pointer space-y-2 ${isOcrProcessingLab ? 'opacity-70 pointer-events-none' : ''}`}
+              className={`border-2 border-dashed border-emerald-200 bg-emerald-50/30 hover:bg-emerald-50 hover:border-emerald-400 transition-all rounded-none p-6 text-center cursor-pointer space-y-2 ${isOcrProcessingLab ? 'opacity-70 pointer-events-none' : ''}`}
             >
               <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                 {isOcrProcessingLab ? (
@@ -2318,7 +2318,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
 
             {/* Uploaded CSV/PDF Badge */}
             {uploadedCsvFile && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs">
+              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-none flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2 max-w-[70%]">
                   <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span className="font-bold text-emerald-900 truncate">{uploadedCsvFile.name}</span>
@@ -2350,7 +2350,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
               <textarea
                 rows={5}
                 placeholder="Nội dung PDF Phiếu kết quả xét nghiệm (Hóa sinh, Huyết học, Nước tiểu...) hoặc CSV eLab sẽ hiển thị tại đây..."
-                className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 value={elabCsvText}
                 onChange={(e) => setElabCsvText(e.target.value)}
               />
@@ -2371,7 +2371,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
               const isMismatch = pdfPatientName && elabPatientName && !isNameMatched;
 
               return (
-                <div className="bg-zinc-950 text-zinc-100 rounded-2xl p-4 border border-zinc-800 space-y-3 shadow-md">
+                <div className="bg-zinc-950 text-zinc-100 rounded-none p-4 border border-zinc-800 space-y-3 shadow-md">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-2.5">
                     <div className="flex items-center gap-2">
                       <Code className="w-4 h-4 text-emerald-400" />
@@ -2398,7 +2398,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                         setCopiedJson(true);
                         setTimeout(() => setCopiedJson(false), 2000);
                       }}
-                      className="px-2.5 py-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg text-[11px] font-medium flex items-center gap-1.5 transition-colors border border-zinc-700 cursor-pointer"
+                      className="px-2.5 py-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-none text-[11px] font-medium flex items-center gap-1.5 transition-colors border border-zinc-700 cursor-pointer"
                     >
                       {copiedJson ? (
                         <>
@@ -2416,7 +2416,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
 
                   {/* Live warning banner inside eLab JSON box if mismatch */}
                   {isMismatch && (
-                    <div className="p-3.5 bg-rose-950 border-2 border-rose-600/90 rounded-xl text-rose-100 text-xs leading-relaxed flex items-start gap-3 shadow-md">
+                    <div className="p-3.5 bg-rose-950 border-2 border-rose-600/90 rounded-none text-rose-100 text-xs leading-relaxed flex items-start gap-3 shadow-md">
                       <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5 animate-bounce" />
                       <div>
                         <p className="font-extrabold text-rose-300 text-sm flex items-center gap-2">
@@ -2434,7 +2434,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                   )}
 
                   {/* Formatted JSON View */}
-                  <pre className="p-3 bg-black/70 rounded-xl text-[11px] font-mono text-emerald-300 overflow-x-auto max-h-56 leading-relaxed border border-zinc-800/80">
+                  <pre className="p-3 bg-black/70 rounded-none text-[11px] font-mono text-emerald-300 overflow-x-auto max-h-56 leading-relaxed border border-zinc-800/80">
                     {JSON.stringify(parsedObj, null, 2)}
                   </pre>
 
@@ -2444,7 +2444,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                       <p className="text-[11px] font-semibold text-zinc-400 mb-1.5">Trích xuất nhanh chỉ số xét nghiệm eLab:</p>
                       <div className="flex flex-wrap gap-1.5">
                         {Object.entries(parsedObj.labMap).map(([k, v], idx) => (
-                          <div key={idx} className="px-2 py-1 bg-zinc-900 border border-zinc-700 rounded-md text-[11px] flex items-center gap-1.5 font-mono">
+                          <div key={idx} className="px-2 py-1 bg-zinc-900 border border-zinc-700 rounded-none text-[11px] flex items-center gap-1.5 font-mono">
                             <span className="text-zinc-400">{k}:</span>
                             <span className="font-bold text-amber-300">{v}</span>
                           </div>
@@ -2459,14 +2459,14 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
 
           {/* Process Warnings Banner */}
           {processWarnings.length > 0 && (
-            <div className="lg:col-span-2 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 shadow-sm space-y-2">
+            <div className="lg:col-span-2 bg-amber-50 border-2 border-amber-300 rounded-none p-4 shadow-sm space-y-2">
               <div className="flex items-center gap-2 text-amber-900 font-bold text-sm border-b border-amber-200 pb-2">
                 <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 animate-bounce" />
                 <span>Thông Báo Cảnh Báo Đối Soát Dữ Liệu AI</span>
               </div>
               <div className="space-y-2 text-xs text-amber-900 font-medium">
                 {processWarnings.map((warn, idx) => (
-                  <div key={idx} className="p-3 bg-white/90 rounded-xl border border-amber-200 flex items-start gap-2.5 shadow-xs">
+                  <div key={idx} className="p-3 bg-white/90 rounded-none border border-amber-200 flex items-start gap-2.5 shadow-xs">
                     <span className="text-amber-600 font-black text-sm shrink-0">!</span>
                     <p className="leading-relaxed">{warn}</p>
                   </div>
@@ -2476,9 +2476,9 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
           )}
 
           {/* Process & Action Banner */}
-          <div className="lg:col-span-2 bg-gradient-to-r from-tmmc-dark via-sky-900 to-indigo-900 rounded-2xl p-6 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="lg:col-span-2 bg-gradient-to-r from-tmmc-dark via-sky-900 to-indigo-900 rounded-none p-6 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center text-sky-300">
+              <div className="w-12 h-12 rounded-none bg-white/10 backdrop-blur-md flex items-center justify-center text-sky-300">
                 <Sparkles className="w-6 h-6 animate-pulse" />
               </div>
               <div>
@@ -2493,7 +2493,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
               <Button
                 disabled={isProcessing || isStrictElabMismatch || !canEditOcr}
                 onClick={handleRunAiDataProcess}
-                className={`h-12 px-8 font-bold shadow-lg text-sm flex items-center gap-2 shrink-0 border-none transition-all rounded-xl ${
+                className={`h-12 px-8 font-bold shadow-lg text-sm flex items-center gap-2 shrink-0 border-none transition-all rounded-none ${
                   !canEditOcr
                     ? 'bg-zinc-800 text-zinc-400 border border-zinc-700 cursor-not-allowed opacity-80'
                     : isStrictElabMismatch 
@@ -2524,12 +2524,12 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                 )}
               </Button>
               {!canEditOcr && (
-                <span className="text-[11px] text-amber-300 font-medium flex items-center gap-1 bg-amber-950/80 border border-amber-800 px-2.5 py-1 rounded-lg">
+                <span className="text-[11px] text-amber-300 font-medium flex items-center gap-1 bg-amber-950/80 border border-amber-800 px-2.5 py-1 rounded-none">
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Yêu cầu quyền 'Thực hiện Ghép nối' (health_checkup_ocr_edit)
                 </span>
               )}
               {canEditOcr && isStrictElabMismatch && (
-                <span className="text-[11px] text-rose-300 font-medium flex items-center gap-1 bg-rose-950/80 border border-rose-800 px-2.5 py-1 rounded-lg">
+                <span className="text-[11px] text-rose-300 font-medium flex items-center gap-1 bg-rose-950/80 border border-rose-800 px-2.5 py-1 rounded-none">
                   <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" /> Vui lòng nạp eLab đúng bệnh nhân ({primaryPdfPatientName}) để mở khóa!
                 </span>
               )}
@@ -2548,7 +2548,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                   <p className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Tổng số Hồ sơ KSK</p>
                   <h3 className="text-2xl font-black text-zinc-900 mt-1">{records.length}</h3>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-none bg-blue-50 text-blue-600 flex items-center justify-center">
                   <Database className="w-5 h-5" />
                 </div>
               </div>
@@ -2562,7 +2562,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                     {records.filter(r => r.phanLoaiSucKhoe === 'Loại I' || r.phanLoaiSucKhoe === 'Loại II').length}
                   </h3>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-none bg-emerald-50 text-emerald-600 flex items-center justify-center">
                   <UserCheck className="w-5 h-5" />
                 </div>
               </div>
@@ -2576,7 +2576,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                     {records.filter(r => r.phanLoaiSucKhoe === 'Loại III' || r.phanLoaiSucKhoe === 'Loại IV' || r.phanLoaiSucKhoe === 'Loại V').length}
                   </h3>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-none bg-amber-50 text-amber-600 flex items-center justify-center">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
               </div>
@@ -2590,14 +2590,14 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                     {records.length > 0 ? '100%' : '0%'}
                   </h3>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-none bg-indigo-50 text-indigo-600 flex items-center justify-center">
                   <Link2 className="w-5 h-5" />
                 </div>
               </div>
             </Card>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-zinc-200/80 shadow-sm space-y-4">
+          <div className="bg-white rounded-none p-6 border border-zinc-200/80 shadow-sm space-y-4">
             <h3 className="text-base font-bold text-zinc-900">Phân Phối Phân Loại Sức Khỏe (Thông tư 25)</h3>
             <div className="space-y-3">
               {['Loại I', 'Loại II', 'Loại III', 'Loại IV', 'Loại V'].map((type) => {
@@ -2640,37 +2640,37 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
             <div className="flex items-center gap-2 border-b border-zinc-200 pb-2 overflow-x-auto">
               <button
                 onClick={() => setEditActiveTab('hanhChinh')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${editActiveTab === 'hanhChinh' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
+                className={`px-3 py-1.5 rounded-none text-xs font-bold shrink-0 ${editActiveTab === 'hanhChinh' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
               >
                 1. Hành chính
               </button>
               <button
                 onClick={() => setEditActiveTab('tienSu')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${editActiveTab === 'tienSu' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
+                className={`px-3 py-1.5 rounded-none text-xs font-bold shrink-0 ${editActiveTab === 'tienSu' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
               >
                 2. Tiền sử
               </button>
               <button
                 onClick={() => setEditActiveTab('theLuc')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${editActiveTab === 'theLuc' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
+                className={`px-3 py-1.5 rounded-none text-xs font-bold shrink-0 ${editActiveTab === 'theLuc' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
               >
                 3. Thể lực
               </button>
               <button
                 onClick={() => setEditActiveTab('lamSang')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${editActiveTab === 'lamSang' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
+                className={`px-3 py-1.5 rounded-none text-xs font-bold shrink-0 ${editActiveTab === 'lamSang' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
               >
                 4. Lâm sàng chuyên khoa
               </button>
               <button
                 onClick={() => setEditActiveTab('eLab')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${editActiveTab === 'eLab' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
+                className={`px-3 py-1.5 rounded-none text-xs font-bold shrink-0 ${editActiveTab === 'eLab' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
               >
                 5. Xét nghiệm eLab
               </button>
               <button
                 onClick={() => setEditActiveTab('cdha')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${editActiveTab === 'cdha' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
+                className={`px-3 py-1.5 rounded-none text-xs font-bold shrink-0 ${editActiveTab === 'cdha' ? 'bg-blue-600 text-white' : 'bg-zinc-100 text-zinc-600'}`}
               >
                 6. CĐHA & Kết luận
               </button>
@@ -2690,7 +2690,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
               return (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
                   {currentCols.map((col) => (
-                    <div key={col.id} className="p-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl space-y-1">
+                    <div key={col.id} className="p-2.5 bg-zinc-50 border border-zinc-200/90 rounded-none space-y-1">
                       <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-zinc-800">
                         <span className="truncate" title={`Cột ${col.id}: ${col.l3Header}`}>
                           <span className="text-blue-700 font-mono mr-1">[{col.id}]</span>
@@ -2709,7 +2709,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
                           setEditingRecord(updated);
                         }}
                         placeholder={col.l4Guidance}
-                        className="w-full px-2.5 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs font-medium text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                        className="w-full px-2.5 py-1.5 bg-white border border-zinc-300 rounded-none text-xs font-medium text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
                       />
                       {col.l4Guidance && (
                         <p className="text-[10px] text-zinc-400 truncate" title={col.l4Guidance}>
@@ -2744,7 +2744,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
         >
           <div className="space-y-6 max-h-[75vh] overflow-y-auto pr-2 custom-scrollbar">
             {/* 1. Hành chính */}
-            <div className="bg-zinc-50 rounded-xl p-4 border border-zinc-200 space-y-3">
+            <div className="bg-zinc-50 rounded-none p-4 border border-zinc-200 space-y-3">
               <h4 className="text-xs font-black text-tmmc-dark uppercase tracking-wider flex items-center gap-2">
                 <User className="w-4 h-4 text-tmmc-light" />
                 I. Thông Tin Hành Chính & Chi Trả
@@ -2762,23 +2762,23 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
             </div>
 
             {/* 2. Thể lực */}
-            <div className="bg-blue-50/50 rounded-xl p-4 border border-blue-200/80 space-y-3">
+            <div className="bg-blue-50/50 rounded-none p-4 border border-blue-200/80 space-y-3">
               <h4 className="text-xs font-black text-blue-900 uppercase tracking-wider flex items-center gap-2">
                 <Activity className="w-4 h-4 text-blue-600" />
                 II. Kết Quả Khám Thể Lực
               </h4>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 text-xs text-center">
-                <div className="bg-white p-2 rounded-lg border border-blue-100"><span className="text-zinc-400 block text-[10px]">Chiều cao</span><span className="font-bold font-mono text-blue-900">{selectedRecord.chieuCao} cm</span></div>
-                <div className="bg-white p-2 rounded-lg border border-blue-100"><span className="text-zinc-400 block text-[10px]">Cân nặng</span><span className="font-bold font-mono text-blue-900">{selectedRecord.canNang} kg</span></div>
-                <div className="bg-white p-2 rounded-lg border border-blue-100"><span className="text-zinc-400 block text-[10px]">Mạch</span><span className="font-bold font-mono text-blue-900">{selectedRecord.mach} l/p</span></div>
-                <div className="bg-white p-2 rounded-lg border border-blue-100"><span className="text-zinc-400 block text-[10px]">Huyết áp</span><span className="font-bold font-mono text-blue-900">{selectedRecord.huyetApTT}/{selectedRecord.huyetApTTr}</span></div>
-                <div className="bg-white p-2 rounded-lg border border-blue-100"><span className="text-zinc-400 block text-[10px]">Nhịp thở</span><span className="font-bold font-mono text-blue-900">{selectedRecord.nhipTho} l/p</span></div>
-                <div className="bg-white p-2 rounded-lg border border-blue-100"><span className="text-zinc-400 block text-[10px]">Thể lực</span><span className="font-black text-blue-700">{selectedRecord.phanLoaiTheLuc}</span></div>
+                <div className="bg-white p-2 rounded-none border border-blue-100"><span className="text-zinc-400 block text-[10px]">Chiều cao</span><span className="font-bold font-mono text-blue-900">{selectedRecord.chieuCao} cm</span></div>
+                <div className="bg-white p-2 rounded-none border border-blue-100"><span className="text-zinc-400 block text-[10px]">Cân nặng</span><span className="font-bold font-mono text-blue-900">{selectedRecord.canNang} kg</span></div>
+                <div className="bg-white p-2 rounded-none border border-blue-100"><span className="text-zinc-400 block text-[10px]">Mạch</span><span className="font-bold font-mono text-blue-900">{selectedRecord.mach} l/p</span></div>
+                <div className="bg-white p-2 rounded-none border border-blue-100"><span className="text-zinc-400 block text-[10px]">Huyết áp</span><span className="font-bold font-mono text-blue-900">{selectedRecord.huyetApTT}/{selectedRecord.huyetApTTr}</span></div>
+                <div className="bg-white p-2 rounded-none border border-blue-100"><span className="text-zinc-400 block text-[10px]">Nhịp thở</span><span className="font-bold font-mono text-blue-900">{selectedRecord.nhipTho} l/p</span></div>
+                <div className="bg-white p-2 rounded-none border border-blue-100"><span className="text-zinc-400 block text-[10px]">Thể lực</span><span className="font-black text-blue-700">{selectedRecord.phanLoaiTheLuc}</span></div>
               </div>
             </div>
 
             {/* 3. Xét nghiệm eLab */}
-            <div className="bg-amber-50/50 rounded-xl p-4 border border-amber-200/80 space-y-3">
+            <div className="bg-amber-50/50 rounded-none p-4 border border-amber-200/80 space-y-3">
               <h4 className="text-xs font-black text-amber-900 uppercase tracking-wider flex items-center gap-2">
                 <FileSpreadsheet className="w-4 h-4 text-amber-600" />
                 III. Kết Quả Xét Nghiệm eLab
@@ -2796,7 +2796,7 @@ export const HealthCheckupManagement: React.FC<{ currentUser: UserProfile }> = (
             </div>
 
             {/* 4. Kết luận */}
-            <div className="bg-indigo-50/50 rounded-xl p-4 border border-indigo-200/80 space-y-2">
+            <div className="bg-indigo-50/50 rounded-none p-4 border border-indigo-200/80 space-y-2">
               <h4 className="text-xs font-black text-indigo-900 uppercase tracking-wider">IV. Kết Luận & Phân Loại Sức Khỏe</h4>
               <p className="text-xs"><span className="font-bold text-indigo-950">Chẩn đoán / ICD:</span> {selectedRecord.ketLuanICD}</p>
               <p className="text-xs"><span className="font-bold text-indigo-950">Phân loại sức khỏe:</span> <span className="font-black text-indigo-700">{selectedRecord.phanLoaiSucKhoe}</span></p>

@@ -42,7 +42,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-zinc-50 flex flex-col items-center justify-center p-6 text-zinc-800">
-          <div className="max-w-xl w-full bg-white rounded-3xl shadow-xl border border-zinc-200 p-8 text-center space-y-6">
+          <div className="max-w-xl w-full bg-white rounded-none shadow-xl border border-zinc-200 p-8 text-center space-y-6">
             <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
               <AlertTriangle className="w-8 h-8" />
             </div>
@@ -55,7 +55,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
             </div>
 
             {this.state.error && (
-              <div className="bg-zinc-900 text-zinc-200 text-left p-4 rounded-xl text-xs font-mono overflow-x-auto max-h-48 border border-zinc-800">
+              <div className="bg-zinc-900 text-zinc-200 text-left p-4 rounded-none text-xs font-mono overflow-x-auto max-h-48 border border-zinc-800">
                 <p className="font-bold text-rose-400 mb-1">{this.state.error.toString()}</p>
                 {this.state.errorInfo?.componentStack && (
                   <pre className="text-zinc-500 text-[10px] leading-tight whitespace-pre-wrap">
@@ -68,13 +68,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <button
                 onClick={this.handleReset}
-                className="w-full sm:w-auto px-5 py-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-medium text-sm rounded-xl transition-colors"
+                className="w-full sm:w-auto px-5 py-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-medium text-sm rounded-none transition-colors"
               >
                 Thử lại giao diện
               </button>
               <button
                 onClick={this.handleReload}
-                className="w-full sm:w-auto px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-sm rounded-xl transition-colors flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-sm rounded-none transition-colors flex items-center justify-center gap-2"
               >
                 <RefreshCw className="w-4 h-4" />
                 Tải lại trang

@@ -44,7 +44,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
               className={cn(
-                "min-w-[300px] max-w-md p-4 rounded-xl shadow-2xl border flex items-start gap-3 pointer-events-auto",
+                "min-w-[300px] max-w-md p-4 rounded-none shadow-2xl border flex items-start gap-3 pointer-events-auto",
                 toast.type === 'success' ? "bg-green-50 border-green-100 text-green-800" :
                 toast.type === 'error' ? "bg-red-50 border-red-100 text-red-800" :
                 "bg-blue-50 border-blue-100 text-blue-800"
@@ -58,7 +58,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 <p className="text-sm font-medium">{toast.message}</p>
               </div>
               
-              <button onClick={() => removeToast(toast.id)} className="p-1 hover:bg-black/5 rounded-lg transition-colors">
+              <button onClick={() => removeToast(toast.id)} className="p-1 hover:bg-black/5 rounded-none transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </motion.div>

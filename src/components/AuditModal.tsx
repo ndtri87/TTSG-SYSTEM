@@ -258,7 +258,7 @@ export const AuditModal: React.FC<{
               className="w-full !mb-0"
             />
             {newAudit.signedReportUrl && (
-              <div className="mt-2.5 flex items-center gap-3 bg-emerald-50 text-emerald-805 border border-emerald-150 p-2 rounded-xl text-[10px] font-bold">
+              <div className="mt-2.5 flex items-center gap-3 bg-emerald-50 text-emerald-805 border border-emerald-150 p-2 rounded-none text-[10px] font-bold">
                 <span className="truncate flex-1">📋 Đã liên kết: {newAudit.signedReportUrl}</span>
                 <button 
                   type="button" 
@@ -286,14 +286,14 @@ export const AuditModal: React.FC<{
                 <div className="flex flex-col gap-1.5 col-span-1">
                   <div className="flex justify-between items-center h-5">
                     <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Tên tài sản</span>
-                    <div className="flex bg-zinc-100 rounded-lg p-0.5 text-[10px] border border-zinc-200">
+                    <div className="flex bg-zinc-100 rounded-none p-0.5 text-[10px] border border-zinc-200">
                       <button
                         type="button" 
                         onClick={() => {
                           setAssetSource('system');
                           setCurrentAsset(prev => ({ ...prev, assetName: '' }));
                         }}
-                        className={`px-1.5 py-0.5 rounded-md font-extrabold transition-all duration-150 ${assetSource === 'system' ? 'bg-white shadow text-tmmc-light' : 'text-zinc-500 hover:text-zinc-700'}`}
+                        className={`px-1.5 py-0.5 rounded-none font-extrabold transition-all duration-150 ${assetSource === 'system' ? 'bg-white shadow text-tmmc-light' : 'text-zinc-500 hover:text-zinc-700'}`}
                       >Hệ thống ({assets.length})</button>
                       <button
                         type="button"
@@ -301,7 +301,7 @@ export const AuditModal: React.FC<{
                           setAssetSource('preset');
                           setCurrentAsset(prev => ({ ...prev, assetName: '' }));
                         }}
-                        className={`px-1.5 py-0.5 rounded-md font-extrabold transition-all duration-150 ${assetSource === 'preset' ? 'bg-white shadow text-tmmc-light' : 'text-zinc-500 hover:text-zinc-700'}`}
+                        className={`px-1.5 py-0.5 rounded-none font-extrabold transition-all duration-150 ${assetSource === 'preset' ? 'bg-white shadow text-tmmc-light' : 'text-zinc-500 hover:text-zinc-700'}`}
                       >Mẫu ({presetAssets.length})</button>
                     </div>
                   </div>

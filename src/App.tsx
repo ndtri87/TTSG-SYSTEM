@@ -147,9 +147,9 @@ const AuthPage: React.FC = () => {
           <p className="text-zinc-400 font-bold uppercase tracking-[0.2em] text-[10px]">TTSG System</p>
         </div>
 
-        <div className="bg-white/80 backdrop-blur-2xl rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 shadow-2xl border border-white/50">
+        <div className="bg-white/80 backdrop-blur-2xl rounded-none p-6 sm:p-10 shadow-2xl border border-white/50">
             {authError && (
-              <div className="mb-6 p-4 bg-rose-50 text-rose-600 border border-rose-100 rounded-2xl text-xs font-bold leading-relaxed">
+              <div className="mb-6 p-4 bg-rose-50 text-rose-600 border border-rose-100 rounded-none text-xs font-bold leading-relaxed">
                 {authError}
               </div>
             )}
@@ -182,7 +182,7 @@ const AuthPage: React.FC = () => {
 
               <Button 
                 type="submit"
-                className="w-full h-14 text-sm rounded-xl font-bold shadow-lg shadow-none" 
+                className="w-full h-14 text-sm rounded-none font-bold shadow-lg shadow-none" 
                 disabled={isSubmitting || loading}
               >
                 {isSubmitting ? 'Đang xác thực...' : 'Đăng nhập'}
@@ -597,7 +597,7 @@ const MainApp: React.FC = () => {
         <header className="h-16 md:h-20 bg-white/80 backdrop-blur-xl border-b border-zinc-200/50 flex items-center justify-between px-4 md:px-8 z-20 shrink-0">
           <div className="flex items-center gap-3 md:gap-8">
             <button 
-              className="md:hidden p-2 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition-colors"
+              className="md:hidden p-2 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-none transition-colors"
               onClick={() => setIsMobileMenuOpen(true)}
             >
               <Menu className="w-6 h-6" />
@@ -630,7 +630,7 @@ const MainApp: React.FC = () => {
                <input 
                  type="text" 
                  placeholder="Tìm kiếm thông tin..." 
-                 className="pl-11 pr-6 py-3 bg-zinc-100 border-2 border-transparent rounded-2xl text-sm font-medium focus:outline-none focus:ring-0 focus:border-tmmc-light/20 focus:bg-white transition-all w-80 shadow-inner"
+                 className="pl-11 pr-6 py-3 bg-zinc-100 border-2 border-transparent rounded-none text-sm font-medium focus:outline-none focus:ring-0 focus:border-tmmc-light/20 focus:bg-white transition-all w-80 shadow-inner"
                  value={searchQuery}
                  onChange={(e) => setSearchQuery(e.target.value)}
                />
@@ -642,7 +642,7 @@ const MainApp: React.FC = () => {
                 <button 
                   onClick={() => setIsNotificationOpen(!isNotificationOpen)}
                   className={cn(
-                    "w-12 h-12 flex items-center justify-center text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-2xl transition-all relative border border-zinc-200/50 shadow-sm",
+                    "w-12 h-12 flex items-center justify-center text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-none transition-all relative border border-zinc-200/50 shadow-sm",
                     isNotificationOpen && "bg-zinc-900 text-white shadow-lg shadow-zinc-900/10 border-zinc-900"
                   )}
                 >

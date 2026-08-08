@@ -333,7 +333,7 @@ const AttachmentUpload: React.FC<{
         chứng từ:
       </label>
       {fileName ? (
-        <div className="flex items-center justify-between p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl">
+        <div className="flex items-center justify-between p-2.5 bg-emerald-50 border border-emerald-200 rounded-none">
           <span className="font-mono text-[11px] text-emerald-800 font-bold truncate max-w-[280px] flex items-center gap-1.5">
             <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />{" "}
             {fileName}
@@ -354,7 +354,7 @@ const AttachmentUpload: React.FC<{
           }}
           onDragLeave={() => setIsDragOver(false)}
           onDrop={handleDrop}
-          className={`flex flex-col items-center justify-center p-3.5 border border-dashed rounded-xl cursor-pointer transition-all ${
+          className={`flex flex-col items-center justify-center p-3.5 border border-dashed rounded-none cursor-pointer transition-all ${
             isDragOver
               ? "border-tmmc-light bg-tmmc-light/5"
               : "border-zinc-300 bg-zinc-50 hover:bg-zinc-100"
@@ -2674,7 +2674,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
       {activeSubTab === "overview" && (
         <div className="space-y-6">
           {/* Section banner and title - Polished Mercurial theme header block */}
-          <div className="bg-gradient-to-r from-zinc-900 via-zinc-800 to-indigo-950 p-6 rounded-2xl border border-zinc-200/10 shadow-lg text-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative overflow-hidden">
+          <div className="bg-gradient-to-r from-zinc-900 via-zinc-800 to-indigo-950 p-6 rounded-none border border-zinc-200/10 shadow-lg text-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.15),transparent_45%)]" />
             <div className="relative z-10">
               <h1 className="text-xl font-black tracking-tight flex items-center gap-2">
@@ -2701,7 +2701,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
           {/* KPI Cards in Mercurial Premium design - sleek, flat, fine-bordered, rich values */}
           <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-6 gap-4">
-            <div className="bg-white border border-zinc-200/80 rounded-2xl p-4.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-all duration-300 flex flex-col justify-between">
+            <div className="bg-white border border-zinc-200/80 rounded-none p-4.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-all duration-300 flex flex-col justify-between">
               <div className="flex justify-between items-start text-zinc-400">
                 <span className="text-[10px] uppercase font-black tracking-wider block">
                   Tổng chi tiêu
@@ -2717,7 +2717,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               </div>
             </div>
 
-            <div className="bg-white border border-zinc-200/80 rounded-2xl p-4.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-all duration-300 flex flex-col justify-between">
+            <div className="bg-white border border-zinc-200/80 rounded-none p-4.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-all duration-300 flex flex-col justify-between">
               <div className="flex justify-between items-start text-zinc-400">
                 <span className="text-[10px] uppercase font-black tracking-wider block">
                   PR đã nhận
@@ -2733,7 +2733,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               </div>
             </div>
 
-            <div className="bg-white border border-zinc-200/80 rounded-2xl p-4.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-all duration-300 flex flex-col justify-between">
+            <div className="bg-white border border-zinc-200/80 rounded-none p-4.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-all duration-300 flex flex-col justify-between">
               <div className="flex justify-between items-start text-zinc-400">
                 <span className="text-[10px] uppercase font-black tracking-wider block">
                   Tỷ lệ lên đơn
@@ -2749,7 +2749,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               </div>
             </div>
 
-            <div className="bg-white border border-zinc-200/80 rounded-2xl p-4.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-all duration-300 flex flex-col justify-between">
+            <div className="bg-white border border-zinc-200/80 rounded-none p-4.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-all duration-300 flex flex-col justify-between">
               <div className="flex justify-between items-start text-zinc-400">
                 <span className="text-[10px] uppercase font-black tracking-wider block">
                   NCC giao dịch
@@ -2766,7 +2766,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             </div>
 
             {/* Sắp hết hạn Card (Yellow/Amber container matching the picture) */}
-            <div className="bg-amber-50/35 border border-amber-200 rounded-2xl p-4.5 shadow-[0_2px_8px_rgba(245,158,11,0.03)] hover:shadow-[0_4px_16px_rgba(245,158,11,0.06)] transition-all duration-300 flex flex-col justify-between">
+            <div className="bg-amber-50/35 border border-amber-200 rounded-none p-4.5 shadow-[0_2px_8px_rgba(245,158,11,0.03)] hover:shadow-[0_4px_16px_rgba(245,158,11,0.06)] transition-all duration-300 flex flex-col justify-between">
               <div className="flex justify-between items-start text-amber-600">
                 <span className="text-[10px] uppercase font-black tracking-wider block">
                   PO Chờ Nhận
@@ -2783,7 +2783,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             </div>
 
             {/* Quá hạn Card (Red Container matching the picture) */}
-            <div className="bg-rose-50/35 border border-rose-200 rounded-2xl p-4.5 shadow-[0_2px_8px_rgba(244,63,94,0.03)] hover:shadow-[0_4px_16px_rgba(244,63,94,0.06)] transition-all duration-300 flex flex-col justify-between">
+            <div className="bg-rose-50/35 border border-rose-200 rounded-none p-4.5 shadow-[0_2px_8px_rgba(244,63,94,0.03)] hover:shadow-[0_4px_16px_rgba(244,63,94,0.06)] transition-all duration-300 flex flex-col justify-between">
               <div className="flex justify-between items-start text-rose-600">
                 <span className="text-[10px] uppercase font-black tracking-wider block">
                   HS Chờ Chi
@@ -2801,12 +2801,12 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
           </div>
 
           {/* WIP Progress cards row - Mercurial premium step indicator block */}
-          <div className="bg-white border border-zinc-200/80 rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.02)] space-y-4">
+          <div className="bg-white border border-zinc-200/80 rounded-none p-6 shadow-[0_2px_8px_rgba(0,0,0,0.02)] space-y-4">
             <h3 className="text-[11px] font-black text-zinc-400 uppercase tracking-widest block">
               Tiến độ quy trình (Work in Progress)
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-xl text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
+              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-none text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
                 <div className="w-9 h-9 rounded-full bg-tmmc-light/10 border border-tmmc-light/20 text-tmmc-light flex items-center justify-center mx-auto shadow-sm">
                   <FileText className="w-4 h-4" />
                 </div>
@@ -2818,7 +2818,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </p>
               </div>
 
-              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-xl text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
+              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-none text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
                 <div className="w-9 h-9 rounded-full bg-tmmc-light/10 border border-tmmc-light/20 text-tmmc-light flex items-center justify-center mx-auto shadow-sm">
                   <ShoppingCart className="w-4 h-4" />
                 </div>
@@ -2830,7 +2830,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </p>
               </div>
 
-              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-xl text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
+              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-none text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
                 <div className="w-9 h-9 rounded-full bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center mx-auto shadow-sm">
                   <Truck className="w-4 h-4" />
                 </div>
@@ -2842,7 +2842,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </p>
               </div>
 
-              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-xl text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
+              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-none text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
                 <div className="w-9 h-9 rounded-full bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center mx-auto shadow-sm">
                   <AlertTriangle className="w-4 h-4" />
                 </div>
@@ -2854,7 +2854,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </p>
               </div>
 
-              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-xl text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
+              <div className="bg-zinc-50 border border-zinc-200/50 p-4 rounded-none text-center space-y-2.5 transition-all hover:bg-zinc-100 hover:shadow-sm">
                 <div className="w-9 h-9 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
                   <CheckCircle className="w-4 h-4" />
                 </div>
@@ -2871,7 +2871,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
           {/* Charts Row */}
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
             {/* Xu hướng chi tiêu Line Chart (Takes 3 cols) */}
-            <div className="lg:col-span-3 bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+            <div className="lg:col-span-3 bg-white border border-zinc-200/80 rounded-none p-5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-4 border-b border-zinc-100 mb-2">
                 <div>
                   <h3 className="text-sm font-black text-zinc-900 font-sans uppercase tracking-wider">
@@ -2888,12 +2888,12 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       setIsBudgetModalOpen(true);
                     }}
                     variant="default"
-                    className="h-7 text-[10px] font-black border border-zinc-200 text-zinc-800 bg-zinc-50 hover:bg-zinc-100 flex items-center gap-1.5 px-3 py-1 rounded-lg transition-all"
+                    className="h-7 text-[10px] font-black border border-zinc-200 text-zinc-800 bg-zinc-50 hover:bg-zinc-100 flex items-center gap-1.5 px-3 py-1 rounded-none transition-all"
                   >
                     <Settings2 className="w-3.5 h-3.5 text-zinc-600" /> Nhập
                     Ngân sách
                   </Button>
-                  <span className="text-[10px] bg-tmmc-light/10 border border-tmmc-light/20 text-tmmc-dark px-2 py-0.5 rounded-lg font-black uppercase tracking-wider">
+                  <span className="text-[10px] bg-tmmc-light/10 border border-tmmc-light/20 text-tmmc-dark px-2 py-0.5 rounded-none font-black uppercase tracking-wider">
                     Năm nay
                   </span>
                 </div>
@@ -3004,7 +3004,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               className="lg:col-span-5 border-tmmc-light/20 shadow-md border-t-4"
               title="Phân tích Chi phí sử dụng theo Khoa/Phòng"
               actions={
-                <span className="text-[10px] font-black text-tmmc-light bg-tmmc-light/10 px-2 py-1 rounded-md">
+                <span className="text-[10px] font-black text-tmmc-light bg-tmmc-light/10 px-2 py-1 rounded-none">
                   Dữ liệu phân bổ dựa trên PR
                 </span>
               }
@@ -3071,7 +3071,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
           </div>
 
           {/* Đơn hàng cần chú ý (Recent & Pending) */}
-          <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
+          <div className="bg-white border border-zinc-200/80 rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
             <div className="px-5 py-4 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/30">
               <div>
                 <h3 className="text-sm font-black text-zinc-900 uppercase tracking-wider">
@@ -3080,7 +3080,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <p className="text-[10px] text-zinc-400 font-medium">Báo cáo cập nhật tình trạng giao dịch đề xuất</p>
               </div>
               <button
-                className="text-tmmc-light text-[11px] font-black hover:underline px-3 py-1 bg-tmmc-light/10 border border-tmmc-light/10 rounded-lg"
+                className="text-tmmc-light text-[11px] font-black hover:underline px-3 py-1 bg-tmmc-light/10 border border-tmmc-light/10 rounded-none"
                 onClick={() => setActiveSubTab("overview")}
               >
                 Xem tất cả
@@ -3175,7 +3175,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         </td>
                         <td className="p-3 text-center">
                           <select
-                            className={`text-[10px] font-black uppercase rounded-lg border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light`}
+                            className={`text-[10px] font-black uppercase rounded-none border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light`}
                             value={item.status}
                             onChange={async (e) => {
                               try {
@@ -3219,7 +3219,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                 }
                               );
                             }}
-                            className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition-all"
+                            className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-none transition-all"
                             title="Xóa đề xuất"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -3251,14 +3251,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             <div className="flex flex-wrap gap-2 shrink-0">
               <button
                 onClick={exportPRToCSV}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white transition-all font-bold rounded-xl h-9 px-3 text-xs flex items-center gap-1.5 shadow-sm"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white transition-all font-bold rounded-none h-9 px-3 text-xs flex items-center gap-1.5 shadow-sm"
                 title="Xuất danh sách đề xuất PR hiện tại ra Excel/CSV"
               >
                 <Download className="w-3.5 h-3.5" /> Xuất Excel
               </button>
               <Button
                 onClick={() => setIsPRModalOpen(true)}
-                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-xl h-9 text-xs flex items-center gap-1.5 shadow-sm"
+                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-none h-9 text-xs flex items-center gap-1.5 shadow-sm"
               >
                 <Plus className="w-4 h-4" /> Lập phiếu đề xuất PR
               </Button>
@@ -3266,7 +3266,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
           </div>
 
           {/* Search + filter bar */}
-          <div className="bg-white border border-zinc-200/80 p-4 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col md:flex-row items-center gap-3">
+          <div className="bg-white border border-zinc-200/80 p-4 rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col md:flex-row items-center gap-3">
             <div className="relative flex-1 w-full">
               <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-zinc-400" />
               <Input
@@ -3278,7 +3278,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             </div>
             <div className="flex gap-2 w-full md:w-auto">
               <select
-                className="border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-xs font-bold"
+                className="border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-xs font-bold"
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
               >
@@ -3291,7 +3291,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               </select>
 
               <select
-                className="border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-xs font-bold"
+                className="border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-xs font-bold"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
@@ -3304,7 +3304,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             </div>
           </div>
 
-          <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
+          <div className="bg-white border border-zinc-200/80 rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
             <div className="overflow-x-auto text-xs">
               <table className="w-full text-left font-bold text-zinc-700">
                 <thead className="bg-zinc-50/70 border-b border-zinc-150 text-[9px] font-black text-zinc-400 uppercase tracking-widest">
@@ -3412,7 +3412,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           </td>
                           <td className="p-4 text-center">
                             <select
-                              className="text-[10px] font-black uppercase rounded-lg border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light disabled:opacity-60 disabled:cursor-not-allowed"
+                              className="text-[10px] font-black uppercase rounded-none border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light disabled:opacity-60 disabled:cursor-not-allowed"
                               value={item.status}
                               disabled={!hasPermission('purchasing_pr_edit')}
                               onChange={async (e) => {
@@ -3443,7 +3443,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                   setEditingPR(item);
                                   setIsEditPRModalOpen(true);
                                 }}
-                                className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-lg transition-all"
+                                className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-none transition-all"
                                 title="Chỉnh sửa PR"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -3452,7 +3452,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                 onClick={() =>
                                   setPrintItem({ type: "PR", data: item })
                                 }
-                                className="p-1.5 text-zinc-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all"
+                                className="p-1.5 text-zinc-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-none transition-all"
                                 title="In đề xuất PR"
                               >
                                 <Printer className="w-3.5 h-3.5" />
@@ -3478,7 +3478,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                       }
                                     );
                                   }}
-                                  className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition-all"
+                                  className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-none transition-all"
                                   title="Xóa đề xuất"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -3511,10 +3511,10 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0 self-stretch sm:self-auto">
-              <div className="bg-zinc-100 p-0.5 rounded-xl border border-zinc-200 flex items-center">
+              <div className="bg-zinc-100 p-0.5 rounded-none border border-zinc-200 flex items-center">
                 <button
                   onClick={() => setSupplierViewMode("grid")}
-                  className={`p-1.5 rounded-lg transition-all ${
+                  className={`p-1.5 rounded-none transition-all ${
                     supplierViewMode === "grid"
                       ? "bg-white text-tmmc-light shadow-sm"
                       : "text-zinc-500 hover:text-zinc-800"
@@ -3525,7 +3525,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </button>
                 <button
                   onClick={() => setSupplierViewMode("list")}
-                  className={`p-1.5 rounded-lg transition-all ${
+                  className={`p-1.5 rounded-none transition-all ${
                     supplierViewMode === "list"
                       ? "bg-white text-tmmc-light shadow-sm"
                       : "text-zinc-500 hover:text-zinc-800"
@@ -3538,7 +3538,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
               <Button
                 onClick={() => setIsSupplierModalOpen(true)}
-                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-xl h-9 text-xs flex-1 sm:flex-none shadow-sm"
+                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-none h-9 text-xs flex-1 sm:flex-none shadow-sm"
               >
                 <Plus className="w-4 h-4 mr-1" /> Thêm Nhà Cung Cấp
               </Button>
@@ -3546,7 +3546,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
           </div>
 
           {/* Quick Search, Filter & Export Control Bar */}
-          <div className="bg-white border border-zinc-200/80 rounded-2xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col lg:flex-row items-center gap-3">
+          <div className="bg-white border border-zinc-200/80 rounded-none p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col lg:flex-row items-center gap-3">
             {/* Quick Search */}
             <div className="relative w-full lg:flex-1">
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
@@ -3555,7 +3555,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 value={supplierSearch}
                 onChange={(e) => setSupplierSearch(e.target.value)}
                 placeholder="Tìm kiếm nhanh tên, viết tắt, mã số thuế, liên hệ, SĐT, email, địa chỉ..."
-                className="w-full pl-9 pr-4 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-bold text-zinc-800 placeholder-zinc-400 outline-none focus:ring-1 focus:ring-tmmc-light focus:bg-white transition-all"
+                className="w-full pl-9 pr-4 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold text-zinc-800 placeholder-zinc-400 outline-none focus:ring-1 focus:ring-tmmc-light focus:bg-white transition-all"
               />
             </div>
 
@@ -3565,7 +3565,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               <select
                 value={supplierGroupFilter}
                 onChange={(e) => setSupplierGroupFilter(e.target.value)}
-                className="h-9 px-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-black text-zinc-700 outline-none focus:ring-1 focus:ring-tmmc-light"
+                className="h-9 px-3 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-black text-zinc-700 outline-none focus:ring-1 focus:ring-tmmc-light"
               >
                 <option value="all">Tất cả Lĩnh Vực</option>
                 {dynamicCategories.map((label) => (
@@ -3577,7 +3577,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               <select
                 value={supplierRatingFilter}
                 onChange={(e) => setSupplierRatingFilter(e.target.value)}
-                className="h-9 px-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-black text-zinc-700 outline-none focus:ring-1 focus:ring-tmmc-light"
+                className="h-9 px-3 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-black text-zinc-700 outline-none focus:ring-1 focus:ring-tmmc-light"
               >
                 <option value="all">Tất cả Đánh giá</option>
                 <option value="5">⭐⭐⭐⭐⭐ (5 sao)</option>
@@ -3591,7 +3591,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               <select
                 value={supplierStatusFilter}
                 onChange={(e) => setSupplierStatusFilter(e.target.value)}
-                className="h-9 px-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-black text-zinc-700 outline-none focus:ring-1 focus:ring-tmmc-light"
+                className="h-9 px-3 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-black text-zinc-700 outline-none focus:ring-1 focus:ring-tmmc-light"
               >
                 <option value="all">Tất cả Trạng thái</option>
                 <option value="active">Đang hoạt động</option>
@@ -3603,7 +3603,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             <div className="flex gap-2 w-full lg:w-auto shrink-0">
               <Button
                 onClick={exportSuppliersToCSV}
-                className="h-9 px-4 bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 transition-all font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm w-full lg:w-auto"
+                className="h-9 px-4 bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 transition-all font-bold rounded-none text-xs flex items-center justify-center gap-1.5 shadow-sm w-full lg:w-auto"
               >
                 <Download className="w-3.5 h-3.5" /> Xuất Excel
               </Button>
@@ -3632,7 +3632,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
           {supplierViewMode === "grid" ? (
             filteredSuppliers.length === 0 ? (
-              <div className="bg-white border border-zinc-200/80 rounded-2xl p-12 text-center text-zinc-400 font-normal shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+              <div className="bg-white border border-zinc-200/80 rounded-none p-12 text-center text-zinc-400 font-normal shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
                 Không tìm thấy nhà cung cấp nào phù hợp với bộ lọc hoặc tìm kiếm.
               </div>
             ) : (
@@ -3640,7 +3640,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 {filteredSuppliers.map((sup) => (
                   <div
                     key={sup.id}
-                    className="bg-white border border-zinc-200/80 rounded-2xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:ring-1 hover:ring-zinc-400 transition-all space-y-3"
+                    className="bg-white border border-zinc-200/80 rounded-none p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:ring-1 hover:ring-zinc-400 transition-all space-y-3"
                   >
                     <div className="flex justify-between items-start gap-2">
                       <div className="space-y-1 flex-1 min-w-0">
@@ -3663,7 +3663,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <div className="flex gap-1 shrink-0">
                         <button
                           onClick={() => setSelectedDetailSupplier(sup)}
-                          className="p-1 text-zinc-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
+                          className="p-1 text-zinc-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-none transition-colors"
                           title="Xem chi tiết nhà cung cấp"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -3673,7 +3673,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             setEditingSupplier(sup);
                             setIsEditSupplierModalOpen(true);
                           }}
-                          className="p-1 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-lg transition-colors"
+                          className="p-1 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-none transition-colors"
                           title="Chỉnh sửa nhà cung cấp"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -3698,7 +3698,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               }
                             );
                           }}
-                          className="p-1 text-zinc-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                          className="p-1 text-zinc-400 hover:text-rose-600 hover:bg-rose-50 rounded-none transition-colors"
                           title="Xóa nhà cung cấp"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -3732,7 +3732,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     </div>
 
                     <div className="border-t border-zinc-100 pt-3 flex justify-between items-center">
-                      <span className={`text-[10px] border px-2 py-0.5 rounded-md font-black uppercase ${getCategoryBadgeStyle(sup.group)}`}>
+                      <span className={`text-[10px] border px-2 py-0.5 rounded-none font-black uppercase ${getCategoryBadgeStyle(sup.group)}`}>
                         {getCategoryLabel(sup.group)}
                       </span>
                       <div className="flex items-center gap-0.5">
@@ -3749,7 +3749,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               </div>
             )
           ) : (
-            <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
+            <div className="bg-white border border-zinc-200/80 rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
               <div className="overflow-x-auto text-xs">
                 <table className="w-full text-left font-bold text-zinc-700">
                   <thead className="bg-zinc-50/70 border-b border-zinc-150 text-[9px] font-black text-zinc-400 uppercase tracking-widest">
@@ -3799,7 +3799,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             {sup.taxCode}
                           </td>
                           <td className="p-4">
-                            <span className={`text-[10px] border px-2 py-0.5 rounded-md font-black uppercase ${getCategoryBadgeStyle(sup.group)}`}>
+                            <span className={`text-[10px] border px-2 py-0.5 rounded-none font-black uppercase ${getCategoryBadgeStyle(sup.group)}`}>
                               {getCategoryLabel(sup.group)}
                             </span>
                           </td>
@@ -3851,7 +3851,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             <div className="flex items-center justify-center gap-1.5">
                               <button
                                 onClick={() => setSelectedDetailSupplier(sup)}
-                                className="p-1 px-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 rounded-lg transition-colors"
+                                className="p-1 px-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 rounded-none transition-colors"
                                 title="Xem chi tiết"
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -3861,7 +3861,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                   setEditingSupplier(sup);
                                   setIsEditSupplierModalOpen(true);
                                 }}
-                                className="p-1 px-1.5 bg-tmmc-light/10 text-tmmc-light hover:bg-tmmc-light/15 rounded-lg transition-colors"
+                                className="p-1 px-1.5 bg-tmmc-light/10 text-tmmc-light hover:bg-tmmc-light/15 rounded-none transition-colors"
                                 title="Chỉnh sửa"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -3886,7 +3886,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                     }
                                   );
                                 }}
-                                className="p-1 px-1.5 bg-rose-50 text-rose-600 hover:bg-rose-150 rounded-lg transition-colors"
+                                className="p-1 px-1.5 bg-rose-50 text-rose-600 hover:bg-rose-150 rounded-none transition-colors"
                                 title="Xóa"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -3919,14 +3919,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             <div className="flex flex-wrap gap-2 shrink-0">
               <button
                 onClick={exportPOToCSV}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white transition-all font-bold rounded-xl h-9 px-3 text-xs flex items-center gap-1.5 shadow-sm"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white transition-all font-bold rounded-none h-9 px-3 text-xs flex items-center gap-1.5 shadow-sm"
                 title="Xuất danh sách PO hiện tại ra Excel/CSV"
               >
                 <Download className="w-3.5 h-3.5" /> Xuất Excel
               </button>
               <Button
                 onClick={() => setIsPOModalOpen(true)}
-                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-xl h-9 text-xs flex items-center gap-1.5 shadow-sm"
+                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-none h-9 text-xs flex items-center gap-1.5 shadow-sm"
               >
                 <Plus className="w-4 h-4" /> Phát hành PO Mới
               </Button>
@@ -3934,7 +3934,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
           </div>
 
           {/* Search + filter bar */}
-          <div className="bg-white border border-zinc-200/80 p-4 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col md:flex-row items-center gap-3">
+          <div className="bg-white border border-zinc-200/80 p-4 rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col md:flex-row items-center gap-3">
             <div className="relative flex-1 w-full">
               <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-zinc-400" />
               <input
@@ -3942,12 +3942,12 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 value={poSearchQuery}
                 onChange={(e) => setPoSearchQuery(e.target.value)}
                 placeholder="Tìm số PO, mã PR liên kết, nhà cung cấp, bộ phận..."
-                className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-zinc-200 bg-white placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
+                className="w-full pl-10 pr-4 py-2.5 text-xs rounded-none border border-zinc-200 bg-white placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
               />
             </div>
             <div className="flex gap-2 w-full md:w-auto shrink-0">
               <select
-                className="border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-xs font-bold focus:outline-none"
+                className="border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-xs font-bold focus:outline-none"
                 value={poDeliveryFilter}
                 onChange={(e) => setPoDeliveryFilter(e.target.value)}
               >
@@ -3958,7 +3958,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               </select>
 
               <select
-                className="border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-xs font-bold focus:outline-none"
+                className="border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-xs font-bold focus:outline-none"
                 value={poPaymentFilter}
                 onChange={(e) => setPoPaymentFilter(e.target.value)}
               >
@@ -3969,7 +3969,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             </div>
           </div>
 
-          <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
+          <div className="bg-white border border-zinc-200/80 rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
             <div className="overflow-x-auto text-xs">
               <table className="w-full text-left font-bold text-zinc-700">
                 <thead className="bg-zinc-50/70 border-b border-zinc-150 text-[9px] font-black text-zinc-400 uppercase tracking-widest">
@@ -4036,7 +4036,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </td>
                       <td className="p-4 text-center">
                         <select
-                          className="text-[10px] font-black uppercase rounded-lg border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light"
+                          className="text-[10px] font-black uppercase rounded-none border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light"
                           value={normalizeDeliveryStatus(po.deliveryStatus)}
                           onChange={async (e) => {
                             try {
@@ -4059,7 +4059,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </td>
                       <td className="p-4 text-center">
                         <select
-                          className="text-[10px] font-black uppercase rounded-lg border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light"
+                          className="text-[10px] font-black uppercase rounded-none border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light"
                           value={normalizePaymentStatus(po.paymentStatus)}
                           onChange={async (e) => {
                             try {
@@ -4084,7 +4084,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         <div className="flex items-center justify-center gap-1">
                           <button
                             onClick={() => setSelectedDetailPO(po)}
-                            className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-lg transition-all"
+                            className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-none transition-all"
                             title="Xem chi tiết PO đầy đủ"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -4094,7 +4094,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               setEditingPO(po);
                               setIsEditPOModalOpen(true);
                             }}
-                            className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-lg transition-all"
+                            className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-none transition-all"
                             title="Sửa PO"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -4103,7 +4103,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             onClick={() =>
                               setPrintItem({ type: "PO", data: po })
                             }
-                            className="p-1.5 text-zinc-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all"
+                            className="p-1.5 text-zinc-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-none transition-all"
                             title="In đơn hàng PO"
                           >
                             <Printer className="w-3.5 h-3.5" />
@@ -4128,7 +4128,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                 }
                               );
                             }}
-                            className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition-all"
+                            className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-none transition-all"
                             title="Xóa PO"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -4159,14 +4159,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             <div className="flex flex-wrap gap-2 shrink-0">
               <button
                 onClick={exportPaymentToCSV}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white transition-all font-bold rounded-xl h-9 px-3 text-xs flex items-center gap-1.5 shadow-sm"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white transition-all font-bold rounded-none h-9 px-3 text-xs flex items-center gap-1.5 shadow-sm"
                 title="Xuất danh sách Đề nghị thanh toán hiện tại ra Excel/CSV"
               >
                 <Download className="w-3.5 h-3.5" /> Xuất Excel
               </button>
               <Button
                 onClick={() => setIsPaymentModalOpen(true)}
-                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-xl h-9 text-xs shadow-sm flex items-center gap-1 shrink-0"
+                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-none h-9 text-xs shadow-sm flex items-center gap-1 shrink-0"
               >
                 <Plus className="w-4 h-4" /> Đề nghị thanh toán
               </Button>
@@ -4174,7 +4174,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
           </div>
 
           {/* Search + filter bar */}
-          <div className="bg-white border border-zinc-200/80 p-4 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col md:flex-row items-center gap-3">
+          <div className="bg-white border border-zinc-200/80 p-4 rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col md:flex-row items-center gap-3">
             <div className="relative flex-1 w-full">
               <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-zinc-400" />
               <input
@@ -4182,12 +4182,12 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 value={paymentSearchQuery}
                 onChange={(e) => setPaymentSearchQuery(e.target.value)}
                 placeholder="Tìm số hồ sơ TT, mã đơn PO, đối tác nhận giải ngân, ghi chú..."
-                className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-zinc-200 bg-white placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
+                className="w-full pl-10 pr-4 py-2.5 text-xs rounded-none border border-zinc-200 bg-white placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
               />
             </div>
             <div className="flex gap-2 w-full md:w-auto shrink-0">
               <select
-                className="border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-xs font-bold focus:outline-none"
+                className="border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-xs font-bold focus:outline-none"
                 value={paymentStatusFilter}
                 onChange={(e) => setPaymentStatusFilter(e.target.value)}
               >
@@ -4198,7 +4198,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             </div>
           </div>
 
-          <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
+          <div className="bg-white border border-zinc-200/80 rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
             <div className="overflow-x-auto text-xs">
               <table className="w-full text-left font-bold text-zinc-700">
                 <thead className="bg-zinc-50/70 border-b border-zinc-150 text-[9px] font-black text-zinc-400 uppercase tracking-widest">
@@ -4241,7 +4241,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </td>
                       <td className="p-4 text-center">
                         <select
-                          className="text-[10px] font-black uppercase rounded-lg border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light"
+                          className="text-[10px] font-black uppercase rounded-none border border-zinc-200 p-1 px-2 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light"
                           value={p.status}
                           onChange={async (e) => {
                             try {
@@ -4268,7 +4268,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             onClick={() =>
                               setPrintItem({ type: "PAYMENT", data: p })
                             }
-                            className="p-1.5 text-zinc-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all"
+                            className="p-1.5 text-zinc-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-none transition-all"
                             title="In yêu cầu thanh toán"
                           >
                             <Printer className="w-3.5 h-3.5" />
@@ -4293,7 +4293,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                 }
                               );
                             }}
-                            className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition-all"
+                            className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-none transition-all"
                             title="Xóa hồ sơ"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -4321,14 +4321,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={exportContractsToCSV}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white transition-all font-bold rounded-xl h-9 px-3 text-xs flex items-center gap-1.5 shadow-sm"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white transition-all font-bold rounded-none h-9 px-3 text-xs flex items-center gap-1.5 shadow-sm"
                 title="Xuất bảng kê hợp đồng hiện tại ra Excel/CSV"
               >
                 <Download className="w-3.5 h-3.5" /> Xuất Excel (CSV)
               </button>
               <Button
                 onClick={() => setIsContractModalOpen(true)}
-                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-xl h-9 text-xs flex items-center gap-1.5 shadow-sm"
+                className="bg-zinc-950 text-white hover:bg-zinc-800 transition-all font-bold rounded-none h-9 text-xs flex items-center gap-1.5 shadow-sm"
               >
                 <Plus className="w-4 h-4" /> Ký hợp đồng mới
               </Button>
@@ -4348,7 +4348,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   <button
                     key={cat.id}
                     onClick={() => setActiveContractCategory(cat.id)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black rounded-xl border whitespace-nowrap transition-all ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black rounded-none border whitespace-nowrap transition-all ${
                       isActive
                         ? "bg-tmmc-dark text-white border-tmmc-dark shadow-sm"
                         : "bg-white text-zinc-700 border-zinc-200/80 hover:bg-zinc-50 hover:border-zinc-300"
@@ -4368,31 +4368,31 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
           {/* Quick analysis KPIs in Mercurial theme */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white border border-zinc-200/80 rounded-2xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex items-center justify-between">
+            <div className="bg-white border border-zinc-200/80 rounded-none p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex items-center justify-between">
               <div>
                 <p className="text-xs text-zinc-400 font-bold">Văn bản trong nhóm này</p>
                 <h3 className="text-sm font-black text-zinc-950 mt-1">
                   {filteredContracts.length} văn bản / phụ lục
                 </h3>
               </div>
-              <div className="bg-tmmc-light/10 p-2.5 rounded-xl text-tmmc-light">
+              <div className="bg-tmmc-light/10 p-2.5 rounded-none text-tmmc-light">
                 <FileCheck className="w-5 h-5" />
               </div>
             </div>
 
-            <div className="bg-white border border-zinc-200/80 rounded-2xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex items-center justify-between">
+            <div className="bg-white border border-zinc-200/80 rounded-none p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex items-center justify-between">
               <div>
                 <p className="text-xs text-zinc-400 font-bold">Hiệu lực hiện tại (Active)</p>
                 <h3 className="text-sm font-black text-emerald-600 mt-1">
                   {filteredContracts.filter((c) => c.status === "active").length} hợp đồng
                 </h3>
               </div>
-              <div className="bg-emerald-50 p-2.5 rounded-xl text-emerald-600">
+              <div className="bg-emerald-50 p-2.5 rounded-none text-emerald-600">
                 <CheckCircle className="w-5 h-5" />
               </div>
             </div>
 
-            <div className="bg-white border border-zinc-200/80 rounded-2xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex items-center justify-between">
+            <div className="bg-white border border-zinc-200/80 rounded-none p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex items-center justify-between">
               <div>
                 <p className="text-xs text-zinc-400 font-bold">
                   Tổng giá trị nhóm này
@@ -4403,7 +4403,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   )}
                 </h3>
               </div>
-              <div className="bg-amber-50 p-2.5 rounded-xl text-amber-600">
+              <div className="bg-amber-50 p-2.5 rounded-none text-amber-600">
                 <DollarSign className="w-5 h-5" />
               </div>
             </div>
@@ -4411,8 +4411,8 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
           {/* Expiration Warning Banner */}
           {expiringContractsCount > 0 && (
-            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm flex items-start gap-3">
-              <div className="bg-amber-100 p-2 rounded-xl text-amber-700 mt-0.5">
+            <div className="bg-amber-50 border border-amber-200 rounded-none p-4 shadow-sm flex items-start gap-3">
+              <div className="bg-amber-100 p-2 rounded-none text-amber-700 mt-0.5">
                 <AlertTriangle className="w-5 h-5 animate-bounce" />
               </div>
               <div className="flex-1 space-y-1">
@@ -4427,7 +4427,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     onClick={() => {
                       setContractStatusFilter("expiring");
                     }}
-                    className="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-black px-3 py-1.5 rounded-lg transition-all shadow-sm"
+                    className="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-black px-3 py-1.5 rounded-none transition-all shadow-sm"
                   >
                     Xem chi tiết các hợp đồng sắp hết hạn
                   </button>
@@ -4437,7 +4437,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
           )}
 
           {/* Filter Bar */}
-          <div className="bg-white border border-zinc-200/80 rounded-2xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] space-y-3">
+          <div className="bg-white border border-zinc-200/80 rounded-none p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] space-y-3">
             <div className="flex flex-col md:flex-row gap-3">
               {/* Search */}
               <div className="relative flex-1">
@@ -4445,7 +4445,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <input
                   type="text"
                   placeholder="Tìm theo số HĐ, trích dẫn, đối tác, đại diện ký bên A, bên B..."
-                  className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-zinc-200 bg-white placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
+                  className="w-full pl-9 pr-4 py-2 text-xs rounded-none border border-zinc-200 bg-white placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
                   value={contractSearchQuery}
                   onChange={(e) => setContractSearchQuery(e.target.value)}
                 />
@@ -4454,7 +4454,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               {/* Type Filter */}
               <div className="w-full md:w-56">
                 <select
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
+                  className="w-full px-3 py-2 text-xs rounded-none border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
                   value={contractTypeFilter}
                   onChange={(e) => setContractTypeFilter(e.target.value)}
                 >
@@ -4469,7 +4469,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               {/* Status Filter */}
               <div className="w-full md:w-48">
                 <select
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
+                  className="w-full px-3 py-2 text-xs rounded-none border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 font-bold"
                   value={contractStatusFilter}
                   onChange={(e) => setContractStatusFilter(e.target.value)}
                 >
@@ -4499,7 +4499,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
             </div>
           </div>
 
-          <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
+          <div className="bg-white border border-zinc-200/80 rounded-none shadow-[0_2px_8px_rgba(0,0,0,0.02)] overflow-hidden">
             <div className="overflow-x-auto visible-scrollbar-x pb-2 text-xs">
               <table className="w-full min-w-[1200px] text-left font-bold text-zinc-700 font-sans">
                 <thead className="bg-zinc-50/70 border-b border-zinc-150 text-[9px] font-black text-zinc-400 uppercase tracking-widest">
@@ -4615,7 +4615,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           </td>
                           <td className="p-4 text-center">
                             <select
-                              className="text-[10px] font-black uppercase rounded-lg border border-zinc-200 p-1 px-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light"
+                              className="text-[10px] font-black uppercase rounded-none border border-zinc-200 p-1 px-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-tmmc-light"
                               value={c.status}
                               onChange={async (e) => {
                                 try {
@@ -4648,7 +4648,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                   setSelectedContract(c);
                                   setIsContractDetailModalOpen(true);
                                 }}
-                                className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-lg transition-all"
+                                className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-none transition-all"
                                 title="Xem chi tiết hồ sơ"
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -4658,7 +4658,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                   setEditingContract(c);
                                   setIsEditContractModalOpen(true);
                                 }}
-                                className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-lg transition-all"
+                                className="p-1.5 text-zinc-400 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-none transition-all"
                                 title="Sửa hợp đồng"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -4683,7 +4683,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                     }
                                   );
                                 }}
-                                className="p-1.5 text-rose-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"
+                                className="p-1.5 text-rose-400 hover:text-rose-600 hover:bg-rose-50 rounded-none transition-all"
                                 title="Xóa hợp đồng"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -4709,7 +4709,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   initial={{ scale: 0.95, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.95, opacity: 0 }}
-                  className="bg-white rounded-3xl p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+                  className="bg-white rounded-none p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
                 >
                   <div className="flex justify-between items-start border-b border-zinc-100 pb-3">
                     <div>
@@ -4734,7 +4734,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     </div>
                     <button
                       onClick={() => setIsContractDetailModalOpen(false)}
-                      className="text-zinc-500 hover:text-zinc-800 text-xs font-bold bg-zinc-100 hover:bg-zinc-200 p-1 px-2.5 rounded-lg transition-all"
+                      className="text-zinc-500 hover:text-zinc-800 text-xs font-bold bg-zinc-100 hover:bg-zinc-200 p-1 px-2.5 rounded-none transition-all"
                     >
                       Đóng
                     </button>
@@ -4859,7 +4859,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         setIsEditContractModalOpen(true);
                         setIsContractDetailModalOpen(false);
                       }}
-                      className="bg-tmmc-light/10 text-tmmc-dark hover:bg-tmmc-light/15 transition-all rounded-xl h-9 px-4 flex items-center gap-1.5 shadow-sm"
+                      className="bg-tmmc-light/10 text-tmmc-dark hover:bg-tmmc-light/15 transition-all rounded-none h-9 px-4 flex items-center gap-1.5 shadow-sm"
                     >
                       <Edit2 className="w-3.5 h-3.5" /> Sửa hợp đồng
                     </button>
@@ -4885,7 +4885,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           }
                         );
                       }}
-                      className="bg-rose-50 text-rose-600 hover:bg-rose-100 transition-all rounded-xl h-9 px-4 flex items-center gap-1.5 shadow-sm"
+                      className="bg-rose-50 text-rose-600 hover:bg-rose-100 transition-all rounded-none h-9 px-4 flex items-center gap-1.5 shadow-sm"
                     >
                       <Trash2 className="w-3.5 h-3.5" /> Xóa hợp đồng
                     </button>
@@ -4907,7 +4907,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
+              className="bg-white rounded-none p-6 max-w-xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <h3 className="font-black text-zinc-950 text-sm flex items-center gap-1.5">
@@ -4958,7 +4958,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         <select
                           value={prSubsidiaryCode}
                           onChange={(e) => setPrSubsidiaryCode(e.target.value)}
-                          className="px-2.5 py-2 rounded-xl border border-zinc-200 bg-zinc-50 text-[11px] font-bold text-zinc-700 outline-none focus:border-tmmc-light shrink-0"
+                          className="px-2.5 py-2 rounded-none border border-zinc-200 bg-zinc-50 text-[11px] font-bold text-zinc-700 outline-none focus:border-tmmc-light shrink-0"
                           title="Mã chi nhánh (AA)"
                         >
                           <option value="SG">SG (Sài Gòn)</option>
@@ -4985,7 +4985,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </div>
 
                 {autoGenPRCode && (
-                  <div className="bg-tmmc-light/10/75 border border-tmmc-light/20 rounded-2xl p-3 text-[10.5px] text-indigo-950 font-medium leading-relaxed flex items-start gap-2.5 shadow-sm">
+                  <div className="bg-tmmc-light/10/75 border border-tmmc-light/20 rounded-none p-3 text-[10.5px] text-indigo-950 font-medium leading-relaxed flex items-start gap-2.5 shadow-sm">
                     <Info className="w-4 h-4 text-tmmc-light shrink-0 mt-0.5" />
                     <div>
                       <span className="font-extrabold text-indigo-900 block mb-0.5">Quy ước số đề nghị mua hàng chuẩn (PR):</span>
@@ -5019,7 +5019,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsAddCategoryModalOpen(true)}
-                        className="h-10 w-[36px] bg-tmmc-light/10 border border-tmmc-light/20 text-tmmc-light rounded-xl hover:bg-tmmc-light/15 transition-all flex items-center justify-center shrink-0"
+                        className="h-10 w-[36px] bg-tmmc-light/10 border border-tmmc-light/20 text-tmmc-light rounded-none hover:bg-tmmc-light/15 transition-all flex items-center justify-center shrink-0"
                         title="Thêm nhóm hoạt động"
                       >
                         <Plus className="w-4 h-4" />
@@ -5098,7 +5098,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   <label className="text-[10px] font-black text-zinc-400 uppercase tracking-widest block select-none">Lý do và tính cấp thiết sử dụng:</label>
                   <textarea
                     rows={2}
-                    className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 focus:outline-none text-zinc-850 font-medium text-xs focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition-all placeholder:text-zinc-400"
+                    className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 focus:outline-none text-zinc-850 font-medium text-xs focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition-all placeholder:text-zinc-400"
                     value={prForm.reason}
                     onChange={(e) =>
                       setPrForm({ ...prForm, reason: e.target.value })
@@ -5127,13 +5127,13 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         });
                         setPrForm({ ...prForm, items: updatedItems });
                       }}
-                      className="flex items-center gap-1 text-[10px] bg-tmmc-light/10 hover:bg-tmmc-light/15 border border-tmmc-light/20 text-tmmc-dark font-extrabold px-2 py-1 rounded-lg transition-colors"
+                      className="flex items-center gap-1 text-[10px] bg-tmmc-light/10 hover:bg-tmmc-light/15 border border-tmmc-light/20 text-tmmc-dark font-extrabold px-2 py-1 rounded-none transition-colors"
                     >
                       <Plus className="w-3 h-3 text-tmmc-dark" /> Thêm dòng
                     </button>
                   </div>
 
-                  <div className="overflow-x-auto border border-zinc-150 rounded-xl bg-zinc-50/50 p-2 max-h-52 overflow-y-auto scrollbar-thin">
+                  <div className="overflow-x-auto border border-zinc-150 rounded-none bg-zinc-50/50 p-2 max-h-52 overflow-y-auto scrollbar-thin">
                     <table className="w-full text-[10px] border-collapse">
                       <thead>
                         <tr className="border-b border-zinc-200 text-zinc-400 font-bold uppercase text-[9px] tracking-wider text-left">
@@ -5213,7 +5213,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
                                   value={item.itemCode || ""}
                                   onChange={(e) => {
                                     const updated = [...prForm.items];
@@ -5226,7 +5226,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
                                   value={item.itemName || ""}
                                   onChange={(e) => {
                                     const updated = [...prForm.items];
@@ -5239,7 +5239,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="number"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
                                   value={item.quantity || 1}
                                   onChange={(e) => {
                                     const updated = [...prForm.items];
@@ -5251,7 +5251,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
                                   value={item.unit || "Bộ"}
                                   onChange={(e) => {
                                     const updated = [...prForm.items];
@@ -5264,7 +5264,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
                                   value={item.stock || "0"}
                                   onChange={(e) => {
                                     const updated = [...prForm.items];
@@ -5277,7 +5277,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
                                   value={item.remarks || ""}
                                   onChange={(e) => {
                                     const updated = [...prForm.items];
@@ -5294,7 +5294,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                     const updated = prForm.items.filter((_, i) => i !== idx);
                                     setPrForm({ ...prForm, items: updated });
                                   }}
-                                  className="text-rose-500 hover:text-rose-700 p-1 rounded-md hover:bg-rose-50"
+                                  className="text-rose-500 hover:text-rose-700 p-1 rounded-none hover:bg-rose-50"
                                 >
                                   <Trash2 className="w-3 h-3 text-rose-500" />
                                 </button>
@@ -5349,7 +5349,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
+              className="bg-white rounded-none p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <div className="space-y-0.5">
@@ -5371,7 +5371,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => setSupplierModalTab("general")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold whitespace-nowrap transition-all ${
                     supplierModalTab === "general"
                       ? "bg-tmmc-light/10 text-tmmc-light"
                       : "text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50"
@@ -5382,7 +5382,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => setSupplierModalTab("legal")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold whitespace-nowrap transition-all ${
                     supplierModalTab === "legal"
                       ? "bg-tmmc-light/10 text-tmmc-light"
                       : "text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50"
@@ -5393,7 +5393,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => setSupplierModalTab("banking")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold whitespace-nowrap transition-all ${
                     supplierModalTab === "banking"
                       ? "bg-tmmc-light/10 text-tmmc-light"
                       : "text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50"
@@ -5404,7 +5404,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => setSupplierModalTab("transaction")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold whitespace-nowrap transition-all ${
                     supplierModalTab === "transaction"
                       ? "bg-tmmc-light/10 text-tmmc-light"
                       : "text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50"
@@ -5462,7 +5462,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           onChange={(e) =>
                             setSupplierForm({ ...supplierForm, group: e.target.value })
                           }
-                          className="w-full h-9 bg-zinc-50 border border-zinc-200/80 rounded-xl px-3 font-bold text-xs text-zinc-800 outline-none focus:ring-1 focus:ring-zinc-400"
+                          className="w-full h-9 bg-zinc-50 border border-zinc-200/80 rounded-none px-3 font-bold text-xs text-zinc-800 outline-none focus:ring-1 focus:ring-zinc-400"
                         >
                           <option value="">-- Chọn lĩnh vực --</option>
                           {dynamicCategories.map((label) => (
@@ -5498,7 +5498,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <div className="space-y-1">
                         <label className="text-zinc-500">Trạng thái hợp tác</label>
                         <select
-                          className="w-full h-9 bg-zinc-50 border border-zinc-200 rounded-xl px-3 font-bold text-xs"
+                          className="w-full h-9 bg-zinc-50 border border-zinc-200 rounded-none px-3 font-bold text-xs"
                           value={supplierForm.status}
                           onChange={(e) =>
                             setSupplierForm({ ...supplierForm, status: e.target.value as any })
@@ -5511,7 +5511,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <div className="space-y-1">
                         <label className="text-zinc-500">Xếp hạng uy tín (1-5 Sao)</label>
                         <select
-                          className="w-full h-9 bg-zinc-50 border border-zinc-200 rounded-xl px-3 font-bold text-xs"
+                          className="w-full h-9 bg-zinc-50 border border-zinc-200 rounded-none px-3 font-bold text-xs"
                           value={supplierForm.rating}
                           onChange={(e) =>
                             setSupplierForm({ ...supplierForm, rating: Number(e.target.value) })
@@ -5742,7 +5742,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           setSupplierForm({ ...supplierForm, notes: e.target.value })
                         }
                         rows={4}
-                        className="w-full bg-zinc-50 border border-zinc-200/80 rounded-2xl p-3 font-bold text-xs text-zinc-800 outline-none focus:ring-1 focus:ring-zinc-400"
+                        className="w-full bg-zinc-50 border border-zinc-200/80 rounded-none p-3 font-bold text-xs text-zinc-800 outline-none focus:ring-1 focus:ring-zinc-400"
                         placeholder="Ghi chú chi tiết về Sales, chính sách freeship, liên lạc phòng công nợ..."
                       />
                     </div>
@@ -5761,7 +5761,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           else if (supplierModalTab === "banking") setSupplierModalTab("legal");
                           else if (supplierModalTab === "transaction") setSupplierModalTab("banking");
                         }}
-                        className="h-9 px-4 text-xs font-black rounded-xl"
+                        className="h-9 px-4 text-xs font-black rounded-none"
                       >
                         Quay lại
                       </Button>
@@ -5774,7 +5774,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           else if (supplierModalTab === "legal") setSupplierModalTab("banking");
                           else if (supplierModalTab === "banking") setSupplierModalTab("transaction");
                         }}
-                        className="h-9 px-4 text-xs font-black bg-zinc-100 text-zinc-800 hover:bg-zinc-200 rounded-xl"
+                        className="h-9 px-4 text-xs font-black bg-zinc-100 text-zinc-800 hover:bg-zinc-200 rounded-none"
                       >
                         Tiếp theo
                       </Button>
@@ -5786,13 +5786,13 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       type="button"
                       variant="outline"
                       onClick={() => setIsSupplierModalOpen(false)}
-                      className="h-9 px-4 text-xs font-black rounded-xl"
+                      className="h-9 px-4 text-xs font-black rounded-none"
                     >
                       Hủy bỏ
                     </Button>
                     <Button
                       type="submit"
-                      className="bg-tmmc-dark text-white hover:bg-tmmc-dark h-9 px-5 text-xs font-black rounded-xl shadow-sm"
+                      className="bg-tmmc-dark text-white hover:bg-tmmc-dark h-9 px-5 text-xs font-black rounded-none shadow-sm"
                     >
                       Lưu thông tin nhà cung cấp
                     </Button>
@@ -5812,7 +5812,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-4xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
+              className="bg-white rounded-none p-6 max-w-4xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <div className="flex items-center gap-3">
@@ -5836,7 +5836,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
               <form onSubmit={handleCreatePO} className="space-y-4 text-xs font-bold text-zinc-700">
                 {/* Direct PO Selector Toggle */}
-                <div className="bg-tmmc-light/5 border border-indigo-150 p-3.5 rounded-2xl flex items-center justify-between">
+                <div className="bg-tmmc-light/5 border border-indigo-150 p-3.5 rounded-none flex items-center justify-between">
                   <div>
                     <p className="text-indigo-950 font-black text-xs">Lập đơn hàng trực tiếp (Không qua đề xuất PR)?</p>
                     <p className="text-zinc-500 font-bold text-[10.5px]">Bật chế độ này nếu PO không cần tham chiếu phiếu PR liên kết</p>
@@ -5872,7 +5872,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       key={t.key}
                       type="button"
                       onClick={() => setCreatePoTab(t.key as any)}
-                      className={`px-3 py-1.5 rounded-xl border transition-all shrink-0 flex items-center gap-1.5 ${
+                      className={`px-3 py-1.5 rounded-none border transition-all shrink-0 flex items-center gap-1.5 ${
                         createPoTab === t.key
                           ? "bg-zinc-950 border-zinc-950 text-white shadow-sm"
                           : "bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
@@ -5889,11 +5889,11 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Left Column: PR Linkage (Conditional) */}
                       {!poForm.isDirectPo ? (
-                        <div className="space-y-2 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                        <div className="space-y-2 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                           <label className="block text-zinc-800 font-black uppercase tracking-wider">
                             Chọn các Phiếu Đề Xuất PR Liên Kết:
                           </label>
-                          <div className="max-h-[220px] overflow-y-auto border border-zinc-200 rounded-xl p-2 bg-white space-y-1 scrollbar-thin">
+                          <div className="max-h-[220px] overflow-y-auto border border-zinc-200 rounded-none p-2 bg-white space-y-1 scrollbar-thin">
                             {proposals.filter((p) => !p.poCode || p.poCode === "-").length === 0 ? (
                               <p className="text-zinc-400 font-normal italic text-[11px] py-6 text-center">
                                 Không có đề xuất PR nào chưa tạo PO.
@@ -5906,7 +5906,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                   return (
                                     <label
                                       key={p.id}
-                                      className="flex items-start gap-2.5 p-2 hover:bg-zinc-50 rounded-lg cursor-pointer transition-colors border border-transparent hover:border-zinc-100"
+                                      className="flex items-start gap-2.5 p-2 hover:bg-zinc-50 rounded-none cursor-pointer transition-colors border border-transparent hover:border-zinc-100"
                                     >
                                       <input
                                         type="checkbox"
@@ -5966,7 +5966,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               {poForm.prCodes.map((code) => (
                                 <span
                                   key={code}
-                                  className="text-[10px] bg-tmmc-light/10 border border-indigo-150 text-tmmc-dark px-2 py-0.5 rounded-md font-black"
+                                  className="text-[10px] bg-tmmc-light/10 border border-indigo-150 text-tmmc-dark px-2 py-0.5 rounded-none font-black"
                                 >
                                   {code}
                                 </span>
@@ -5975,7 +5975,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           )}
                         </div>
                       ) : (
-                        <div className="space-y-3.5 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                        <div className="space-y-3.5 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                           <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                             📝 THÔNG TIN ĐỀ XUẤT ĐẶC THÙ (NẾU CÓ)
                           </h4>
@@ -6033,13 +6033,13 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       )}
 
                       {/* Right Column: Supplier & Key Finance Info */}
-                      <div className="space-y-3.5 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3.5 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           📦 THÔNG TIN ĐƠN HÀNG CHỦ CHỐT
                         </h4>
                         <div className="space-y-2.5">
                           {/* Mã PO Auto-Generator */}
-                          <div className="space-y-1 bg-white p-3 rounded-xl border border-zinc-200/60 shadow-sm">
+                          <div className="space-y-1 bg-white p-3 rounded-none border border-zinc-200/60 shadow-sm">
                             <div className="flex justify-between items-center">
                               <label className="text-[10px] font-black text-zinc-400 uppercase tracking-widest block select-none">
                                 Mã số đơn đặt hàng PO:
@@ -6059,7 +6059,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                 <select
                                   value={poSubsidiaryCode}
                                   onChange={(e) => setPoSubsidiaryCode(e.target.value)}
-                                  className="px-2 py-1.5 rounded-xl border border-zinc-200 bg-zinc-50 text-[10px] font-bold text-zinc-700 outline-none focus:border-tmmc-light shrink-0"
+                                  className="px-2 py-1.5 rounded-none border border-zinc-200 bg-zinc-50 text-[10px] font-bold text-zinc-700 outline-none focus:border-tmmc-light shrink-0"
                                   title="Mã chi nhánh (AA)"
                                 >
                                   <option value="SG">SG (Sài Gòn)</option>
@@ -6107,7 +6107,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             />
                             {/* Autocomplete suggestion helper */}
                             {suppliers.filter(s => s.name.toLowerCase().includes(poForm.supplierName.toLowerCase()) && poForm.supplierName.length > 1).length > 0 && (
-                              <div className="bg-white border border-zinc-200 rounded-xl max-h-24 overflow-y-auto mt-1 p-1 space-y-0.5">
+                              <div className="bg-white border border-zinc-200 rounded-none max-h-24 overflow-y-auto mt-1 p-1 space-y-0.5">
                                 {suppliers
                                   .filter(s => s.name.toLowerCase().includes(poForm.supplierName.toLowerCase()))
                                   .slice(0, 3)
@@ -6116,7 +6116,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                       key={s.id}
                                       type="button"
                                       onClick={() => setPoForm({ ...poForm, supplierName: s.name, group: s.group })}
-                                      className="w-full text-left p-1.5 hover:bg-zinc-50 rounded-lg text-[10.5px] font-bold text-zinc-700"
+                                      className="w-full text-left p-1.5 hover:bg-zinc-50 rounded-none text-[10.5px] font-bold text-zinc-700"
                                     >
                                       💡 {s.name} ({s.taxCode})
                                     </button>
@@ -6138,7 +6138,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             <div className="space-y-1">
                               <label>Hạng mục:</label>
                               <select
-                                className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold"
+                                className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold"
                                 value={poForm.category}
                                 onChange={(e) => setPoForm({ ...poForm, category: e.target.value })}
                               >
@@ -6151,7 +6151,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             <div className="space-y-1">
                               <label>Phòng ban nhận bàn giao:</label>
                               <select
-                                className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold"
+                                className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold"
                                 value={poForm.departmentId}
                                 onChange={(e) => setPoForm({ ...poForm, departmentId: e.target.value })}
                               >
@@ -6191,7 +6191,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <div className="space-y-1">
                             <label>Lý do mua hàng:</label>
                             <textarea
-                              className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold focus:ring-1 focus:ring-zinc-400 outline-none"
+                              className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold focus:ring-1 focus:ring-zinc-400 outline-none"
                               value={poForm.reason}
                               onChange={(e) => setPoForm({ ...poForm, reason: e.target.value })}
                               placeholder="Nêu rõ lý do hoặc mục đích mua sắm..."
@@ -6204,7 +6204,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   )}
 
                   {createPoTab === "pricing" && (
-                    <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                         🛍️ CHI TIẾT SẢN PHẨM & CẤU TRÚC GIÁ TÀI CHÍNH
                       </h4>
@@ -6365,7 +6365,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   {createPoTab === "technical" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Left: Tender */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           ⚖️ ĐẤU THẦU & QUYẾT ĐỊNH
                         </h4>
@@ -6406,7 +6406,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
 
                       {/* Right: Technical Eq Details */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           🔬 THIẾT BỊ Y TẾ & BẢO HÀNH CHUYÊN SÂU
                         </h4>
@@ -6507,7 +6507,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   {createPoTab === "vehicle" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Left: Vehicle */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           🚗 XE CƠ GIỚI & XE CỨU THƯƠNG
                         </h4>
@@ -6578,7 +6578,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
 
                       {/* Right: Insurance */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           🛡️ BẢO HIỂM THIỆT HẠI & TAI NẠN XE
                         </h4>
@@ -6614,7 +6614,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   {createPoTab === "contract" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Left: Contract Terms */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           ✍️ HỢP ĐỒNG & THANH TOÁN
                         </h4>
@@ -6640,7 +6640,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <div className="space-y-1">
                             <label>Phương thức thanh toán:</label>
                             <select
-                              className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold"
+                              className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold"
                               value={poForm.paymentMethod}
                               onChange={(e) => setPoForm({ ...poForm, paymentMethod: e.target.value })}
                             >
@@ -6653,7 +6653,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <div className="space-y-1">
                             <label>Chi tiết điều kiện thanh toán:</label>
                             <textarea
-                              className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold focus:ring-1 focus:ring-zinc-400 outline-none"
+                              className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold focus:ring-1 focus:ring-zinc-400 outline-none"
                               value={poForm.paymentConditions}
                               onChange={(e) => setPoForm({ ...poForm, paymentConditions: e.target.value })}
                               placeholder="Ví dụ: Đặt cọc 30% khi ký hợp đồng, 70% còn lại thanh toán sau nghiệm thu trong vòng 30 ngày..."
@@ -6664,7 +6664,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
 
                       {/* Right: Delivery Terms */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           📦 TIẾN ĐỘ THỰC HIỆN ĐƠN HÀNG (DELIVERY)
                         </h4>
@@ -6727,7 +6727,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           else if (createPoTab === "vehicle") setCreatePoTab("technical");
                           else if (createPoTab === "contract") setCreatePoTab("vehicle");
                         }}
-                        className="h-9 px-4 text-xs font-black rounded-xl"
+                        className="h-9 px-4 text-xs font-black rounded-none"
                       >
                         Quay lại
                       </Button>
@@ -6741,7 +6741,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           else if (createPoTab === "technical") setCreatePoTab("vehicle");
                           else if (createPoTab === "vehicle") setCreatePoTab("contract");
                         }}
-                        className="h-9 px-4 text-xs font-black bg-zinc-100 text-zinc-800 hover:bg-zinc-200 rounded-xl"
+                        className="h-9 px-4 text-xs font-black bg-zinc-100 text-zinc-800 hover:bg-zinc-200 rounded-none"
                       >
                         Tiếp tục
                       </Button>
@@ -6753,14 +6753,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       type="button"
                       onClick={() => setIsPOModalOpen(false)}
                       variant="outline"
-                      className="h-9 px-4 text-xs font-black rounded-xl"
+                      className="h-9 px-4 text-xs font-black rounded-none"
                     >
                       Hủy bỏ
                     </Button>
                     <Button
                       type="submit"
                       variant="primary"
-                      className="h-9 px-5 text-xs font-black bg-tmmc-dark hover:bg-tmmc-dark rounded-xl text-white shadow-sm"
+                      className="h-9 px-5 text-xs font-black bg-tmmc-dark hover:bg-tmmc-dark rounded-none text-white shadow-sm"
                     >
                       Ký duyệt & Ban hành PO
                     </Button>
@@ -6780,7 +6780,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
+              className="bg-white rounded-none p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <h3 className="font-black text-zinc-950 text-sm flex items-center gap-1.5">
@@ -6805,7 +6805,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     <div className="space-y-1">
                       <label>Mã Đơn Đặt Hàng PO Liên Quan:</label>
                       <select
-                        className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 font-bold"
+                        className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 font-bold"
                         value={paymentForm.poCode}
                         onChange={(e) => {
                           const matchedPO = pos.find(
@@ -6870,7 +6870,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     <div className="space-y-1">
                       <label>Khoa phòng đề xuất:</label>
                       <select
-                        className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 font-bold"
+                        className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 font-bold"
                         value={paymentForm.departmentName}
                         onChange={(e) =>
                           setPaymentForm({
@@ -6923,7 +6923,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     <div className="space-y-1">
                       <label>Hình thức thanh toán:</label>
                       <select
-                        className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 font-bold"
+                        className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 font-bold"
                         value={paymentForm.paymentMethod}
                         onChange={(e) =>
                           setPaymentForm({
@@ -7014,7 +7014,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   <label>Nội dung lý do đề xuất thanh toán chi phí:</label>
                   <textarea
                     rows={2}
-                    className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 focus:outline-none"
+                    className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 focus:outline-none"
                     value={paymentForm.paymentPurpose}
                     onChange={(e) =>
                       setPaymentForm({
@@ -7030,7 +7030,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   <label>Ý kiến của kiểm soát viên / Ghi chú thêm:</label>
                   <textarea
                     rows={1.5}
-                    className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 focus:outline-none"
+                    className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 focus:outline-none"
                     value={paymentForm.notes}
                     onChange={(e) =>
                       setPaymentForm({ ...paymentForm, notes: e.target.value })
@@ -7070,7 +7070,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
+              className="bg-white rounded-none p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <div className="space-y-0.5">
@@ -7095,7 +7095,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => setSupplierModalTab("general")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold whitespace-nowrap transition-all ${
                     supplierModalTab === "general"
                       ? "bg-tmmc-light/10 text-tmmc-light"
                       : "text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50"
@@ -7106,7 +7106,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => setSupplierModalTab("legal")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold whitespace-nowrap transition-all ${
                     supplierModalTab === "legal"
                       ? "bg-tmmc-light/10 text-tmmc-light"
                       : "text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50"
@@ -7117,7 +7117,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => setSupplierModalTab("banking")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold whitespace-nowrap transition-all ${
                     supplierModalTab === "banking"
                       ? "bg-tmmc-light/10 text-tmmc-light"
                       : "text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50"
@@ -7128,7 +7128,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => setSupplierModalTab("transaction")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold whitespace-nowrap transition-all ${
                     supplierModalTab === "transaction"
                       ? "bg-tmmc-light/10 text-tmmc-light"
                       : "text-zinc-500 hover:text-zinc-800 hover:bg-zinc-50"
@@ -7186,7 +7186,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           onChange={(e) =>
                             setEditingSupplier({ ...editingSupplier, group: e.target.value })
                           }
-                          className="w-full h-9 bg-zinc-50 border border-zinc-200/80 rounded-xl px-3 font-bold text-xs text-zinc-800 outline-none focus:ring-1 focus:ring-zinc-400"
+                          className="w-full h-9 bg-zinc-50 border border-zinc-200/80 rounded-none px-3 font-bold text-xs text-zinc-800 outline-none focus:ring-1 focus:ring-zinc-400"
                         >
                           <option value="">-- Chọn lĩnh vực --</option>
                           {dynamicCategories.map((label) => (
@@ -7222,7 +7222,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <div className="space-y-1">
                         <label className="text-zinc-500">Trạng thái hợp tác</label>
                         <select
-                          className="w-full h-9 bg-zinc-50 border border-zinc-200 rounded-xl px-3 font-bold text-xs"
+                          className="w-full h-9 bg-zinc-50 border border-zinc-200 rounded-none px-3 font-bold text-xs"
                           value={editingSupplier.status}
                           onChange={(e) =>
                             setEditingSupplier({ ...editingSupplier, status: e.target.value as any })
@@ -7235,7 +7235,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <div className="space-y-1">
                         <label className="text-zinc-500">Xếp hạng uy tín (1-5 Sao)</label>
                         <select
-                          className="w-full h-9 bg-zinc-50 border border-zinc-200 rounded-xl px-3 font-bold text-xs"
+                          className="w-full h-9 bg-zinc-50 border border-zinc-200 rounded-none px-3 font-bold text-xs"
                           value={editingSupplier.rating}
                           onChange={(e) =>
                             setEditingSupplier({ ...editingSupplier, rating: Number(e.target.value) })
@@ -7466,7 +7466,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           setEditingSupplier({ ...editingSupplier, notes: e.target.value })
                         }
                         rows={4}
-                        className="w-full bg-zinc-50 border border-zinc-200/80 rounded-2xl p-3 font-bold text-xs text-zinc-800 outline-none focus:ring-1 focus:ring-zinc-400"
+                        className="w-full bg-zinc-50 border border-zinc-200/80 rounded-none p-3 font-bold text-xs text-zinc-800 outline-none focus:ring-1 focus:ring-zinc-400"
                         placeholder="Ghi chú về chiết khấu, chính sách công nợ..."
                       />
                     </div>
@@ -7485,7 +7485,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           else if (supplierModalTab === "banking") setSupplierModalTab("legal");
                           else if (supplierModalTab === "transaction") setSupplierModalTab("banking");
                         }}
-                        className="h-9 px-4 text-xs font-black rounded-xl"
+                        className="h-9 px-4 text-xs font-black rounded-none"
                       >
                         Quay lại
                       </Button>
@@ -7498,7 +7498,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           else if (supplierModalTab === "legal") setSupplierModalTab("banking");
                           else if (supplierModalTab === "banking") setSupplierModalTab("transaction");
                         }}
-                        className="h-9 px-4 text-xs font-black bg-zinc-100 text-zinc-800 hover:bg-zinc-200 rounded-xl"
+                        className="h-9 px-4 text-xs font-black bg-zinc-100 text-zinc-800 hover:bg-zinc-200 rounded-none"
                       >
                         Tiếp theo
                       </Button>
@@ -7513,13 +7513,13 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         setIsEditSupplierModalOpen(false);
                         setEditingSupplier(null);
                       }}
-                      className="h-9 px-4 text-xs font-black rounded-xl"
+                      className="h-9 px-4 text-xs font-black rounded-none"
                     >
                       Hủy bỏ
                     </Button>
                     <Button
                       type="submit"
-                      className="bg-tmmc-dark text-white hover:bg-tmmc-dark h-9 px-5 text-xs font-black rounded-xl shadow-sm"
+                      className="bg-tmmc-dark text-white hover:bg-tmmc-dark h-9 px-5 text-xs font-black rounded-none shadow-sm"
                     >
                       Lưu thay đổi
                     </Button>
@@ -7539,15 +7539,15 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-3xl w-full border border-zinc-150 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-none p-6 max-w-3xl w-full border border-zinc-150 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-start border-b border-zinc-100 pb-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] bg-tmmc-light/10 border border-indigo-150 text-tmmc-dark px-2 py-0.5 rounded-md font-black">
+                    <span className="text-[10px] bg-tmmc-light/10 border border-indigo-150 text-tmmc-dark px-2 py-0.5 rounded-none font-black">
                       MÃ: {selectedDetailSupplier.id}
                     </span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-md font-black ${
+                    <span className={`text-[10px] px-2 py-0.5 rounded-none font-black ${
                       selectedDetailSupplier.status === "active"
                         ? "bg-emerald-50 border border-emerald-150 text-emerald-700"
                         : "bg-rose-50 border border-rose-150 text-rose-700"
@@ -7575,7 +7575,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               {/* Grid content for all 25 fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-zinc-800">
                 {/* Section 1: Thông tin pháp nhân & General */}
-                <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-2xl">
+                <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-none">
                   <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light">
                     📂 THÔNG TIN DOANH NGHIỆP
                   </h4>
@@ -7596,7 +7596,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     </div>
                     <div>
                       <span className="text-zinc-400 font-bold block">Nhóm hàng / Lĩnh vực cung ứng:</span>
-                      <span className={`font-black px-2 py-0.5 border rounded-md inline-block mt-0.5 ${getCategoryBadgeStyle(selectedDetailSupplier.group)}`}>
+                      <span className={`font-black px-2 py-0.5 border rounded-none inline-block mt-0.5 ${getCategoryBadgeStyle(selectedDetailSupplier.group)}`}>
                         {getCategoryLabel(selectedDetailSupplier.group)}
                       </span>
                     </div>
@@ -7618,7 +7618,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </div>
 
                 {/* Section 2: Đại diện pháp luật & Liên hệ Công ty */}
-                <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-2xl">
+                <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-none">
                   <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light">
                     ⚖️ PHÁP LÝ & ĐẠI DIỆN HÀNH CHÍNH
                   </h4>
@@ -7655,7 +7655,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </div>
 
                 {/* Section 3: Ngân hàng thụ hưởng */}
-                <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-2xl">
+                <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-none">
                   <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light">
                     💳 THÔNG TIN TÀI KHOẢN NGÂN HÀNG
                   </h4>
@@ -7694,7 +7694,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </div>
 
                 {/* Section 4: Liên hệ trực tiếp & Quy trình đặt hàng */}
-                <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-2xl">
+                <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-none">
                   <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light">
                     📞 LIÊN HỆ TRỰC TIẾP & QUY TRÌNH ORDER
                   </h4>
@@ -7713,7 +7713,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     </div>
                     <div>
                       <span className="text-zinc-400 font-bold block">Ghi chú giao dịch & Sales thỏa thuận:</span>
-                      <span className="font-bold text-zinc-800 leading-relaxed whitespace-pre-wrap block bg-white p-2.5 rounded-xl border border-zinc-150 mt-1 max-h-32 overflow-y-auto">
+                      <span className="font-bold text-zinc-800 leading-relaxed whitespace-pre-wrap block bg-white p-2.5 rounded-none border border-zinc-150 mt-1 max-h-32 overflow-y-auto">
                         {selectedDetailSupplier.notes || "Không có ghi chú bổ sung."}
                       </span>
                     </div>
@@ -7728,14 +7728,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     setIsEditSupplierModalOpen(true);
                     setSelectedDetailSupplier(null);
                   }}
-                  className="bg-tmmc-dark text-white hover:bg-tmmc-dark h-9 px-4 text-xs font-black rounded-xl shadow-sm flex items-center gap-1.5"
+                  className="bg-tmmc-dark text-white hover:bg-tmmc-dark h-9 px-4 text-xs font-black rounded-none shadow-sm flex items-center gap-1.5"
                 >
                   <Edit2 className="w-3.5 h-3.5" /> Chỉnh sửa thông tin
                 </Button>
                 <Button
                   variant="outline"
                   onClick={() => setSelectedDetailSupplier(null)}
-                  className="h-9 px-4 text-xs font-black rounded-xl"
+                  className="h-9 px-4 text-xs font-black rounded-none"
                 >
                   Đóng lại
                 </Button>
@@ -7753,24 +7753,24 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-4xl w-full border border-zinc-150 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-none p-6 max-w-4xl w-full border border-zinc-150 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
             >
               {/* Header */}
               <div className="flex justify-between items-center">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] bg-tmmc-light/10 border border-indigo-150 text-tmmc-dark px-2.5 py-0.5 rounded-md font-black">
+                    <span className="text-[10px] bg-tmmc-light/10 border border-indigo-150 text-tmmc-dark px-2.5 py-0.5 rounded-none font-black">
                       PO: {selectedDetailPO.poCode}
                     </span>
-                    <span className="text-[10px] bg-zinc-50 border border-zinc-150 text-zinc-700 px-2.5 py-0.5 rounded-md font-black">
+                    <span className="text-[10px] bg-zinc-50 border border-zinc-150 text-zinc-700 px-2.5 py-0.5 rounded-none font-black">
                       PR: {selectedDetailPO.prCode || "—"}
                     </span>
                     {selectedDetailPO.category && (
-                      <span className="text-[10px] bg-amber-50 border border-amber-150 text-amber-700 px-2.5 py-0.5 rounded-md font-black uppercase">
+                      <span className="text-[10px] bg-amber-50 border border-amber-150 text-amber-700 px-2.5 py-0.5 rounded-none font-black uppercase">
                         {selectedDetailPO.category}
                       </span>
                     )}
-                    <span className={`text-[10px] px-2.5 py-0.5 rounded-md font-black uppercase ${
+                    <span className={`text-[10px] px-2.5 py-0.5 rounded-none font-black uppercase ${
                       selectedDetailPO.deliveryStatus?.toLowerCase().includes("hoàn thành") || selectedDetailPO.deliveryStatus === "delivered"
                         ? "bg-emerald-50 border border-emerald-150 text-emerald-700"
                         : "bg-amber-50 border border-amber-150 text-amber-700"
@@ -7805,7 +7805,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   <button
                     key={t.key}
                     onClick={() => setActivePoDetailTab(t.key as any)}
-                    className={`px-3.5 py-1.5 rounded-xl border transition-all shrink-0 flex items-center gap-1.5 ${
+                    className={`px-3.5 py-1.5 rounded-none border transition-all shrink-0 flex items-center gap-1.5 ${
                       activePoDetailTab === t.key
                         ? "bg-zinc-950 border-zinc-950 text-white shadow-sm"
                         : "bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
@@ -7820,7 +7820,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               <div className="text-xs text-zinc-600 space-y-5">
                 {activePoDetailTab === "general" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light uppercase">
                         📄 THÔNG TIN ĐỀ XUẤT (PR) & PHÂN LOẠI
                       </h4>
@@ -7856,7 +7856,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
                     </div>
 
-                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light uppercase">
                         📦 CHI TIẾT ĐƠN HÀNG (PO) & MỤC TIÊU
                       </h4>
@@ -7887,7 +7887,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         </div>
                         <div>
                           <span className="text-zinc-400 font-bold block">Lý do mua hàng:</span>
-                          <span className="font-bold text-zinc-800 bg-white p-2.5 rounded-xl border border-zinc-150 mt-1 max-h-24 overflow-y-auto block leading-relaxed">
+                          <span className="font-bold text-zinc-800 bg-white p-2.5 rounded-none border border-zinc-150 mt-1 max-h-24 overflow-y-auto block leading-relaxed">
                             {selectedDetailPO.reason || "—"}
                           </span>
                         </div>
@@ -7898,7 +7898,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
                 {activePoDetailTab === "pricing" && (
                   <div className="space-y-4">
-                    <div className="bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-2xl grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-none grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2.5">
                         <h4 className="font-black text-zinc-950 text-xs uppercase text-tmmc-light">🛍️ Tên hàng hóa dịch vụ</h4>
                         <div>
@@ -7942,7 +7942,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
                     </div>
 
-                    <div className="bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-2xl">
+                    <div className="bg-zinc-50/50 border border-zinc-100 p-4.5 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs uppercase border-b border-zinc-150 pb-2 mb-3 text-tmmc-light">💲 Chi tiết giá trị tài chính đơn hàng</h4>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div>
@@ -7961,7 +7961,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <span className="text-zinc-400 font-bold block">Tiền thuế VAT:</span>
                           <span className="font-black text-zinc-900 text-sm font-mono">{selectedDetailPO.vatAmount ? formatVND(selectedDetailPO.vatAmount) : "—"}</span>
                         </div>
-                        <div className="col-span-2 md:col-span-4 bg-white border border-zinc-150 p-3 rounded-xl flex justify-between items-center mt-1">
+                        <div className="col-span-2 md:col-span-4 bg-white border border-zinc-150 p-3 rounded-none flex justify-between items-center mt-1">
                           <span className="text-zinc-500 font-extrabold text-xs uppercase tracking-wider">Tổng cộng giá trị (Có VAT):</span>
                           <span className="font-black text-zinc-950 font-mono text-base md:text-lg">{formatVND(selectedDetailPO.totalAmount)}</span>
                         </div>
@@ -7972,7 +7972,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
                 {activePoDetailTab === "technical" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light uppercase">
                         ⚖️ ĐƠN VỊ TRÚNG THẦU & LIÊN QUAN
                       </h4>
@@ -7996,7 +7996,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
                     </div>
 
-                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light uppercase">
                         🔬 TRANG THIẾT BỊ Y TẾ (TTB) CHUYÊN DỤNG
                       </h4>
@@ -8052,7 +8052,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
                 {activePoDetailTab === "vehicle" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light uppercase">
                         🚗 THÔNG TIN XE CƠ GIỚI & CỨU THƯƠNG
                       </h4>
@@ -8092,7 +8092,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
                     </div>
 
-                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light uppercase">
                         🛡️ BẢO HIỂM THIỆT HẠI & TAI NẠN
                       </h4>
@@ -8116,7 +8116,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
 
                 {activePoDetailTab === "contract" && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light uppercase">
                         ✍️ ĐIỀU KHOẢN HỢP ĐỒNG & THANH TOÁN
                       </h4>
@@ -8131,7 +8131,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         </div>
                         <div>
                           <span className="text-zinc-400 font-bold block">Điều kiện thanh toán chi tiết:</span>
-                          <span className="font-bold text-zinc-800 bg-white p-2.5 rounded-xl border border-zinc-150 mt-1 max-h-24 overflow-y-auto block leading-relaxed">
+                          <span className="font-bold text-zinc-800 bg-white p-2.5 rounded-none border border-zinc-150 mt-1 max-h-24 overflow-y-auto block leading-relaxed">
                             {selectedDetailPO.paymentConditions || "—"}
                           </span>
                         </div>
@@ -8142,7 +8142,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
                     </div>
 
-                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 flex items-center gap-1.5 text-tmmc-light uppercase">
                         📦 TIẾN ĐỘ THỰC HIỆN ĐƠN HÀNG (DELIVERY)
                       </h4>
@@ -8189,7 +8189,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     setIsEditPOModalOpen(true);
                     setSelectedDetailPO(null);
                   }}
-                  className="bg-tmmc-dark text-white hover:bg-tmmc-dark h-9 px-4 text-xs font-black rounded-xl shadow-sm flex items-center gap-1.5"
+                  className="bg-tmmc-dark text-white hover:bg-tmmc-dark h-9 px-4 text-xs font-black rounded-none shadow-sm flex items-center gap-1.5"
                 >
                   <Edit2 className="w-3.5 h-3.5" /> Chỉnh sửa PO
                 </Button>
@@ -8197,14 +8197,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   onClick={() => {
                     setPrintItem({ type: "PO", data: selectedDetailPO });
                   }}
-                  className="bg-emerald-600 text-white hover:bg-emerald-700 h-9 px-4 text-xs font-black rounded-xl shadow-sm flex items-center gap-1.5"
+                  className="bg-emerald-600 text-white hover:bg-emerald-700 h-9 px-4 text-xs font-black rounded-none shadow-sm flex items-center gap-1.5"
                 >
                   <Printer className="w-3.5 h-3.5" /> In đơn hàng
                 </Button>
                 <Button
                   variant="outline"
                   onClick={() => setSelectedDetailPO(null)}
-                  className="h-9 px-4 text-xs font-black rounded-xl"
+                  className="h-9 px-4 text-xs font-black rounded-none"
                 >
                   Đóng lại
                 </Button>
@@ -8222,7 +8222,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-4xl w-full border border-zinc-150 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-none p-6 max-w-4xl w-full border border-zinc-150 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <div className="flex items-center gap-3">
@@ -8261,7 +8261,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       key={t.key}
                       type="button"
                       onClick={() => setEditPoTab(t.key as any)}
-                      className={`px-3 py-1.5 rounded-xl border transition-all shrink-0 flex items-center gap-1.5 ${
+                      className={`px-3 py-1.5 rounded-none border transition-all shrink-0 flex items-center gap-1.5 ${
                         editPoTab === t.key
                           ? "bg-zinc-950 border-zinc-950 text-white shadow-sm"
                           : "bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
@@ -8277,7 +8277,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   {editPoTab === "general" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Left side: PR proposal general details */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           📝 THÔNG TIN ĐỀ XUẤT THAM CHIẾU
                         </h4>
@@ -8330,7 +8330,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
 
                       {/* Right side: Key PO Info */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           📦 THÔNG TIN ĐƠN HÀNG CHỦ CHỐT
                         </h4>
@@ -8338,7 +8338,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <div className="space-y-1">
                             <label>Tên nhà cung cấp chính thức ký PO:</label>
                             <select
-                              className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold"
+                              className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold"
                               value={editingPO.supplierName}
                               onChange={(e) => setEditingPO({ ...editingPO, supplierName: e.target.value })}
                             >
@@ -8362,7 +8362,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             <div className="space-y-1">
                               <label>Hạng mục:</label>
                               <select
-                                className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold"
+                                className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold"
                                 value={editingPO.category || "medical_supplies"}
                                 onChange={(e) => setEditingPO({ ...editingPO, category: e.target.value })}
                               >
@@ -8375,7 +8375,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                             <div className="space-y-1">
                               <label>Phòng ban nhận bàn giao:</label>
                               <select
-                                className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold"
+                                className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold"
                                 value={editingPO.departmentName || ""}
                                 onChange={(e) => setEditingPO({ ...editingPO, departmentName: e.target.value })}
                               >
@@ -8415,7 +8415,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <div className="space-y-1">
                             <label>Lý do mua hàng:</label>
                             <textarea
-                              className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold focus:ring-1 focus:ring-zinc-400 outline-none"
+                              className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold focus:ring-1 focus:ring-zinc-400 outline-none"
                               value={editingPO.reason || ""}
                               onChange={(e) => setEditingPO({ ...editingPO, reason: e.target.value })}
                               placeholder="Mục đích sử dụng..."
@@ -8428,7 +8428,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   )}
 
                   {editPoTab === "pricing" && (
-                    <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                    <div className="space-y-4 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                       <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                         🛍️ CHI TIẾT SẢN PHẨM & CẤU TRÚC GIÁ TÀI CHÍNH
                       </h4>
@@ -8577,7 +8577,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   {editPoTab === "technical" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Left: Tender */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           ⚖️ ĐẤU THẦU & QUYẾT ĐỊNH
                         </h4>
@@ -8614,7 +8614,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
 
                       {/* Right: Technical Eq Details */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           🔬 THIẾT BỊ Y TẾ & BẢO HÀNH CHUYÊN SÂU
                         </h4>
@@ -8707,7 +8707,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   {editPoTab === "vehicle" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Left: Vehicle */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           🚗 XE CƠ GIỚI & XE CỨU THƯƠNG
                         </h4>
@@ -8773,7 +8773,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
 
                       {/* Right: Insurance */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           🛡️ BẢO HIỂM THIỆT HẠI & TAI NẠN XE
                         </h4>
@@ -8808,7 +8808,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   {editPoTab === "contract" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Left: Contract Terms */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           ✍️ HỢP ĐỒNG & THANH TOÁN
                         </h4>
@@ -8832,7 +8832,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <div className="space-y-1">
                             <label>Phương thức thanh toán:</label>
                             <select
-                              className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold"
+                              className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold"
                               value={editingPO.paymentMethod || "Chuyển khoản ngân hàng"}
                               onChange={(e) => setEditingPO({ ...editingPO, paymentMethod: e.target.value })}
                             >
@@ -8845,7 +8845,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <div className="space-y-1">
                             <label>Tiến độ Thanh toán thực tế:</label>
                             <select
-                              className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold"
+                              className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold"
                               value={normalizePaymentStatus(editingPO.paymentStatus)}
                               onChange={(e) => setEditingPO({ ...editingPO, paymentStatus: e.target.value as any })}
                             >
@@ -8857,7 +8857,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <div className="space-y-1">
                             <label>Chi tiết điều kiện thanh toán:</label>
                             <textarea
-                              className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold focus:ring-1 focus:ring-zinc-400 outline-none"
+                              className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold focus:ring-1 focus:ring-zinc-400 outline-none"
                               value={editingPO.paymentConditions || ""}
                               onChange={(e) => setEditingPO({ ...editingPO, paymentConditions: e.target.value })}
                               rows={3}
@@ -8867,7 +8867,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       </div>
 
                       {/* Right: Delivery Terms */}
-                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-2xl">
+                      <div className="space-y-3 bg-zinc-50/50 border border-zinc-100 p-4 rounded-none">
                         <h4 className="font-black text-zinc-950 text-xs border-b border-zinc-150 pb-1.5 uppercase text-tmmc-light">
                           📦 TIẾN ĐỘ THỰC HIỆN ĐƠN HÀNG (DELIVERY)
                         </h4>
@@ -8875,7 +8875,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           <div className="space-y-1 col-span-2">
                             <label>Tình trạng Giao nhận thực tế:</label>
                             <select
-                              className="w-full border border-zinc-200 rounded-xl p-2 bg-white text-zinc-850 text-xs font-bold"
+                              className="w-full border border-zinc-200 rounded-none p-2 bg-white text-zinc-850 text-xs font-bold"
                               value={normalizeDeliveryStatus(editingPO.deliveryStatus)}
                               onChange={(e) => setEditingPO({ ...editingPO, deliveryStatus: e.target.value as any })}
                             >
@@ -8940,7 +8940,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           else if (editPoTab === "vehicle") setEditPoTab("technical");
                           else if (editPoTab === "contract") setEditPoTab("vehicle");
                         }}
-                        className="h-9 px-4 text-xs font-black rounded-xl"
+                        className="h-9 px-4 text-xs font-black rounded-none"
                       >
                         Quay lại
                       </Button>
@@ -8954,7 +8954,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                           else if (editPoTab === "technical") setEditPoTab("vehicle");
                           else if (editPoTab === "vehicle") setEditPoTab("contract");
                         }}
-                        className="h-9 px-4 text-xs font-black bg-zinc-100 text-zinc-800 hover:bg-zinc-200 rounded-xl"
+                        className="h-9 px-4 text-xs font-black bg-zinc-100 text-zinc-800 hover:bg-zinc-200 rounded-none"
                       >
                         Tiếp tục
                       </Button>
@@ -8969,14 +8969,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         setEditingPO(null);
                       }}
                       variant="outline"
-                      className="h-9 px-4 text-xs font-black rounded-xl"
+                      className="h-9 px-4 text-xs font-black rounded-none"
                     >
                       Hủy bỏ
                     </Button>
                     <Button
                       type="submit"
                       variant="primary"
-                      className="h-9 px-5 text-xs font-black bg-tmmc-dark hover:bg-tmmc-dark rounded-xl text-white shadow-sm"
+                      className="h-9 px-5 text-xs font-black bg-tmmc-dark hover:bg-tmmc-dark rounded-none text-white shadow-sm"
                     >
                       Cập nhật PO
                     </Button>
@@ -8997,7 +8997,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-lg w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
+              className="bg-white rounded-none p-6 max-w-lg w-full border border-zinc-150 shadow-2xl space-y-4 my-auto"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <h3 className="font-black text-zinc-950 text-sm flex items-center gap-1.5">
@@ -9039,7 +9039,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   <div className="space-y-1">
                     <label>Phân nhóm hoạt động:</label>
                     <select
-                      className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-zinc-850 font-bold text-xs"
+                      className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-zinc-850 font-bold text-xs"
                       value={editingPR.category}
                       onChange={(e) =>
                         setEditingPR({ ...editingPR, category: e.target.value })
@@ -9117,7 +9117,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <div className="space-y-1">
                   <label>Nhà cung cấp đề xuất:</label>
                   <select
-                    className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-zinc-850 font-bold text-xs"
+                    className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-zinc-850 font-bold text-xs"
                     value={editingPR.supplierName}
                     onChange={(e) =>
                       setEditingPR({
@@ -9137,7 +9137,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <div className="space-y-1">
                   <label>Trạng thái duyệt:</label>
                   <select
-                    className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-zinc-850 font-bold text-xs disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-zinc-850 font-bold text-xs disabled:opacity-60 disabled:cursor-not-allowed"
                     value={editingPR.status}
                     disabled={!hasPermission('purchasing_pr_edit')}
                     onChange={(e) =>
@@ -9158,7 +9158,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   <label>Lý do và tính cấp thiết sử dụng:</label>
                   <textarea
                     rows={2}
-                    className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 focus:outline-none text-zinc-850 font-medium text-xs focus:ring-1 focus:ring-tmmc-light focus:border-tmmc-light transition-all placeholder:text-zinc-400"
+                    className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 focus:outline-none text-zinc-850 font-medium text-xs focus:ring-1 focus:ring-tmmc-light focus:border-tmmc-light transition-all placeholder:text-zinc-400"
                     value={editingPR.reason || ""}
                     onChange={(e) =>
                       setEditingPR({ ...editingPR, reason: e.target.value })
@@ -9187,13 +9187,13 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         });
                         setEditingPR({ ...editingPR, items: updatedItems });
                       }}
-                      className="flex items-center gap-1 text-[10px] bg-tmmc-light/10 hover:bg-tmmc-light/15 border border-tmmc-light/20 text-tmmc-dark font-extrabold px-2 py-1 rounded-lg transition-colors"
+                      className="flex items-center gap-1 text-[10px] bg-tmmc-light/10 hover:bg-tmmc-light/15 border border-tmmc-light/20 text-tmmc-dark font-extrabold px-2 py-1 rounded-none transition-colors"
                     >
                       <Plus className="w-3 h-3 text-tmmc-dark" /> Thêm dòng
                     </button>
                   </div>
 
-                  <div className="overflow-x-auto border border-zinc-150 rounded-xl bg-zinc-50/50 p-2 max-h-52 overflow-y-auto scrollbar-thin">
+                  <div className="overflow-x-auto border border-zinc-150 rounded-none bg-zinc-50/50 p-2 max-h-52 overflow-y-auto scrollbar-thin">
                     <table className="w-full text-[10px] border-collapse">
                       <thead>
                         <tr className="border-b border-zinc-200 text-zinc-400 font-bold uppercase text-[9px] tracking-wider text-left">
@@ -9273,7 +9273,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
                                   value={item.itemCode || ""}
                                   onChange={(e) => {
                                     const updated = [...editingPR.items];
@@ -9286,7 +9286,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
                                   value={item.itemName || ""}
                                   onChange={(e) => {
                                     const updated = [...editingPR.items];
@@ -9299,7 +9299,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="number"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
                                   value={item.quantity || 1}
                                   onChange={(e) => {
                                     const updated = [...editingPR.items];
@@ -9311,7 +9311,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
                                   value={item.unit || ""}
                                   onChange={(e) => {
                                     const updated = [...editingPR.items];
@@ -9324,7 +9324,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light text-center"
                                   value={item.stock || "0"}
                                   onChange={(e) => {
                                     const updated = [...editingPR.items];
@@ -9337,7 +9337,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                               <td className="p-1">
                                 <input
                                   type="text"
-                                  className="w-full border border-zinc-200 rounded-lg p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
+                                  className="w-full border border-zinc-200 rounded-none p-1 bg-white text-[10px] font-bold focus:outline-none focus:border-tmmc-light"
                                   value={item.remarks || ""}
                                   onChange={(e) => {
                                     const updated = [...editingPR.items];
@@ -9354,7 +9354,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                     const updated = editingPR.items.filter((_, i) => i !== idx);
                                     setEditingPR({ ...editingPR, items: updated });
                                   }}
-                                  className="text-rose-500 hover:text-rose-700 p-1 rounded-md hover:bg-rose-50"
+                                  className="text-rose-500 hover:text-rose-700 p-1 rounded-none hover:bg-rose-50"
                                 >
                                   <Trash2 className="w-3 h-3 text-rose-500" />
                                 </button>
@@ -9412,7 +9412,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 text-xs font-bold text-zinc-700"
+              className="bg-white rounded-none p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 text-xs font-bold text-zinc-700"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <h3 className="font-black text-zinc-950 text-sm flex items-center gap-1.5">
@@ -9479,7 +9479,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <div className="space-y-1">
                         <label>Phân loại nhóm (Category):</label>
                         <select
-                          className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-xs text-zinc-800 font-bold focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-xs text-zinc-800 font-bold focus:outline-none"
                           value={contractForm.category}
                           onChange={(e) =>
                             setContractForm({
@@ -9579,7 +9579,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <div className="space-y-1">
                         <label>Trạng thái pháp lý:</label>
                         <select
-                          className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-xs text-zinc-800 font-bold focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-xs text-zinc-800 font-bold focus:outline-none"
                           value={contractForm.status}
                           onChange={(e) =>
                             setContractForm({
@@ -9599,7 +9599,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         <label>Ngày ký chính thức:</label>
                         <input
                           type="date"
-                          className="w-full border border-zinc-200 rounded-xl p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
                           value={convertDateToInputFormat(contractForm.signedDate || contractForm.signingDate)}
                           onChange={(e) =>
                             setContractForm({
@@ -9615,7 +9615,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         <label>Ngày bắt đầu:</label>
                         <input
                           type="date"
-                          className="w-full border border-zinc-200 rounded-xl p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
                           value={convertDateToInputFormat(contractForm.startDate)}
                           onChange={(e) =>
                             setContractForm({
@@ -9630,7 +9630,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         <label>Ngày hết hạn:</label>
                         <input
                           type="date"
-                          className="w-full border border-zinc-200 rounded-xl p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
                           value={convertDateToInputFormat(contractForm.endDate)}
                           onChange={(e) =>
                             setContractForm({
@@ -9807,7 +9807,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <label>Ghi chú phụ lục:</label>
                       <textarea
                         rows={2}
-                        className="w-full border border-zinc-200 rounded-xl p-2 bg-zinc-50 font-normal focus:outline-none focus:ring-1 focus:ring-tmmc-light"
+                        className="w-full border border-zinc-200 rounded-none p-2 bg-zinc-50 font-normal focus:outline-none focus:ring-1 focus:ring-tmmc-light"
                         value={contractForm.notes}
                         onChange={(e) =>
                           setContractForm({
@@ -9852,7 +9852,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 text-xs font-bold text-zinc-700"
+              className="bg-white rounded-none p-6 max-w-2xl w-full border border-zinc-150 shadow-2xl space-y-4 text-xs font-bold text-zinc-700"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <h3 className="font-black text-zinc-950 text-sm flex items-center gap-1.5">
@@ -9922,7 +9922,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <div className="space-y-1">
                         <label>Phân loại nhóm (Category):</label>
                         <select
-                          className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-xs text-zinc-800 font-bold focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-xs text-zinc-800 font-bold focus:outline-none"
                           value={editingContract.category || ""}
                           onChange={(e) =>
                             setEditingContract({
@@ -10021,7 +10021,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <div className="space-y-1">
                         <label>Trạng thái pháp lý:</label>
                         <select
-                          className="w-full border border-zinc-200 rounded-xl p-2.5 bg-zinc-50 text-xs text-zinc-800 font-bold focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2.5 bg-zinc-50 text-xs text-zinc-800 font-bold focus:outline-none"
                           value={editingContract.status || ""}
                           onChange={(e) =>
                             setEditingContract({
@@ -10041,7 +10041,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         <label>Ngày ký chính thức:</label>
                         <input
                           type="date"
-                          className="w-full border border-zinc-200 rounded-xl p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
                           value={convertDateToInputFormat(editingContract.signedDate || editingContract.signingDate || "")}
                           onChange={(e) =>
                             setEditingContract({
@@ -10057,7 +10057,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         <label>Ngày bắt đầu:</label>
                         <input
                           type="date"
-                          className="w-full border border-zinc-200 rounded-xl p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
                           value={convertDateToInputFormat(editingContract.startDate || "")}
                           onChange={(e) =>
                             setEditingContract({
@@ -10072,7 +10072,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                         <label>Ngày hết hạn:</label>
                         <input
                           type="date"
-                          className="w-full border border-zinc-200 rounded-xl p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
+                          className="w-full border border-zinc-200 rounded-none p-2 bg-zinc-50 text-xs p-2.5 font-sans font-bold text-zinc-800 focus:outline-none"
                           value={convertDateToInputFormat(editingContract.endDate || "")}
                           onChange={(e) =>
                             setEditingContract({
@@ -10248,7 +10248,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       <label>Ghi chú phụ lục:</label>
                       <textarea
                         rows={2}
-                        className="w-full border border-zinc-200 rounded-xl p-2 bg-zinc-50 font-normal focus:outline-none focus:ring-1 focus:ring-tmmc-light"
+                        className="w-full border border-zinc-200 rounded-none p-2 bg-zinc-50 font-normal focus:outline-none focus:ring-1 focus:ring-tmmc-light"
                         value={editingContract.notes || ""}
                         onChange={(e) =>
                           setEditingContract({
@@ -10296,7 +10296,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl border border-zinc-200 shadow-2xl p-6 w-full max-w-3xl space-y-6 relative max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-none border border-zinc-200 shadow-2xl p-6 w-full max-w-3xl space-y-6 relative max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center pb-4 border-b border-zinc-100 no-print-element">
                 <span className="flex items-center gap-1.5 text-xs text-indigo-650 font-black uppercase tracking-wider">
@@ -10305,14 +10305,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 </span>
                 <button
                   onClick={() => setPrintItem(null)}
-                  className="p-1 px-2.5 bg-zinc-100 hover:bg-rose-50 text-zinc-500 hover:text-rose-600 rounded-lg transition-colors font-extrabold text-xs"
+                  className="p-1 px-2.5 bg-zinc-100 hover:bg-rose-50 text-zinc-500 hover:text-rose-600 rounded-none transition-colors font-extrabold text-xs"
                 >
                   Đóng lại
                 </button>
               </div>
 
               {/* Thanh thao tác in */}
-              <div className="flex items-center justify-end bg-zinc-50 border border-zinc-100 p-3 rounded-2xl gap-3 no-print-element">
+              <div className="flex items-center justify-end bg-zinc-50 border border-zinc-100 p-3 rounded-none gap-3 no-print-element">
                 <div className="flex gap-2 shrink-0">
                   <Button
                     onClick={() => setPrintItem(null)}
@@ -10335,7 +10335,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               {/* BẢN KHUÔN IN TIÊU CHUẨN ĐƯỢC CÔ LẬP TRÊN GIẤY A4 */}
               <div
                 id="print-capture-area"
-                className="bg-white text-zinc-900 p-8 border border-zinc-250 rounded-2xl font-sans text-xs space-y-6 select-text"
+                className="bg-white text-zinc-900 p-8 border border-zinc-250 rounded-none font-sans text-xs space-y-6 select-text"
               >
                 <style>{`
                   @media print {
@@ -10600,7 +10600,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     </div>
 
                     {/* Note/Lưu ý section */}
-                    <div className="border-2 border-zinc-950 p-3 rounded-lg bg-zinc-50/20">
+                    <div className="border-2 border-zinc-950 p-3 rounded-none bg-zinc-50/20">
                       <span className="font-extrabold text-zinc-900 text-[10px] block">Note/Lưu ý:</span>
                       <p className="text-zinc-800 leading-relaxed font-semibold text-[9.5px] whitespace-pre-line mt-1">
                         {printItem.data.notes || "Hao mòn do sử dụng lâu ngày: kêu to, không ra nước, không chạy mũi khoan, không hoạt động. Giao hàng đúng cam kết và chất lượng theo biên bản thỏa thuận. Xuất hóa đơn tài chính hợp lệ và đúng hạn định."}
@@ -11163,7 +11163,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-md w-full border border-zinc-150 shadow-2xl space-y-5"
+              className="bg-white rounded-none p-6 max-w-md w-full border border-zinc-150 shadow-2xl space-y-5"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <h3 className="font-black text-zinc-950 text-sm flex items-center gap-1.5 animate-pulse">
@@ -11188,7 +11188,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <p className="text-[11px] font-black uppercase tracking-wider text-zinc-400">
                   Danh sách phân nhóm hiện có ({categoryList.length})
                 </p>
-                <div className="max-h-56 overflow-y-auto border border-zinc-100 rounded-2xl p-2 bg-zinc-50/50 space-y-1.5 scrollbar-thin">
+                <div className="max-h-56 overflow-y-auto border border-zinc-100 rounded-none p-2 bg-zinc-50/50 space-y-1.5 scrollbar-thin">
                   {categoryList.length === 0 ? (
                     <p className="text-center text-xs text-zinc-400 py-4 font-medium">
                       Chưa có nhóm nào được lưu.
@@ -11199,7 +11199,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                       return (
                         <div
                           key={cat.id}
-                          className={`flex items-center justify-between p-2 rounded-xl border transition-all ${
+                          className={`flex items-center justify-between p-2 rounded-none border transition-all ${
                             isEditing
                               ? "bg-tmmc-light/5 border-tmmc-light/20"
                               : "bg-white border-zinc-100 hover:border-zinc-200"
@@ -11253,14 +11253,14 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                       );
                                     }
                                   }}
-                                  className="p-1 text-emerald-600 hover:bg-emerald-50 rounded-lg"
+                                  className="p-1 text-emerald-600 hover:bg-emerald-50 rounded-none"
                                   title="Lưu lại"
                                 >
                                   <CheckSquare className="w-4 h-4" />
                                 </button>
                                 <button
                                   onClick={() => setEditingCategoryId(null)}
-                                  className="p-1 text-rose-500 hover:bg-rose-50 rounded-lg"
+                                  className="p-1 text-rose-500 hover:bg-rose-50 rounded-none"
                                   title="Hủy"
                                 >
                                   <XCircle className="w-4 h-4" />
@@ -11290,7 +11290,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                     setEditingCategoryLabel(cat.label);
                                     setEditingCategoryColor(cat.color);
                                   }}
-                                  className="p-1 text-zinc-500 hover:text-tmmc-light hover:bg-zinc-100 rounded-lg transition-all"
+                                  className="p-1 text-zinc-500 hover:text-tmmc-light hover:bg-zinc-100 rounded-none transition-all"
                                   title="Chỉnh sửa"
                                 >
                                   <Edit2 className="w-3.5 h-3.5" />
@@ -11322,7 +11322,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                                       }
                                     );
                                   }}
-                                  className="p-1 text-zinc-500 hover:text-rose-600 hover:bg-zinc-100 rounded-lg transition-all"
+                                  className="p-1 text-zinc-500 hover:text-rose-600 hover:bg-zinc-100 rounded-none transition-all"
                                   title="Xóa phân nhóm"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -11448,7 +11448,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-6 max-w-xl w-full border border-zinc-150 shadow-2xl space-y-4"
+              className="bg-white rounded-none p-6 max-w-xl w-full border border-zinc-150 shadow-2xl space-y-4"
             >
               <div className="flex justify-between items-center border-b border-zinc-100 pb-3">
                 <h3 className="font-black text-zinc-950 text-sm flex items-center gap-1.5">
@@ -11478,7 +11478,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                   return (
                     <div
                       key={mKey}
-                      className="space-y-1 bg-zinc-50 border border-zinc-200 p-2.5 rounded-2xl flex flex-col justify-between"
+                      className="space-y-1 bg-zinc-50 border border-zinc-200 p-2.5 rounded-none flex flex-col justify-between"
                     >
                       <label className="text-[10px] font-black text-zinc-600 uppercase">
                         Tháng {i + 1} (Thực tế:{" "}
@@ -11554,12 +11554,12 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative max-w-3xl max-h-[85vh] overflow-hidden bg-zinc-950 rounded-2xl border border-zinc-850 flex flex-col shadow-2xl"
+              className="relative max-w-3xl max-h-[85vh] overflow-hidden bg-zinc-950 rounded-none border border-zinc-850 flex flex-col shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setPreviewImageUrl(null)}
-                className="absolute top-4 right-4 z-10 px-3 py-1.5 text-white bg-black/60 hover:bg-black/90 rounded-lg transition-colors font-black text-xs uppercase tracking-wider"
+                className="absolute top-4 right-4 z-10 px-3 py-1.5 text-white bg-black/60 hover:bg-black/90 rounded-none transition-colors font-black text-xs uppercase tracking-wider"
                 title="Đóng"
               >
                 ✕ Đóng
@@ -11568,7 +11568,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <img
                   src={previewImageUrl}
                   alt="Full-size actual item"
-                  className="max-w-full max-h-[70vh] object-contain rounded-lg"
+                  className="max-w-full max-h-[70vh] object-contain rounded-none"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -11588,7 +11588,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white border border-zinc-200 rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4"
+              className="bg-white border border-zinc-200 rounded-none max-w-sm w-full p-6 shadow-xl space-y-4"
             >
               <div className="space-y-2">
                 <h3 className="font-black text-zinc-900 text-sm uppercase tracking-wider">{confirmDialog.title}</h3>
@@ -11598,7 +11598,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmDialog(null)}
-                  className="px-4 h-9 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-black rounded-xl transition-colors cursor-pointer border-none"
+                  className="px-4 h-9 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-black rounded-none transition-colors cursor-pointer border-none"
                 >
                   HỦY BỎ
                 </button>
@@ -11608,7 +11608,7 @@ export const PurchasingManagement: React.FC<PurchasingManagementProps> = ({
                     confirmDialog.onConfirm();
                     setConfirmDialog(null);
                   }}
-                  className="px-4 h-9 bg-rose-600 hover:bg-rose-700 text-white text-xs font-black rounded-xl transition-colors cursor-pointer border-none shadow-sm"
+                  className="px-4 h-9 bg-rose-600 hover:bg-rose-700 text-white text-xs font-black rounded-none transition-colors cursor-pointer border-none shadow-sm"
                 >
                   XÁC NHẬN
                 </button>

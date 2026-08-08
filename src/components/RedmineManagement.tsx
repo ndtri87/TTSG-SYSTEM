@@ -1121,7 +1121,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
       {/* REDMINE CONTROL BAR */}
       <div className="bg-white border-b border-zinc-200 shadow-xs px-4 py-3 shrink-0 flex flex-wrap items-center justify-between gap-3 z-10">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-tmmc-dark/10 text-tmmc-dark rounded-lg">
+          <div className="p-2 bg-tmmc-dark/10 text-tmmc-dark rounded-none">
             <ClipboardList className="w-5 h-5" />
           </div>
           <div>
@@ -1137,7 +1137,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                     setSelectedProjectId(e.target.value);
                     setActiveTab('overview');
                   }}
-                  className="bg-zinc-50 border border-zinc-200 rounded-md py-1 pl-2.5 pr-8 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-dark text-zinc-800 cursor-pointer"
+                  className="bg-zinc-50 border border-zinc-200 rounded-none py-1 pl-2.5 pr-8 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-dark text-zinc-800 cursor-pointer"
                 >
                   <option value="all">📁 Tất cả dự án</option>
                   {uniqueProjects.map(p => (
@@ -1210,7 +1210,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
         {/* IF ALL PROJECTS IS SELECTED */}
         {selectedProjectId === 'all' ? (
           <div className="max-w-6xl mx-auto space-y-6">
-            <div className="bg-white border border-zinc-200 rounded-xl p-6 shadow-xs">
+            <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-xs">
               <h2 className="text-lg font-black text-zinc-900 tracking-tight mb-2 uppercase text-sm">Chào mừng đến với Hệ thống Quản lý Dự Án</h2>
               <p className="text-zinc-500 text-xs leading-relaxed max-w-3xl">
                 Hệ thống giúp theo dõi chi tiết từng sự vụ (Công việc, Lỗi kỹ thuật, Yêu cầu hỗ trợ, Bảo dưỡng định kỳ, Sửa chữa thiết bị) liên kết trực tiếp tới tài nguyên của bệnh viện như Khoa phòng, Thiết bị y tế, và Tài sản.
@@ -1226,14 +1226,14 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                 return (
                   <div 
                     key={proj.id} 
-                    className="bg-white border border-zinc-200 rounded-xl hover:border-tmmc-light hover:shadow-md transition-all duration-300 flex flex-col justify-between h-[215px] p-5 relative group"
+                    className="bg-white border border-zinc-200 rounded-none hover:border-tmmc-light hover:shadow-md transition-all duration-300 flex flex-col justify-between h-[215px] p-5 relative group"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <h3 className="font-extrabold text-zinc-900 text-sm tracking-tight line-clamp-1">📁 {proj.name}</h3>
                         <div className="flex items-center gap-1.5 shrink-0">
                           {canUserManage && (
-                            <div className="flex items-center gap-0.5 bg-zinc-100/60 border border-zinc-200/50 rounded-md p-0.5">
+                            <div className="flex items-center gap-0.5 bg-zinc-100/60 border border-zinc-200/50 rounded-none p-0.5">
                               <button
                                 onClick={() => setEditingProject(proj)}
                                 className="p-1 text-zinc-500 hover:text-tmmc-light hover:bg-white rounded transition-all cursor-pointer"
@@ -1271,7 +1271,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                           setSelectedProjectId(proj.id);
                           setActiveTab('overview');
                         }}
-                        className="h-8 text-xs font-bold shrink-0 bg-tmmc-dark hover:bg-tmmc-dark/90 text-white rounded-lg px-4 flex items-center justify-center gap-1 shadow-sm shadow-tmmc-dark/10 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 whitespace-nowrap cursor-pointer select-none"
+                        className="h-8 text-xs font-bold shrink-0 bg-tmmc-dark hover:bg-tmmc-dark/90 text-white rounded-none px-4 flex items-center justify-center gap-1 shadow-sm shadow-tmmc-dark/10 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 whitespace-nowrap cursor-pointer select-none"
                       >
                         Truy cập dự án
                         <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
@@ -1283,7 +1283,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
               {uniqueProjects.length === 0 && (
                 <div className="col-span-full py-20 text-center flex flex-col items-center">
-                  <div className="w-16 h-16 bg-zinc-100 rounded-2xl flex items-center justify-center mb-4">
+                  <div className="w-16 h-16 bg-zinc-100 rounded-none flex items-center justify-center mb-4">
                     <Folder className="w-8 h-8 text-zinc-400" />
                   </div>
                   <p className="text-zinc-500 font-bold uppercase text-xs tracking-wider">Chưa có dự án nào được tạo</p>
@@ -1301,30 +1301,30 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                 
                 {/* LEFT: Project Details & Tracker Status */}
                 <div className="lg:col-span-8 space-y-6">
-                  <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4">
+                  <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4">
                     <div>
                       <span className="text-[10px] font-extrabold text-tmmc-light uppercase tracking-widest">Tổng quan dự án</span>
                       <h2 className="text-xl font-black text-zinc-900 tracking-tight mt-1">{activeProject?.name}</h2>
-                      <p className="text-zinc-500 text-xs leading-relaxed mt-2.5 whitespace-pre-line bg-zinc-50 p-3 rounded-lg border border-zinc-100">
+                      <p className="text-zinc-500 text-xs leading-relaxed mt-2.5 whitespace-pre-line bg-zinc-50 p-3 rounded-none border border-zinc-100">
                         {activeProject?.description || 'Chưa có mô tả chi tiết.'}
                       </p>
                     </div>
 
                     {/* Quick Stats Grid */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
-                      <div className="bg-[#F8FAFC] border border-zinc-200/60 rounded-xl p-3 text-center">
+                      <div className="bg-[#F8FAFC] border border-zinc-200/60 rounded-none p-3 text-center">
                         <span className="text-2xl font-black text-zinc-950 block">{stats.total}</span>
                         <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Tổng vấn đề</span>
                       </div>
-                      <div className="bg-amber-50/50 border border-amber-100 rounded-xl p-3 text-center">
+                      <div className="bg-amber-50/50 border border-amber-100 rounded-none p-3 text-center">
                         <span className="text-2xl font-black text-amber-600 block">{stats.open}</span>
                         <span className="text-[10px] font-bold text-amber-500 uppercase tracking-wider">Đang mở</span>
                       </div>
-                      <div className="bg-emerald-50/50 border border-emerald-100 rounded-xl p-3 text-center">
+                      <div className="bg-emerald-50/50 border border-emerald-100 rounded-none p-3 text-center">
                         <span className="text-2xl font-black text-emerald-600 block">{stats.closed}</span>
                         <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">Đã đóng</span>
                       </div>
-                      <div className="bg-rose-50/50 border border-rose-100 rounded-xl p-3 text-center">
+                      <div className="bg-rose-50/50 border border-rose-100 rounded-none p-3 text-center">
                         <span className="text-2xl font-black text-rose-600 block">{stats.high}</span>
                         <span className="text-[10px] font-bold text-rose-500 uppercase tracking-wider">Ưu tiên cao</span>
                       </div>
@@ -1332,7 +1332,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                   </div>
 
                   {/* Redmine Tracker Summary Table */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs">
+                  <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs">
                     <h3 className="text-xs font-black uppercase text-zinc-400 tracking-widest mb-4 border-b border-zinc-100 pb-2.5">
                       Theo dõi vấn đề (Issue Tracking)
                     </h3>
@@ -1370,7 +1370,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                 </div>
 
                 {/* RIGHT: Project Members list */}
-                <div className="lg:col-span-4 bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4">
+                <div className="lg:col-span-4 bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4">
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-2.5">
                     <h3 className="text-xs font-black uppercase text-zinc-400 tracking-widest"> Thành viên ({activeProject?.memberIds.length || 0})</h3>
                     {canManageProject && (
@@ -1420,7 +1420,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
               <div className="space-y-4">
                 
                 {/* FILTERS */}
-                <div className="bg-white border border-zinc-200 rounded-xl p-4 shadow-xs space-y-3">
+                <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-xs space-y-3">
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-2">
                     <div className="flex items-center gap-1.5 text-zinc-500 font-black text-xs uppercase tracking-wider">
                       <Filter className="w-4 h-4" />
@@ -1453,7 +1453,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                         placeholder="Tìm tiêu đề, nội dung, mã..." 
                         value={issueSearch}
                         onChange={e => setIssueSearch(e.target.value)}
-                        className="w-full bg-zinc-50 border border-zinc-200 rounded-lg pl-8 pr-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
+                        className="w-full bg-zinc-50 border border-zinc-200 rounded-none pl-8 pr-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
                       />
                     </div>
 
@@ -1462,7 +1462,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                       <select 
                         value={filterTracker}
                         onChange={e => setFilterTracker(e.target.value)}
-                        className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
+                        className="w-full bg-zinc-50 border border-zinc-200 rounded-none px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
                       >
                         <option value="all">🔍 Loại vấn đề: Tất cả</option>
                         <option value="feature">✨ Công việc</option>
@@ -1478,7 +1478,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                       <select 
                         value={filterStatus}
                         onChange={e => setFilterStatus(e.target.value)}
-                        className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
+                        className="w-full bg-zinc-50 border border-zinc-200 rounded-none px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
                       >
                         <option value="all">🔍 Trạng thái: Tất cả</option>
                         <option value="todo">🟡 Cần làm (Mới)</option>
@@ -1493,7 +1493,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                       <select 
                         value={filterPriority}
                         onChange={e => setFilterPriority(e.target.value)}
-                        className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
+                        className="w-full bg-zinc-50 border border-zinc-200 rounded-none px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
                       >
                         <option value="all">🔍 Ưu tiên: Tất cả</option>
                         <option value="low">Thấp</option>
@@ -1507,7 +1507,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                       <select 
                         value={filterAssignee}
                         onChange={e => setFilterAssignee(e.target.value)}
-                        className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
+                        className="w-full bg-zinc-50 border border-zinc-200 rounded-none px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
                       >
                         <option value="all">🔍 Người thực hiện: Tất cả</option>
                         {users.map(u => (
@@ -1521,7 +1521,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                       <select 
                         value={filterDepartment}
                         onChange={e => setFilterDepartment(e.target.value)}
-                        className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
+                        className="w-full bg-zinc-50 border border-zinc-200 rounded-none px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
                       >
                         <option value="all">🔍 Khoa phòng: Tất cả</option>
                         {departments.map(d => (
@@ -1534,7 +1534,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                 </div>
 
                 {/* ISSUES TABLE LIST */}
-                <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-xs">
+                <div className="bg-white border border-zinc-200 rounded-none overflow-hidden shadow-xs">
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs text-left border-collapse table-auto">
                       <thead>
@@ -1690,7 +1690,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                     <div 
                       key={status} 
                       className={cn(
-                        "bg-[#EDF2F7] border border-zinc-200 rounded-xl p-3 flex flex-col max-h-[700px] transition-all duration-200",
+                        "bg-[#EDF2F7] border border-zinc-200 rounded-none p-3 flex flex-col max-h-[700px] transition-all duration-200",
                         dragOverStatus === status && "bg-tmmc-light/10 border-tmmc-light ring-2 ring-tmmc-light/20"
                       )}
                       onDragOver={(e) => {
@@ -1755,7 +1755,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                                 </span>
                                 <div className="flex items-center gap-1 shrink-0">
                                   {(task.creatorId === currentUser.uid || currentUser.role === 'owner' || currentUser.email === 'nguyendinhtri1987@gmail.com') && (
-                                    <div className="opacity-0 group-hover:opacity-100 flex items-center gap-0.5 bg-zinc-100/60 border border-zinc-200/50 rounded-md p-0.5 transition-opacity" onClick={(e) => e.stopPropagation()}>
+                                    <div className="opacity-0 group-hover:opacity-100 flex items-center gap-0.5 bg-zinc-100/60 border border-zinc-200/50 rounded-none p-0.5 transition-opacity" onClick={(e) => e.stopPropagation()}>
                                       <button
                                         onClick={() => setEditingIssue(task)}
                                         className="p-0.5 text-zinc-500 hover:text-tmmc-light hover:bg-white rounded transition-all cursor-pointer"
@@ -1802,7 +1802,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                         })}
 
                         {statusTasks.length === 0 && (
-                          <div className="border-2 border-dashed border-zinc-200 rounded-lg py-8 text-center text-[10px] font-bold text-zinc-400 uppercase tracking-wider bg-zinc-50/50">
+                          <div className="border-2 border-dashed border-zinc-200 rounded-none py-8 text-center text-[10px] font-bold text-zinc-400 uppercase tracking-wider bg-zinc-50/50">
                             Kéo thả vào đây
                           </div>
                         )}
@@ -1815,7 +1815,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
             {/* GANTT TAB */}
             {activeTab === 'gantt' && (
-              <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4 overflow-hidden">
+              <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4 overflow-hidden">
                 <div className="border-b border-zinc-100 pb-2.5 flex items-center justify-between">
                   <h3 className="text-xs font-black uppercase text-zinc-400 tracking-widest">Biểu đồ tiến độ Gantt (Gantt Chart)</h3>
                   <div className="flex items-center gap-4 text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
@@ -1840,7 +1840,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
-                    <div className="min-w-[800px] divide-y divide-zinc-200 border border-zinc-200 rounded-lg">
+                    <div className="min-w-[800px] divide-y divide-zinc-200 border border-zinc-200 rounded-none">
                       
                       {/* Header row */}
                       <div className="flex bg-zinc-50 text-[10px] font-extrabold uppercase tracking-widest text-zinc-500 font-mono">
@@ -1893,7 +1893,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
                                 {/* Horizontal Gantt Bar */}
                                 <div 
-                                  className="absolute h-6 rounded-lg shadow-xs overflow-hidden flex items-center bg-zinc-100 border border-zinc-200"
+                                  className="absolute h-6 rounded-none shadow-xs overflow-hidden flex items-center bg-zinc-100 border border-zinc-200"
                                   style={{ left: `${startPercent}%`, width: `${widthPercent}%` }}
                                 >
                                   {/* Progress fill */}
@@ -1927,7 +1927,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
             {/* CALENDAR TAB */}
             {activeTab === 'calendar' && (
-              <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4">
+              <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4">
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
                   <h3 className="text-xs font-black uppercase text-zinc-400 tracking-widest">Lịch hạn chót công việc</h3>
                   <span className="text-[10px] font-extrabold px-2 py-0.5 bg-zinc-100 text-zinc-500 rounded-full">
@@ -1961,7 +1961,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                           <div 
                             key={idx} 
                             className={cn(
-                              "min-h-[85px] border border-zinc-200/80 rounded-lg p-1.5 flex flex-col justify-between text-left",
+                              "min-h-[85px] border border-zinc-200/80 rounded-none p-1.5 flex flex-col justify-between text-left",
                               day.getDate() === today.getDate() && day.getMonth() === today.getMonth() ? 'bg-tmmc-light/5 border-tmmc-light/40 shadow-sm' : 'bg-zinc-50/20'
                             )}
                           >
@@ -1978,7 +1978,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                                   key={t.id}
                                   onClick={() => setSelectedIssue(t)}
                                   className={cn(
-                                    "text-[9px] font-bold p-1 rounded-sm cursor-pointer truncate max-w-full leading-tight border transition-colors",
+                                    "text-[9px] font-bold p-1 rounded-none cursor-pointer truncate max-w-full leading-tight border transition-colors",
                                     t.tracker === 'bug' ? 'bg-rose-50 text-rose-600 border-rose-100 hover:bg-rose-100' :
                                     t.tracker === 'maintenance' || t.tracker === 'repair' ? 'bg-amber-50 text-amber-600 border-amber-100 hover:bg-amber-100' :
                                     'bg-tmmc-light/10 text-tmmc-light border-tmmc-light/20 hover:bg-tmmc-light/20'
@@ -2000,7 +2000,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
             {/* ACTIVITY TAB */}
             {activeTab === 'activity' && (
-              <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4 max-w-3xl mx-auto">
+              <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4 max-w-3xl mx-auto">
                 <div className="border-b border-zinc-100 pb-2.5 flex items-center justify-between">
                   <h3 className="text-xs font-black uppercase text-zinc-400 tracking-widest">Nhật ký hoạt động hệ thống</h3>
                   <span className="text-[10px] font-bold text-zinc-400 bg-zinc-100 px-2 py-0.5 rounded-full">
@@ -2033,7 +2033,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                             "bg-tmmc-light outline-tmmc-light/20"
                           )} />
                           
-                          <div className="bg-zinc-50/50 hover:bg-zinc-50 border border-zinc-100 rounded-xl p-3 transition-colors">
+                          <div className="bg-zinc-50/50 hover:bg-zinc-50 border border-zinc-100 rounded-none p-3 transition-colors">
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-1.5">
                                 <span className="text-xs font-black text-zinc-800">
@@ -2080,7 +2080,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
             {/* WIKI TAB */}
             {activeTab === 'wiki' && (
-              <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4 max-w-4xl mx-auto">
+              <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4 max-w-4xl mx-auto">
                 <div className="border-b border-zinc-100 pb-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <BookOpen className="w-5 h-5 text-tmmc-light" />
@@ -2144,12 +2144,12 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                       value={wikiContent}
                       onChange={e => setWikiContent(e.target.value)}
                       rows={12}
-                      className="w-full bg-zinc-50 border border-zinc-200 rounded-lg p-4 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
+                      className="w-full bg-zinc-50 border border-zinc-200 rounded-none p-4 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800"
                       placeholder="Viết nội dung tài liệu hướng dẫn ở đây..."
                     />
                   </div>
                 ) : (
-                  <div className="prose max-w-none text-zinc-600 text-xs leading-relaxed whitespace-pre-line bg-[#FAFAFC] border border-zinc-100 rounded-xl p-5">
+                  <div className="prose max-w-none text-zinc-600 text-xs leading-relaxed whitespace-pre-line bg-[#FAFAFC] border border-zinc-100 rounded-none p-5">
                     {wikiContent}
                   </div>
                 )}
@@ -2158,14 +2158,14 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
             {/* MEMBERS TAB */}
             {activeTab === 'members' && (
-              <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4 max-w-4xl mx-auto">
+              <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4 max-w-4xl mx-auto">
                 <div className="border-b border-zinc-100 pb-3">
                   <h3 className="text-xs font-black uppercase text-zinc-400 tracking-widest">Cấu hình thành viên dự án</h3>
                 </div>
 
                 <div className="space-y-6">
                   {/* List of active members and roles */}
-                  <div className="divide-y divide-zinc-100 border border-zinc-200 rounded-xl overflow-hidden">
+                  <div className="divide-y divide-zinc-100 border border-zinc-200 rounded-none overflow-hidden">
                     {activeProject?.memberIds.map(memId => {
                       const user = users.find(u => u.uid === memId);
                       const currentRole = activeProject.memberRoles[memId] || 'Nhân viên thực hiện';
@@ -2199,7 +2199,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                                 }
                               }}
                               disabled={!canManageProject}
-                              className="bg-zinc-50 border border-zinc-200 rounded-md py-1 px-2 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-700 disabled:opacity-60 cursor-pointer"
+                              className="bg-zinc-50 border border-zinc-200 rounded-none py-1 px-2 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-700 disabled:opacity-60 cursor-pointer"
                             >
                               <option value="Quản trị viên">Quản trị viên</option>
                               <option value="Nhân viên thực hiện">Nhân viên thực hiện</option>
@@ -2223,7 +2223,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                                     showToast('Lỗi khi xóa thành viên!', 'error');
                                   }
                                 }}
-                                className="p-1.5 text-zinc-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"
+                                className="p-1.5 text-zinc-400 hover:text-rose-500 hover:bg-rose-50 rounded-none transition-all"
                                 title="Xóa khỏi dự án"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -2237,12 +2237,12 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
                   {/* Add Member block */}
                   {canManageProject && (
-                    <div className="bg-[#F8FAFC] border border-zinc-200 rounded-xl p-4 space-y-3.5">
+                    <div className="bg-[#F8FAFC] border border-zinc-200 rounded-none p-4 space-y-3.5">
                       <h4 className="text-xs font-black uppercase text-zinc-800 tracking-wider">Thêm thành viên mới vào dự án</h4>
                       <div className="flex flex-wrap items-center gap-3">
                         <select 
                           id="add-member-select"
-                          className="bg-white border border-zinc-200 rounded-lg py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer flex-1 min-w-[200px]"
+                          className="bg-white border border-zinc-200 rounded-none py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer flex-1 min-w-[200px]"
                         >
                           <option value="">-- Chọn thành viên muốn thêm --</option>
                           {users.filter(u => !activeProject?.memberIds.includes(u.uid)).map(u => (
@@ -2281,7 +2281,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                   )}
 
                   {/* SYSTEM EMPLOYEE DIRECTORY & EMAIL MANAGER */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4">
+                  <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4">
                     <div className="border-b border-zinc-100 pb-3 flex items-center justify-between flex-wrap gap-2">
                       <div>
                         <h3 className="text-xs font-black uppercase text-zinc-800 tracking-widest flex items-center gap-2">
@@ -2325,7 +2325,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                     </div>
 
                     {/* Employee Directory List */}
-                    <div className="divide-y divide-zinc-100 border border-zinc-200 rounded-xl overflow-hidden max-h-[400px] overflow-y-auto scrollbar-thin">
+                    <div className="divide-y divide-zinc-100 border border-zinc-200 rounded-none overflow-hidden max-h-[400px] overflow-y-auto scrollbar-thin">
                       {users
                         .filter(u => {
                           const queryStr = employeeSearchQuery.trim().toLowerCase();
@@ -2423,7 +2423,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                 {/* LEFT COLUMN: PROJECT SETTINGS & SMTP */}
                 <div className="space-y-6">
                   {/* Basic settings */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-5">
+                  <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-5">
                     <div className="border-b border-zinc-100 pb-3 flex items-center gap-2 text-zinc-800">
                       <Folder className="w-4 h-4 text-zinc-500" />
                       <h3 className="text-xs font-black uppercase tracking-widest">Cấu hình thông tin dự án</h3>
@@ -2456,7 +2456,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                   </div>
 
                   {/* SMTP Notification Configuration */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4">
+                  <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4">
                     <div className="border-b border-zinc-100 pb-3 flex items-center gap-2 text-tmmc-light">
                       <Mail className="w-4 h-4" />
                       <h3 className="text-xs font-black uppercase tracking-widest">Cấu hình kết nối SMTP</h3>
@@ -2551,7 +2551,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                         </div>
                       </div>
 
-                      <div className="bg-tmmc-light/5 border border-tmmc-light/20 rounded-lg p-2.5 text-[10px] text-tmmc-dark leading-relaxed font-semibold">
+                      <div className="bg-tmmc-light/5 border border-tmmc-light/20 rounded-none p-2.5 text-[10px] text-tmmc-dark leading-relaxed font-semibold">
                         ℹ️ <strong>Nguyên tắc bảo mật:</strong> Nếu thông số SMTP trống hoặc lỗi kết nối, hệ thống sẽ tự động sử dụng máy chủ mô phỏng an toàn (Sandbox) để tránh làm gián đoạn trải nghiệm người dùng.
                       </div>
 
@@ -2578,7 +2578,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                   </div>
 
                   {/* Danger Zone */}
-                  <div className="bg-rose-50/20 border border-rose-100 rounded-xl p-5 space-y-3">
+                  <div className="bg-rose-50/20 border border-rose-100 rounded-none p-5 space-y-3">
                     <div className="flex items-center gap-2 text-rose-600">
                       <ShieldAlert className="w-4 h-4" />
                       <h4 className="text-xs font-black uppercase tracking-wider">Hành động nguy hại</h4>
@@ -2598,7 +2598,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                 </div>
 
                 {/* RIGHT COLUMN: EMAIL SENDING LOGS AUDIT TRAIL */}
-                <div className="bg-white border border-zinc-200 rounded-xl p-5 shadow-xs space-y-4">
+                <div className="bg-white border border-zinc-200 rounded-none p-5 shadow-xs space-y-4">
                   <div className="border-b border-zinc-100 pb-3 flex items-center justify-between">
                     <div className="flex items-center gap-2 text-zinc-800">
                       <FileText className="w-4 h-4 text-zinc-500" />
@@ -2611,7 +2611,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
                     Dưới đây là các email tự động đã được kích hoạt từ hệ thống. Bạn có thể bấm vào <strong>"Xem Email"</strong> để kiểm tra mẫu thiết kế gửi cho nhân viên.
                   </p>
 
-                  <div className="divide-y divide-zinc-100 border border-zinc-200 rounded-xl overflow-hidden max-h-[480px] overflow-y-auto scrollbar-thin">
+                  <div className="divide-y divide-zinc-100 border border-zinc-200 rounded-none overflow-hidden max-h-[480px] overflow-y-auto scrollbar-thin">
                     {emailLogs.filter(log => log.taskId && allTasksFromApp.some(t => t.id === log.taskId)).map(log => {
                       const isSimulated = log.status === 'simulated_success';
                       return (
@@ -2647,17 +2647,17 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
                           <div className="flex items-center gap-2 shrink-0">
                             {isSimulated ? (
-                              <span className="inline-flex items-center gap-1 text-[9px] font-bold bg-amber-50 text-amber-700 border border-amber-100 px-1.5 py-0.5 rounded-md">
+                              <span className="inline-flex items-center gap-1 text-[9px] font-bold bg-amber-50 text-amber-700 border border-amber-100 px-1.5 py-0.5 rounded-none">
                                 <span className="w-1 h-1 rounded-full bg-amber-500" />
                                 Đã mô phỏng
                               </span>
                             ) : log.status === 'sent' ? (
-                              <span className="inline-flex items-center gap-1 text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.5 rounded-md">
+                              <span className="inline-flex items-center gap-1 text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.5 rounded-none">
                                 <span className="w-1 h-1 rounded-full bg-emerald-500" />
                                 Đã gửi (SMTP)
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-[9px] font-bold bg-rose-50 text-rose-700 border border-rose-100 px-1.5 py-0.5 rounded-md">
+                              <span className="inline-flex items-center gap-1 text-[9px] font-bold bg-rose-50 text-rose-700 border border-rose-100 px-1.5 py-0.5 rounded-none">
                                 <span className="w-1 h-1 rounded-full bg-rose-500" />
                                 Lỗi kết nối
                               </span>
@@ -2715,7 +2715,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
           <div className="space-y-1.5">
             <label className="text-[10px] font-black text-zinc-400 uppercase tracking-wider block">Chọn các thành viên tham gia:</label>
-            <div className="max-h-40 overflow-y-auto border border-zinc-200 rounded-lg p-3.5 space-y-2 bg-zinc-50">
+            <div className="max-h-40 overflow-y-auto border border-zinc-200 rounded-none p-3.5 space-y-2 bg-zinc-50">
               {users.map(u => (
                 <label key={u.uid} className="flex items-center gap-2.5 text-xs font-bold text-zinc-700 cursor-pointer">
                   <input 
@@ -2765,7 +2765,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
 
           <div className="space-y-1.5">
             <label className="text-[10px] font-black text-zinc-400 uppercase tracking-wider block">Chọn các thành viên tham gia:</label>
-            <div className="max-h-40 overflow-y-auto border border-zinc-200 rounded-lg p-3.5 space-y-2 bg-zinc-50">
+            <div className="max-h-40 overflow-y-auto border border-zinc-200 rounded-none p-3.5 space-y-2 bg-zinc-50">
               {users.map(u => (
                 <label key={u.uid} className="flex items-center gap-2.5 text-xs font-bold text-zinc-700 cursor-pointer">
                   <input 
@@ -2874,7 +2874,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
           </div>
 
           {/* LINKING CLINICAL EQUIPMENTS & ASSETS */}
-          <div className="grid grid-cols-2 gap-4 bg-tmmc-light/5 p-3 rounded-lg border border-tmmc-light/10">
+          <div className="grid grid-cols-2 gap-4 bg-tmmc-light/5 p-3 rounded-none border border-tmmc-light/10">
             <SearchableSelect 
               label="Liên kết Thiết bị Y tế (TTSG)"
               placeholder="Không liên kết..."
@@ -2932,7 +2932,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
               <select 
                 value={issueForm.doneRatio}
                 onChange={e => setIssueForm({ ...issueForm, doneRatio: Number(e.target.value) })}
-                className="w-full bg-white border border-zinc-200 rounded-lg py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
+                className="w-full bg-white border border-zinc-200 rounded-none py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
               >
                 {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(val => (
                   <option key={val} value={val}>{val}%</option>
@@ -3043,7 +3043,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
           </div>
 
           {/* LINKING CLINICAL EQUIPMENTS & ASSETS */}
-          <div className="grid grid-cols-2 gap-4 bg-tmmc-light/5 p-3 rounded-lg border border-tmmc-light/10">
+          <div className="grid grid-cols-2 gap-4 bg-tmmc-light/5 p-3 rounded-none border border-tmmc-light/10">
             <SearchableSelect 
               label="Liên kết Thiết bị Y tế (TTSG)"
               placeholder="Không liên kết..."
@@ -3101,7 +3101,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
               <select 
                 value={editIssueForm.doneRatio}
                 onChange={e => setEditIssueForm({ ...editIssueForm, doneRatio: Number(e.target.value) })}
-                className="w-full bg-white border border-zinc-200 rounded-lg py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
+                className="w-full bg-white border border-zinc-200 rounded-none py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
               >
                 {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(val => (
                   <option key={val} value={val}>{val}%</option>
@@ -3207,7 +3207,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
               <select
                 value={employeeForm.role}
                 onChange={e => setEmployeeForm({ ...employeeForm, role: e.target.value as any })}
-                className="w-full bg-white border border-zinc-200 rounded-lg py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
+                className="w-full bg-white border border-zinc-200 rounded-none py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
               >
                 <option value="member">Thành viên thường (Nhân viên thực hiện)</option>
                 <option value="leader">Quản lý dự án (Leader)</option>
@@ -3220,7 +3220,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
               <select
                 value={employeeForm.departmentId}
                 onChange={e => setEmployeeForm({ ...employeeForm, departmentId: e.target.value })}
-                className="w-full bg-white border border-zinc-200 rounded-lg py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
+                className="w-full bg-white border border-zinc-200 rounded-none py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
               >
                 <option value="">-- Chọn Khoa / Phòng --</option>
                 {departments.map(d => (
@@ -3285,7 +3285,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
               <select
                 value={employeeForm.role}
                 onChange={e => setEmployeeForm({ ...employeeForm, role: e.target.value as any })}
-                className="w-full bg-white border border-zinc-200 rounded-lg py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
+                className="w-full bg-white border border-zinc-200 rounded-none py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
               >
                 <option value="member">Thành viên thường (Nhân viên thực hiện)</option>
                 <option value="leader">Quản lý dự án (Leader)</option>
@@ -3298,7 +3298,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
               <select
                 value={employeeForm.departmentId}
                 onChange={e => setEmployeeForm({ ...employeeForm, departmentId: e.target.value })}
-                className="w-full bg-white border border-zinc-200 rounded-lg py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
+                className="w-full bg-white border border-zinc-200 rounded-none py-1.5 px-3 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
               >
                 <option value="">-- Chọn Khoa / Phòng --</option>
                 {departments.map(d => (
@@ -3330,7 +3330,7 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
       {/* EMAIL PREVIEW MODAL */}
       <Modal isOpen={!!selectedEmailPreview} onClose={() => setSelectedEmailPreview(null)} title="Xem trước mẫu thiết kế Email" size="lg">
         <div className="space-y-4 max-h-[80vh] overflow-y-auto pr-1">
-          <div className="bg-zinc-50 border border-zinc-200 p-3.5 rounded-xl space-y-1.5 text-xs text-zinc-600 font-semibold">
+          <div className="bg-zinc-50 border border-zinc-200 p-3.5 rounded-none space-y-1.5 text-xs text-zinc-600 font-semibold">
             <div>
               <span className="text-zinc-400 font-medium">Người nhận:</span> <strong className="text-zinc-900">{selectedEmailPreview?.recipientName}</strong> &lt;{selectedEmailPreview?.recipientEmail}&gt;
             </div>
@@ -3341,13 +3341,13 @@ export const RedmineManagement: React.FC<RedmineManagementProps> = ({
               <span className="text-zinc-400 font-medium">Phương thức:</span> <span className="bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded text-[10px] uppercase font-black tracking-wider">Hệ thống gửi tự động</span>
             </div>
           </div>
-          <div className="border border-zinc-200 rounded-xl overflow-hidden shadow-xs bg-white">
+          <div className="border border-zinc-200 rounded-none overflow-hidden shadow-xs bg-white">
             <div className="bg-zinc-100 px-4 py-2 border-b border-zinc-200 flex items-center justify-between text-[11px] font-bold text-zinc-500">
               <span>Mẫu thư HTML render trực quan</span>
               <span className="font-mono text-[10px]">HTML Rendered Canvas</span>
             </div>
             <div className="p-4 bg-zinc-100 flex justify-center">
-              <div className="w-full max-w-[600px] bg-white border border-zinc-200/50 rounded-xl shadow-xs overflow-hidden" dangerouslySetInnerHTML={{ __html: (selectedEmailPreview?.html || '').replace(/HỆ THỐNG QUẢN LÝ DỰ ÁN REDMINE - TTSG/g, 'HỆ THỐNG QUẢN LÝ TTSG').replace(/phân hệ bảo mật TTSG Redmine/gi, 'phân hệ bảo mật Hệ thống Quản lý TTSG') }} />
+              <div className="w-full max-w-[600px] bg-white border border-zinc-200/50 rounded-none shadow-xs overflow-hidden" dangerouslySetInnerHTML={{ __html: (selectedEmailPreview?.html || '').replace(/HỆ THỐNG QUẢN LÝ DỰ ÁN REDMINE - TTSG/g, 'HỆ THỐNG QUẢN LÝ TTSG').replace(/phân hệ bảo mật TTSG Redmine/gi, 'phân hệ bảo mật Hệ thống Quản lý TTSG') }} />
             </div>
           </div>
           <div className="flex justify-end pt-2 border-t border-zinc-100">
@@ -3557,7 +3557,7 @@ const IssueDetailModal: React.FC<IssueDetailModalProps> = ({
       <div className="space-y-6 max-h-[80vh] overflow-y-auto pr-1 scrollbar-thin text-xs text-zinc-700">
         
         {/* Tracker, Priority, Subject, Creator */}
-        <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-4 space-y-2">
+        <div className="bg-zinc-50 border border-zinc-200 rounded-none p-4 space-y-2">
           <div className="flex items-center gap-2">
             <span className={cn("text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full border", 
               issue.tracker === 'bug' ? 'bg-red-50 text-red-600 border-red-100' :
@@ -3583,7 +3583,7 @@ const IssueDetailModal: React.FC<IssueDetailModalProps> = ({
         {/* Description */}
         <div className="space-y-1.5">
           <h4 className="text-[10px] font-black text-zinc-400 uppercase tracking-widest block">Mô tả sự vụ chi tiết</h4>
-          <div className="bg-[#FAFBFD] border border-zinc-200/80 rounded-xl p-4 leading-relaxed whitespace-pre-line text-zinc-800 text-xs">
+          <div className="bg-[#FAFBFD] border border-zinc-200/80 rounded-none p-4 leading-relaxed whitespace-pre-line text-zinc-800 text-xs">
             {issue.description || <span className="text-zinc-300 italic">Không có mô tả chi tiết.</span>}
           </div>
         </div>
@@ -3591,7 +3591,7 @@ const IssueDetailModal: React.FC<IssueDetailModalProps> = ({
         {/* REDMINE 2-COLUMN ATTRIBUTE MATRIX TABLE */}
         <div className="space-y-1.5">
           <h4 className="text-[10px] font-black text-zinc-400 uppercase tracking-widest block">Thuộc tính chi tiết (Metadata Grid)</h4>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-3 bg-zinc-50/50 border border-zinc-200 rounded-xl p-4 font-semibold text-xs">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-3 bg-zinc-50/50 border border-zinc-200 rounded-none p-4 font-semibold text-xs">
             
             <div className="flex justify-between border-b border-zinc-100 pb-1.5">
               <span className="text-zinc-400 font-medium">Người thực hiện:</span>
@@ -3644,11 +3644,11 @@ const IssueDetailModal: React.FC<IssueDetailModalProps> = ({
         </div>
 
         {/* UPDATE FORM (REDMINE EDIT WORKFLOW) */}
-        <div className="space-y-3 bg-tmmc-light/5 border border-tmmc-light/20 rounded-xl p-4">
+        <div className="space-y-3 bg-tmmc-light/5 border border-tmmc-light/20 rounded-none p-4">
           <h3 className="text-[10px] font-black text-tmmc-light uppercase tracking-widest block">Ghi nhận tiến độ & Cập nhật</h3>
           
           {!issue.dueDate && (
-            <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3 text-xs flex items-start gap-2.5 animate-pulse">
+            <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-none p-3 text-xs flex items-start gap-2.5 animate-pulse">
               <span className="text-sm">⚠️</span>
               <div className="space-y-0.5">
                 <p className="font-extrabold uppercase text-[10px] tracking-wide">Yêu cầu phân tích và thiết lập Hạn hoàn thành</p>
@@ -3664,7 +3664,7 @@ const IssueDetailModal: React.FC<IssueDetailModalProps> = ({
           )}
 
           {!(issue.creatorId === currentUser.uid || issue.assigneeId === currentUser.uid || isAdmin) ? (
-            <div className="bg-zinc-100 border border-zinc-200 text-zinc-600 rounded-xl p-3 text-xs flex items-center gap-2">
+            <div className="bg-zinc-100 border border-zinc-200 text-zinc-600 rounded-none p-3 text-xs flex items-center gap-2">
               <span>🔒</span>
               <p className="font-semibold leading-relaxed">
                 Bạn đang ở chế độ <strong>Chỉ đọc</strong>. Chỉ có người giao việc (Người tạo) và người được giao thực hiện mới có quyền cập nhật tiến độ công việc này.
@@ -3679,7 +3679,7 @@ const IssueDetailModal: React.FC<IssueDetailModalProps> = ({
                   <select 
                     value={editStatus}
                     onChange={e => setEditStatus(e.target.value as TaskStatus)}
-                    className="w-full bg-white border border-zinc-200 rounded-lg py-1.5 px-3 pr-8 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
+                    className="w-full bg-white border border-zinc-200 rounded-none py-1.5 px-3 pr-8 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
                   >
                     {/* Restrict assignee options */}
                     {issue.assigneeId === currentUser.uid && issue.creatorId !== currentUser.uid && !isAdmin ? (
@@ -3706,7 +3706,7 @@ const IssueDetailModal: React.FC<IssueDetailModalProps> = ({
                     value={editAssignee}
                     onChange={e => setEditAssignee(e.target.value)}
                     disabled={issue.assigneeId === currentUser.uid && issue.creatorId !== currentUser.uid && !isAdmin}
-                    className="w-full bg-white border border-zinc-200 rounded-lg py-1.5 px-3 pr-8 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer disabled:bg-zinc-50 disabled:text-zinc-400 disabled:cursor-not-allowed"
+                    className="w-full bg-white border border-zinc-200 rounded-none py-1.5 px-3 pr-8 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer disabled:bg-zinc-50 disabled:text-zinc-400 disabled:cursor-not-allowed"
                   >
                     <option value="">-- Chưa giao ai --</option>
                     {users.map(u => (
@@ -3730,7 +3730,7 @@ const IssueDetailModal: React.FC<IssueDetailModalProps> = ({
                   <select 
                     value={editDoneRatio}
                     onChange={e => setEditDoneRatio(Number(e.target.value))}
-                    className="w-full bg-white border border-zinc-200 rounded-lg py-1.5 px-3 pr-8 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
+                    className="w-full bg-white border border-zinc-200 rounded-none py-1.5 px-3 pr-8 text-xs font-bold focus:outline-none focus:ring-1 focus:ring-tmmc-light text-zinc-800 cursor-pointer"
                   >
                     {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(p => (
                       <option key={p} value={p}>{p}%</option>
@@ -3776,7 +3776,7 @@ const IssueDetailModal: React.FC<IssueDetailModalProps> = ({
         {/* HISTORY TIMELINE LOGS (REDMINE STYLE) */}
         <div className="space-y-3">
           <h3 className="text-[10px] font-black text-zinc-400 uppercase tracking-widest block">Lịch sử cập nhật & Phản hồi ({comments.length})</h3>
-          <div className="border border-zinc-200 rounded-xl overflow-hidden divide-y divide-zinc-100 bg-white">
+          <div className="border border-zinc-200 rounded-none overflow-hidden divide-y divide-zinc-100 bg-white">
             {comments.map((cmt, index) => (
               <div key={cmt.id} className={cn("p-4 space-y-1.5 text-xs", cmt.isSystemLog ? 'bg-[#FAFBFD]/80' : 'bg-white')}>
                 <div className="flex items-center justify-between">

@@ -378,7 +378,7 @@ export const EspoCalendar: React.FC<EspoCalendarProps> = ({
   };
 
   return (
-    <div className="bg-zinc-100 rounded-lg border border-zinc-200 shadow-xs flex flex-col font-sans select-none overflow-hidden">
+    <div className="bg-zinc-100 rounded-none border border-zinc-200 shadow-xs flex flex-col font-sans select-none overflow-hidden">
       {/* 🧭 TOP HEADER NAVIGATION BAR */}
       <div className="bg-white border-b border-zinc-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2">
@@ -485,7 +485,7 @@ export const EspoCalendar: React.FC<EspoCalendarProps> = ({
 
             {/* OVERFLOW DROPDOWN MENU */}
             {showMoreMenu && (
-              <div className="absolute right-0 mt-1 w-56 bg-white rounded-md border border-zinc-200 shadow-xl z-50 py-1.5 text-xs">
+              <div className="absolute right-0 mt-1 w-56 bg-white rounded-none border border-zinc-200 shadow-xl z-50 py-1.5 text-xs">
                 <button
                   onClick={() => {
                     setViewMode('day');
@@ -765,7 +765,7 @@ export const EspoCalendar: React.FC<EspoCalendarProps> = ({
       {/* ------------------------------------------------------------- */}
       {viewMode === 'timeline' && (
         <div className="bg-white overflow-x-auto p-4 space-y-4">
-          <div className="min-w-[850px] border border-zinc-200 rounded-lg overflow-hidden">
+          <div className="min-w-[850px] border border-zinc-200 rounded-none overflow-hidden">
             {/* TIME HEADER AXIS */}
             <div className="grid grid-cols-[160px_1fr] bg-zinc-50 border-b border-zinc-200">
               <div className="p-2.5 border-r border-zinc-200 font-bold text-xs text-zinc-700 flex items-center justify-between">
@@ -857,7 +857,7 @@ export const EspoCalendar: React.FC<EspoCalendarProps> = ({
                 <div
                   key={ev.id}
                   onClick={() => setSelectedEvent(ev)}
-                  className="p-3 bg-zinc-50 hover:bg-zinc-100 rounded-lg border border-zinc-200 transition cursor-pointer flex items-center justify-between"
+                  className="p-3 bg-zinc-50 hover:bg-zinc-100 rounded-none border border-zinc-200 transition cursor-pointer flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
                     <span className={cn("px-2 py-0.5 rounded text-[10px] font-bold text-white", getEventBadgeClass(ev.type))}>
@@ -882,7 +882,7 @@ export const EspoCalendar: React.FC<EspoCalendarProps> = ({
       {/* ------------------------------------------------------------- */}
       {selectedEvent && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-lg max-w-lg w-full p-5 shadow-2xl space-y-4 border border-zinc-200">
+          <div className="bg-white rounded-none max-w-lg w-full p-5 shadow-2xl space-y-4 border border-zinc-200">
             {/* MODAL HEADER */}
             <div className="flex items-start justify-between border-b pb-3">
               <div className="space-y-1">
@@ -1010,7 +1010,7 @@ export const EspoCalendar: React.FC<EspoCalendarProps> = ({
       {/* ------------------------------------------------------------- */}
       {editingEvent && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <form onSubmit={handleEditSubmit} className="bg-white rounded-lg max-w-md w-full p-5 shadow-2xl space-y-3 border border-zinc-200 text-xs">
+          <form onSubmit={handleEditSubmit} className="bg-white rounded-none max-w-md w-full p-5 shadow-2xl space-y-3 border border-zinc-200 text-xs">
             <div className="flex items-center justify-between border-b pb-2">
               <h3 className="font-extrabold text-sm text-zinc-900 flex items-center gap-1.5">
                 <Edit2 className="w-4 h-4 text-amber-600" /> Chỉnh sửa sự kiện
@@ -1157,7 +1157,7 @@ export const EspoCalendar: React.FC<EspoCalendarProps> = ({
       {/* ------------------------------------------------------------- */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <form onSubmit={handleAddSubmit} className="bg-white rounded-lg max-w-md w-full p-5 shadow-2xl space-y-3 border border-zinc-200 text-xs">
+          <form onSubmit={handleAddSubmit} className="bg-white rounded-none max-w-md w-full p-5 shadow-2xl space-y-3 border border-zinc-200 text-xs">
             <div className="flex items-center justify-between border-b pb-2">
               <h3 className="font-extrabold text-sm text-zinc-900">Tạo sự kiện mới</h3>
               <button type="button" onClick={() => setShowAddModal(false)} className="p-1 hover:bg-zinc-100 rounded text-zinc-400 cursor-pointer">

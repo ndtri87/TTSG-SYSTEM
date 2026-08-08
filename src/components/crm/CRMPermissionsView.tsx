@@ -301,10 +301,10 @@ export const CRMPermissionsView: React.FC<CRMPermissionsViewProps> = ({
   return (
     <div className="space-y-4 text-xs font-sans">
       {/* 🛡️ TOP HEADER CARD */}
-      <div className="bg-white p-4 rounded-lg border border-zinc-200 shadow-2xs space-y-3">
+      <div className="bg-white p-4 rounded-none border border-zinc-200 shadow-2xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-zinc-900 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+            <div className="w-10 h-10 rounded-none bg-zinc-900 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
               <Shield className="w-6 h-6 text-amber-400" />
             </div>
             <div>
@@ -340,7 +340,7 @@ export const CRMPermissionsView: React.FC<CRMPermissionsViewProps> = ({
         </div>
 
         {/* 🎭 ROLE SWITCHER & SIMULATOR BAR */}
-        <div className="p-3 bg-amber-50/70 rounded-lg border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-3 bg-amber-50/70 rounded-none border border-amber-200 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <UserCheck className="w-4 h-4 text-amber-700 shrink-0" />
             <div>
@@ -381,8 +381,8 @@ export const CRMPermissionsView: React.FC<CRMPermissionsViewProps> = ({
       </div>
 
       {/* 🎛️ VIEW MODE TABS & FILTERS */}
-      <div className="bg-white p-3 rounded-lg border border-zinc-200 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 bg-zinc-100 p-1 rounded-md border border-zinc-200 font-bold">
+      <div className="bg-white p-3 rounded-none border border-zinc-200 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-1 bg-zinc-100 p-1 rounded-none border border-zinc-200 font-bold">
           <button
             onClick={() => setActiveTabMode('edit_role')}
             className={cn(
@@ -435,7 +435,7 @@ export const CRMPermissionsView: React.FC<CRMPermissionsViewProps> = ({
       {/* MODE 1: SINGLE ROLE DETAILED EDIT MATRIX */}
       {/* ===================================================================== */}
       {activeTabMode === 'edit_role' && (
-        <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs overflow-hidden">
+        <div className="bg-white rounded-none border border-zinc-200 shadow-2xs overflow-hidden">
           {/* ROLE DESCRIPTION BANNER */}
           <div className="p-3.5 bg-zinc-900 text-white border-b border-zinc-800 flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-0.5">
@@ -630,7 +630,7 @@ export const CRMPermissionsView: React.FC<CRMPermissionsViewProps> = ({
       {/* MODE 2: COMPARISON MATRIX SIDE BY SIDE */}
       {/* ===================================================================== */}
       {activeTabMode === 'compare_matrix' && (
-        <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs overflow-hidden">
+        <div className="bg-white rounded-none border border-zinc-200 shadow-2xs overflow-hidden">
           <div className="p-3 bg-zinc-100 border-b border-zinc-200 font-bold text-xs text-zinc-800 flex items-center justify-between">
             <span>Bảng so sánh tổng quan phân quyền giữa tất cả các vai trò CRM</span>
             <span className="text-[11px] text-zinc-500 font-normal">🟢 Có quyền | 🔴 Không có quyền</span>

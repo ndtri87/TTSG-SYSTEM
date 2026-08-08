@@ -251,9 +251,9 @@ export const CatalogManagementView: React.FC = () => {
   return (
     <div className="space-y-4 font-sans text-xs">
       {/* HEADER BANNER */}
-      <div className="bg-white border border-zinc-200 p-4 rounded-lg shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white border border-zinc-200 p-4 rounded-none shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-zinc-900 text-white flex items-center justify-center font-bold shadow-xs">
+          <div className="w-10 h-10 rounded-none bg-zinc-900 text-white flex items-center justify-center font-bold shadow-xs">
             <Database className="w-5 h-5 text-amber-400" />
           </div>
           <div>
@@ -287,7 +287,7 @@ export const CatalogManagementView: React.FC = () => {
                 setActiveCatalogKey(cat.key);
                 setSearchTerm('');
               }}
-              className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer flex flex-col justify-between ${
+              className={`p-2.5 rounded-none border text-left transition-all cursor-pointer flex flex-col justify-between ${
                 isActive
                   ? 'bg-zinc-900 text-white border-zinc-900 shadow-sm font-bold'
                   : 'bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200 shadow-2xs'
@@ -310,7 +310,7 @@ export const CatalogManagementView: React.FC = () => {
       </div>
 
       {/* MAIN CATALOG CONTENT BOARD */}
-      <div className="bg-white rounded-lg border border-zinc-200 shadow-xs p-4 space-y-3">
+      <div className="bg-white rounded-none border border-zinc-200 shadow-xs p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-200">
           <div className="flex items-center gap-2">
             <currentMeta.icon className="w-4 h-4 text-zinc-800" />
@@ -395,7 +395,7 @@ export const CatalogManagementView: React.FC = () => {
       {/* ADD/EDIT MODAL */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <form onSubmit={handleSaveItem} className="bg-white rounded-lg max-w-md w-full p-5 shadow-2xl space-y-3 border border-zinc-200">
+          <form onSubmit={handleSaveItem} className="bg-white rounded-none max-w-md w-full p-5 shadow-2xl space-y-3 border border-zinc-200">
             <div className="flex items-center justify-between border-b pb-2">
               <h3 className="font-extrabold text-xs text-zinc-900 uppercase flex items-center gap-1.5">
                 <Plus className="w-4 h-4 text-amber-600" />

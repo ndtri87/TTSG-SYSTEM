@@ -198,7 +198,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
   return (
     <div className="space-y-3 text-xs">
       {/* Top Action Bar */}
-      <div className="flex items-center justify-between bg-white p-3 rounded-lg border border-zinc-200 shadow-2xs">
+      <div className="flex items-center justify-between bg-white p-3 rounded-none border border-zinc-200 shadow-2xs">
         <div className="flex items-center gap-2">
           <span className="font-extrabold text-sm text-zinc-900">Quản Lý Cơ Hội Kinh Doanh (Opportunities)</span>
           <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 font-bold text-[11px]">
@@ -227,7 +227,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
               onDragOver={(e) => handleDragOver(e, col.id)}
               onDragLeave={handleDragLeave}
               onDrop={(e) => handleDrop(e, col.id)}
-              className={`bg-zinc-100/80 p-2.5 rounded-lg border transition-all ${
+              className={`bg-zinc-100/80 p-2.5 rounded-none border transition-all ${
                 isOver ? 'border-rose-500 bg-rose-50/50 shadow-md ring-2 ring-rose-200' : 'border-zinc-200'
               } space-y-2.5 flex flex-col min-h-[500px]`}
             >
@@ -254,7 +254,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
                     key={op.id}
                     draggable
                     onDragStart={(e) => handleDragStart(e, op.id)}
-                    className="p-3 bg-white rounded-lg border border-zinc-200 shadow-2xs space-y-2 hover:shadow-md hover:border-zinc-400 transition cursor-grab active:cursor-grabbing group relative"
+                    className="p-3 bg-white rounded-none border border-zinc-200 shadow-2xs space-y-2 hover:shadow-md hover:border-zinc-400 transition cursor-grab active:cursor-grabbing group relative"
                   >
                     {/* Top title & price */}
                     <div className="flex items-start justify-between gap-1">
@@ -312,7 +312,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
                 ))}
 
                 {stageOpps.length === 0 && (
-                  <div className="h-24 border-2 border-dashed border-zinc-200 rounded-lg flex items-center justify-center text-zinc-400 text-[11px] font-medium">
+                  <div className="h-24 border-2 border-dashed border-zinc-200 rounded-none flex items-center justify-center text-zinc-400 text-[11px] font-medium">
                     Kéo thả vào đây
                   </div>
                 )}
@@ -325,7 +325,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
       {/* ➕ ADD / EDIT OPPORTUNITY MODAL (EspoCRM Style) */}
       {showModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-2xl w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-none max-w-2xl w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b pb-3">
               <div>
@@ -473,7 +473,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
               </div>
 
               {/* Sổ liên lạc (Contacts Table inside Opportunity Modal) */}
-              <div className="border border-zinc-200 rounded-lg p-3 bg-zinc-50/50 space-y-2">
+              <div className="border border-zinc-200 rounded-none p-3 bg-zinc-50/50 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-black text-xs text-zinc-800 uppercase">Sổ liên lạc</span>
                   <span className="text-[10px] text-zinc-500 font-medium">Gắn liên hệ phụ trách cho cơ hội này</span>
@@ -595,7 +595,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
       {/* 👁️ DETAIL VIEW MODAL */}
       {viewingOpp && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-lg w-full p-5 shadow-2xl space-y-4">
+          <div className="bg-white rounded-none max-w-lg w-full p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <div>
                 <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-extrabold text-[10px]">
@@ -609,7 +609,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-2 p-3 bg-zinc-50 rounded-lg border border-zinc-200">
+              <div className="grid grid-cols-2 gap-2 p-3 bg-zinc-50 rounded-none border border-zinc-200">
                 <div>
                   <span className="font-bold text-zinc-500 text-[10px] block">TÀI KHOẢN:</span>
                   <span className="font-extrabold text-zinc-900">{viewingOpp.accountName}</span>
@@ -631,7 +631,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
               </div>
 
               {viewingOpp.contacts && viewingOpp.contacts.length > 0 && (
-                <div className="p-3 bg-zinc-50 rounded-lg border border-zinc-200 space-y-1.5">
+                <div className="p-3 bg-zinc-50 rounded-none border border-zinc-200 space-y-1.5">
                   <span className="font-bold text-zinc-500 text-[10px] block uppercase">Sổ liên lạc:</span>
                   <div className="space-y-1">
                     {viewingOpp.contacts.map((c, i) => (
@@ -645,7 +645,7 @@ export const OpportunityKanbanView: React.FC<OpportunityKanbanViewProps> = ({
               )}
 
               {viewingOpp.description && (
-                <div className="p-3 bg-zinc-50 rounded-lg border border-zinc-200 space-y-1">
+                <div className="p-3 bg-zinc-50 rounded-none border border-zinc-200 space-y-1">
                   <span className="font-bold text-zinc-500 text-[10px] block uppercase">Mô tả / Ghi chú:</span>
                   <p className="text-zinc-800 whitespace-pre-wrap">{viewingOpp.description}</p>
                 </div>

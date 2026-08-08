@@ -258,7 +258,7 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
         </button>
       </div>
 
-      <div className="bg-tmmc-light/5 p-4 rounded-2xl border border-tmmc-light/10">
+      <div className="bg-tmmc-light/5 p-4 rounded-none border border-tmmc-light/10">
         <h4 className="text-[10px] font-black text-tmmc-light uppercase tracking-[0.2em] mb-4">I. THÔNG TIN PHIẾU NHẬP</h4>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Input 
@@ -291,7 +291,7 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
                 type="button"
                 variant="outline"
                 onClick={() => setShowBatchQuickAddCategory(!showBatchQuickAddCategory)}
-                className="h-8 px-3 rounded-lg text-[9px] font-black uppercase tracking-wider text-rose-600 border-rose-200 hover:bg-rose-50 flex items-center gap-1"
+                className="h-8 px-3 rounded-none text-[9px] font-black uppercase tracking-wider text-rose-600 border-rose-200 hover:bg-rose-50 flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" /> Thêm nhanh danh mục
               </Button>
@@ -299,7 +299,7 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
                 type="button"
                 variant="outline"
                 onClick={addBatchImportRow}
-                className="h-8 px-3 rounded-lg text-[9px] font-black uppercase tracking-wider text-tmmc-light border-blue-250 hover:bg-tmmc-light/10 flex items-center gap-1"
+                className="h-8 px-3 rounded-none text-[9px] font-black uppercase tracking-wider text-tmmc-light border-blue-250 hover:bg-tmmc-light/10 flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" /> Thêm thiết bị
               </Button>
@@ -307,7 +307,7 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
           </div>
 
           {showBatchQuickAddCategory && (
-            <div className="bg-rose-50/40 p-4 rounded-xl border border-rose-100 flex flex-col gap-2.5 animate-in fade-in duration-205">
+            <div className="bg-rose-50/40 p-4 rounded-none border border-rose-100 flex flex-col gap-2.5 animate-in fade-in duration-205">
               <h5 className="text-[9px] font-black text-rose-600 uppercase tracking-widest">Tạo nhanh danh mục phục vụ nhập lô</h5>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <input
@@ -315,13 +315,13 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
                   placeholder="Tên danh mục mới..."
                   value={quickCategoryName}
                   onChange={(e) => setQuickCategoryName(e.target.value)}
-                  className="w-full bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-rose-500/15"
+                  className="w-full bg-white border border-rose-200 rounded-none px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-rose-500/15"
                   required
                 />
                 <select
                   value={quickCategoryParentId}
                   onChange={(e) => setQuickCategoryParentId(e.target.value)}
-                  className="w-full bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-xs font-bold focus:outline-none"
+                  className="w-full bg-white border border-rose-200 rounded-none px-2.5 py-1.5 text-xs font-bold focus:outline-none"
                 >
                   <option value="">Không có cha (Danh mục gốc)</option>
                   {assetCategories
@@ -339,14 +339,14 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
                     setQuickCategoryName('');
                     setQuickCategoryParentId('');
                   }}
-                  className="bg-zinc-100 hover:bg-zinc-200 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg"
+                  className="bg-zinc-100 hover:bg-zinc-200 text-[10px] font-black uppercase px-2.5 py-1 rounded-none"
                 >
                   Hủy
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickCreateCategory(true)}
-                  className="bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-lg"
+                  className="bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-none"
                 >
                   Tạo & Cập nhật danh sách
                 </button>
@@ -354,7 +354,7 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
             </div>
           )}
 
-          <div className="overflow-x-auto rounded-xl border border-zinc-100 bg-zinc-50/50 p-2 max-h-[350px] overflow-y-auto">
+          <div className="overflow-x-auto rounded-none border border-zinc-100 bg-zinc-50/50 p-2 max-h-[350px] overflow-y-auto">
             <table className="w-full text-left border-collapse min-w-[1100px]">
               <thead>
                 <tr className="border-b border-zinc-200">
@@ -574,7 +574,7 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
               ) : (
                 <div className="space-y-1.5 flex flex-col justify-end">
                   <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Tên thiết bị đã đồng bộ</label>
-                  <div className="bg-zinc-100 border border-zinc-200 text-zinc-700 font-bold px-2.5 py-1.5 rounded-lg text-xs leading-none select-none h-[34px] flex items-center">
+                  <div className="bg-zinc-100 border border-zinc-200 text-zinc-700 font-bold px-2.5 py-1.5 rounded-none text-xs leading-none select-none h-[34px] flex items-center">
                     {newAsset.name || '(Chưa chọn thiết bị mẫu)'}
                   </div>
                 </div>
@@ -592,20 +592,20 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
                   </button>
                 </div>
                 {showQuickAddCategory ? (
-                  <div className="bg-tmmc-light/5 p-3 rounded-xl border border-tmmc-light/20 flex flex-col gap-2 animate-in fade-in duration-200">
+                  <div className="bg-tmmc-light/5 p-3 rounded-none border border-tmmc-light/20 flex flex-col gap-2 animate-in fade-in duration-200">
                     <div className="grid grid-cols-1 gap-2">
                       <input
                         type="text"
                         placeholder="Tên danh mục mới..."
                         value={quickCategoryName}
                         onChange={(e) => setQuickCategoryName(e.target.value)}
-                        className="w-full bg-white border border-zinc-200 rounded-lg px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                        className="w-full bg-white border border-zinc-200 rounded-none px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
                         required
                       />
                       <select
                         value={quickCategoryParentId}
                         onChange={(e) => setQuickCategoryParentId(e.target.value)}
-                        className="w-full bg-white border border-zinc-200 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none"
+                        className="w-full bg-white border border-zinc-200 rounded-none px-2 py-1.5 text-xs font-bold focus:outline-none"
                       >
                         <option value="">Không có cha (Gốc)</option>
                         {assetCategories
@@ -623,7 +623,7 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
                           setQuickCategoryName('');
                           setQuickCategoryParentId('');
                         }}
-                        className="bg-zinc-100 hover:bg-zinc-200 text-[10px] font-black uppercase px-2 py-1 rounded-lg"
+                        className="bg-zinc-100 hover:bg-zinc-200 text-[10px] font-black uppercase px-2 py-1 rounded-none"
                       >
                         Hủy
                       </button>
@@ -718,7 +718,7 @@ const AddAssetModalContent: React.FC<AddAssetModalContentProps> = ({
 
       <div className="space-y-4">
         <h4 className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.2em]">III. VỊ TRÍ & BÀN GIAO BAN ĐẦU (MẶC ĐỊNH LƯU KHO TỔNG)</h4>
-        <p className="text-[11px] text-zinc-500 font-bold bg-zinc-50 p-3 rounded-xl border border-zinc-150 leading-relaxed">
+        <p className="text-[11px] text-zinc-500 font-bold bg-zinc-50 p-3 rounded-none border border-zinc-150 leading-relaxed">
           💡 Mặc định tài sản mới nhập kho sẽ được đưa thẳng vào <strong>Quản lý tồn kho (Kho tổng)</strong>. Bạn chỉ chọn Khoa/Phòng ban nhận bàn giao bên dưới nếu muốn phân bổ ngay lập tức khi nhập kho.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -849,18 +849,18 @@ const EditAssetModalContent: React.FC<EditAssetModalContentProps> = ({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="bg-zinc-50 p-6 rounded-[2rem] flex items-center gap-6 border border-zinc-100 shadow-sm">
-         <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center text-tmmc-light shrink-0 aspect-square">
+      <div className="bg-zinc-50 p-6 rounded-none flex items-center gap-6 border border-zinc-100 shadow-sm">
+         <div className="w-16 h-16 bg-white rounded-none shadow-sm flex items-center justify-center text-tmmc-light shrink-0 aspect-square">
             {React.cloneElement(getCategoryIcon(assetCategories.find(c => c.id === localAsset.categoryId)?.name || '') as React.ReactElement, { className: 'w-8 h-8' })}
          </div>
          <div className="min-w-0 flex-1">
             <h5 className="font-black text-2xl text-zinc-900 uppercase leading-none truncate mb-1">{localAsset.name}</h5>
             <div className="flex flex-wrap items-center gap-3">
               <Badge variant="info">{localAsset.type.toUpperCase()}</Badge>
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest bg-white px-2 py-0.5 rounded-lg border border-zinc-100">
+              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest bg-white px-2 py-0.5 rounded-none border border-zinc-100">
                 {getFullCategoryPath(localAsset.categoryId)}
               </span>
-              <span className="text-[10px] font-black text-tmmc-light uppercase tracking-widest bg-tmmc-light/10 px-2 py-0.5 rounded-lg">
+              <span className="text-[10px] font-black text-tmmc-light uppercase tracking-widest bg-tmmc-light/10 px-2 py-0.5 rounded-none">
                 S/N: {localAsset.serialNumber || 'N/A'}
               </span>
             </div>
@@ -5193,7 +5193,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             type="button"
             onClick={() => onPageChange(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
-            className="p-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-50 disabled:opacity-40 disabled:hover:bg-transparent transition-all cursor-pointer text-zinc-500"
+            className="p-1.5 rounded-none border border-zinc-200 hover:bg-zinc-50 disabled:opacity-40 disabled:hover:bg-transparent transition-all cursor-pointer text-zinc-500"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -5216,7 +5216,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   type="button"
                   onClick={() => onPageChange(pageNum)}
                   className={cn(
-                    "w-7 h-7 rounded-lg text-[10px] font-black transition-all cursor-pointer",
+                    "w-7 h-7 rounded-none text-[10px] font-black transition-all cursor-pointer",
                     isSelected 
                       ? "bg-zinc-900 text-white shadow-sm" 
                       : "text-zinc-500 hover:bg-zinc-50 border border-transparent hover:border-zinc-200"
@@ -5232,7 +5232,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             type="button"
             onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
             disabled={currentPage === totalPages}
-            className="p-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-50 disabled:opacity-40 disabled:hover:bg-transparent transition-all cursor-pointer text-zinc-500"
+            className="p-1.5 rounded-none border border-zinc-200 hover:bg-zinc-50 disabled:opacity-40 disabled:hover:bg-transparent transition-all cursor-pointer text-zinc-500"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -5244,7 +5244,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* 🚀 Header Tab Navigator matching the high quality Mua Hàng screen exactly */}
-      <div className="bg-white border border-zinc-150 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+      <div className="bg-white border border-zinc-150 rounded-none p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-3">
           <div className="bg-tmmc-dark text-white p-2.5 rounded-none">
             <Monitor className="w-5 h-5" />
@@ -5260,40 +5260,40 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
         </div>
 
         {/* Custom Navigation Tab bar styled like Mua Hàng */}
-        <div className="flex flex-wrap items-center bg-zinc-100 p-1.5 rounded-2xl border border-zinc-200/50 shadow-inner gap-1">
+        <div className="flex flex-wrap items-center bg-zinc-100 p-1.5 rounded-none border border-zinc-200/50 shadow-inner gap-1">
           <button
             onClick={startNewImport}
-            className="px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
+            className="px-4 py-2 rounded-none text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
           >
             <Plus className="w-3.5 h-3.5" /> NHẬP KHO
           </button>
           <button
             onClick={() => { setExportAssetId(''); setIsExportModalOpen(true); }}
-            className="px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
+            className="px-4 py-2 rounded-none text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
           >
             <ArrowUpRight className="w-3.5 h-3.5" /> XUẤT KHO
           </button>
           <button
             onClick={() => setIsReturnModalOpen(true)}
-            className="px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
+            className="px-4 py-2 rounded-none text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
           >
             <RotateCcw className="w-3.5 h-3.5" /> THU HỒI
           </button>
           <button
             onClick={() => setIsTransferModalOpen(true)}
-            className="px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
+            className="px-4 py-2 rounded-none text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
           >
             <MoveRight className="w-3.5 h-3.5" /> LUÂN CHUYỂN
           </button>
           <button
             onClick={() => setIsReportsModalOpen(true)}
-            className="px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
+            className="px-4 py-2 rounded-none text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
           >
             <BarChart3 className="w-3.5 h-3.5" /> BÁO CÁO
           </button>
           <button
             onClick={() => { setCategoryModalTab('tree'); setIsCategoryModalOpen(true); }}
-            className="px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
+            className="px-4 py-2 rounded-none text-xs font-black transition-all flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 hover:bg-white hover:shadow-sm"
           >
             <FolderTree className="w-3.5 h-3.5" /> DANH MỤC & MẪU SẴN
           </button>
@@ -5332,9 +5332,9 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
       </div>
 
       {duplicateSNGroups.totalGroups > 0 && (
-        <div className="bg-amber-50/70 border border-amber-200/80 rounded-[1.5rem] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-inner/5 animate-in fade-in duration-300">
+        <div className="bg-amber-50/70 border border-amber-200/80 rounded-none p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-inner/5 animate-in fade-in duration-300">
           <div className="flex items-start gap-3">
-            <div className="p-2.5 bg-amber-100 text-amber-700 rounded-xl mt-0.5 shadow-sm">
+            <div className="p-2.5 bg-amber-100 text-amber-700 rounded-none mt-0.5 shadow-sm">
               <AlertTriangle className="w-5 h-5 animate-pulse" />
             </div>
             <div>
@@ -5355,7 +5355,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               setLocalDupSns(initialVals);
               setIsDuplicateSNModalOpen(true);
             }}
-            className="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-black uppercase tracking-wider px-5 py-3 rounded-xl border-none shadow-sm shadow-amber-200 shrink-0"
+            className="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-black uppercase tracking-wider px-5 py-3 rounded-none border-none shadow-sm shadow-amber-200 shrink-0"
           >
             Khắc phục trùng S/N ngay
           </Button>
@@ -5412,10 +5412,10 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
       </div>
 
       {activeTab !== 'history' && (
-        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3 bg-white p-3 rounded-[1.5rem] shadow-sm border border-zinc-100">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3 bg-white p-3 rounded-none shadow-sm border border-zinc-100">
           <DebouncedSearchInput 
             placeholder="Tìm kiếm tài sản theo tên, serial number, ghi chú..." 
-            className="w-full pl-11 pr-4 py-3 bg-zinc-50 border-none rounded-2xl text-xs font-black focus:ring-2 focus:ring-tmmc-light/10 outline-none transition-all placeholder:text-zinc-300"
+            className="w-full pl-11 pr-4 py-3 bg-zinc-50 border-none rounded-none text-xs font-black focus:ring-2 focus:ring-tmmc-light/10 outline-none transition-all placeholder:text-zinc-300"
             value={searchQuery}
             onChange={setSearchQuery}
             icon={<Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />}
@@ -5429,7 +5429,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 ...assetCategories.map(c => ({ label: getFullCategoryPath(c.id), value: c.id }))
               ]}
               className="w-[165px] sm:w-[220px]"
-              inputClassName="!py-2.5 !text-xs font-black bg-zinc-50/80 hover:bg-zinc-100/70 border-none rounded-xl"
+              inputClassName="!py-2.5 !text-xs font-black bg-zinc-50/80 hover:bg-zinc-100/70 border-none rounded-none"
             />
             <Select 
               value={filterStatus}
@@ -5443,7 +5443,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 { label: 'Bảo trì / Hỏng', value: 'maintenance-broken' }
               ]}
               className="w-[155px] sm:w-[190px]"
-              inputClassName="!py-2.5 !text-xs font-black bg-zinc-50/80 hover:bg-zinc-100/70 border-none rounded-xl"
+              inputClassName="!py-2.5 !text-xs font-black bg-zinc-50/80 hover:bg-zinc-100/70 border-none rounded-none"
             />
           </div>
         </div>
@@ -5451,7 +5451,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
 
       {activeTab === 'inventory' ? (
         <div className="space-y-6 animate-in fade-in duration-300">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-zinc-50 p-6 rounded-[2rem] border border-zinc-200/50">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-zinc-50 p-6 rounded-none border border-zinc-200/50">
             <div>
               <h3 className="text-sm font-black uppercase tracking-wider text-zinc-800 flex items-center gap-2">
                 Hàng hóa & Thiết bị trong Kho tổng
@@ -5463,7 +5463,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-[1.5rem] border border-zinc-100 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-none border border-zinc-100 bg-white shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-zinc-50 border-b border-zinc-150">
@@ -5483,7 +5483,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     <tr key={asset.id} className="hover:bg-zinc-50/40 transition-colors">
                       <td className="p-4 min-w-[200px]">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-tmmc-light/10 text-tmmc-light flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-none bg-tmmc-light/10 text-tmmc-light flex items-center justify-center shrink-0">
                             {React.cloneElement(getCategoryIcon(cat?.name || '') as React.ReactElement, { className: 'w-4 h-4 text-tmmc-light' })}
                           </div>
                           <div>
@@ -5493,12 +5493,12 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                         </div>
                       </td>
                       <td className="p-4">
-                        <span className="text-[10px] font-extrabold text-zinc-600 bg-zinc-100 px-2.5 py-1 rounded-lg">
+                        <span className="text-[10px] font-extrabold text-zinc-600 bg-zinc-100 px-2.5 py-1 rounded-none">
                           {getFullCategoryPath(asset.categoryId)}
                         </span>
                       </td>
                       <td className="p-4 text-center">
-                        <span className="text-xs font-black text-tmmc-light bg-tmmc-light/10 px-3 py-1 rounded-xl">
+                        <span className="text-xs font-black text-tmmc-light bg-tmmc-light/10 px-3 py-1 rounded-none">
                           {asset.quantity || 1}
                         </span>
                       </td>
@@ -5520,14 +5520,14 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                               setExportType('allocation');
                               setIsExportModalOpen(true);
                             }}
-                            className="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[10px] h-9 px-3.5 rounded-xl flex items-center gap-1.5 transition-all shadow-md shadow-rose-200/50"
+                            className="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[10px] h-9 px-3.5 rounded-none flex items-center gap-1.5 transition-all shadow-md shadow-rose-200/50"
                           >
                             <ArrowUpRight className="w-3.5 h-3.5" /> XUẤT KHO
                           </Button>
                           <Button
                             onClick={() => setEditingAsset(asset)}
                             variant="outline"
-                            className="text-[10px] h-9 px-3 rounded-xl border-zinc-200 flex items-center gap-1"
+                            className="text-[10px] h-9 px-3 rounded-none border-zinc-200 flex items-center gap-1"
                           >
                             Chi tiết
                           </Button>
@@ -5551,7 +5551,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
         </div>
       ) : activeTab === 'audit' ? (
         <div className="space-y-6 animate-in fade-in duration-300">
-           <div className="bg-white p-6 rounded-2xl border border-zinc-100 shadow-sm">
+           <div className="bg-white p-6 rounded-none border border-zinc-100 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 pb-5 mb-5">
               <div>
                 <h3 className="text-lg font-black text-zinc-900">Quản lý Kiểm kê Tài sản</h3>
@@ -5570,7 +5570,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     <Button 
                       onClick={handleExportAuditSummaryExcel}
                       disabled={filteredFlatAuditedAssets.length === 0}
-                      className="h-10 px-6 rounded-xl gap-2 font-black shadow-lg shadow-emerald-500/20 text-xs text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50"
+                      className="h-10 px-6 rounded-none gap-2 font-black shadow-lg shadow-emerald-500/20 text-xs text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50"
                     >
                       <Download className="w-4 h-4" /> XUẤT EXCEL TỔNG HỢP
                     </Button>
@@ -5645,7 +5645,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             </div>
 
             {auditSubTab === 'sheets' ? (
-              <div className="overflow-x-auto rounded-xl border border-zinc-100 bg-white p-2 animate-in fade-in duration-200">
+              <div className="overflow-x-auto rounded-none border border-zinc-100 bg-white p-2 animate-in fade-in duration-200">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-zinc-200 font-extrabold text-xs">
@@ -5683,7 +5683,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                               href={inv.signedReportUrl} 
                               target="_blank" 
                               rel="noreferrer" 
-                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-600 border border-emerald-100 hover:bg-emerald-100 rounded-lg text-[9px] font-black tracking-wider transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-600 border border-emerald-100 hover:bg-emerald-100 rounded-none text-[9px] font-black tracking-wider transition-colors"
                               title="Ấn để mở xem biên bản kiểm kê đã ký tên đóng dấu"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" /> ĐÃ ĐÍNH KÈM
@@ -5694,7 +5694,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                 setNewAudit(inv);
                                 setIsAuditModalOpen(true);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50 text-amber-600 border border-amber-100 hover:bg-amber-100 rounded-lg text-[9px] font-black tracking-wider transition-colors animate-pulse"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50 text-amber-600 border border-amber-100 hover:bg-amber-100 rounded-none text-[9px] font-black tracking-wider transition-colors animate-pulse"
                               title="Ấn để đính kèm hình ảnh biên bản chữ ký"
                             >
                               <Upload className="w-3 h-3 animate-bounce" /> ĐÍNH KÈM
@@ -5719,7 +5719,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             ) : auditSubTab === 'summary' ? (
               <div className="space-y-4 animate-in fade-in duration-200">
                 {flatAuditedAssets.length > 0 && (
-                  <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-tmmc-light/20 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-in slide-in-from-top-2 duration-300">
+                  <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-tmmc-light/20 p-4 rounded-none flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-in slide-in-from-top-2 duration-300">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-tmmc-dark text-white rounded-none flex items-center justify-center shrink-0 shadow-md shadow-none">
                         <RefreshCw className="w-4 h-4 animate-spin-slow" />
@@ -5756,7 +5756,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                           setSyncAllMode(true);
                           setIsSyncModalOpen(true);
                         }}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase py-2 px-4 rounded-xl h-9 flex items-center gap-1 border-none shadow-md shadow-emerald-500/20 shrink-0"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase py-2 px-4 rounded-none h-9 flex items-center gap-1 border-none shadow-md shadow-emerald-500/20 shrink-0"
                       >
                         <ShieldCheck className="w-3.5 h-3.5" /> ĐỒNG BỘ TOÀN BỘ ({flatAuditedAssets.length})
                       </Button>
@@ -5765,7 +5765,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                         onClick={() => {
                           setShowCleanSyncConfirm(true);
                         }}
-                        className="bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-black uppercase py-2 px-4 rounded-xl h-9 flex items-center gap-1 border-none shadow-md shadow-rose-500/20 shrink-0"
+                        className="bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-black uppercase py-2 px-4 rounded-none h-9 flex items-center gap-1 border-none shadow-md shadow-rose-500/20 shrink-0"
                         title="Xóa toàn bộ các tài sản trùng/thừa được tạo từ đồng bộ kiểm kê trước đây"
                       >
                         {isCleaningSync ? (
@@ -5782,7 +5782,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   </div>
                 )}
 
-                <div className="overflow-x-auto rounded-xl border border-zinc-100 bg-white p-2">
+                <div className="overflow-x-auto rounded-none border border-zinc-100 bg-white p-2">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="border-b border-zinc-200 bg-zinc-50/50">
@@ -5881,7 +5881,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             ) : (
               <div className="space-y-6 animate-in fade-in duration-300">
                 {/* Custom Report Hub Banner */}
-                <div className="bg-gradient-to-r from-zinc-900 to-zinc-800 p-6 rounded-2xl border border-zinc-700/30 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="bg-gradient-to-r from-zinc-900 to-zinc-800 p-6 rounded-none border border-zinc-700/30 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div>
                     <span className="bg-tmmc-dark/20 text-blue-400 border border-tmmc-light/30 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
                       Hệ thống Thống kê & Phân tích
@@ -5893,11 +5893,11 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   </div>
                   
                   {/* Data Source Switcher */}
-                  <div className="bg-zinc-800/80 p-1.5 rounded-xl border border-zinc-700/50 flex gap-1 self-start md:self-auto shadow-inner">
+                  <div className="bg-zinc-800/80 p-1.5 rounded-none border border-zinc-700/50 flex gap-1 self-start md:self-auto shadow-inner">
                     <button
                       onClick={() => setReportSource('system')}
                       className={cn(
-                        "px-4 py-2 rounded-lg text-xs font-black transition-all flex items-center gap-1.5",
+                        "px-4 py-2 rounded-none text-xs font-black transition-all flex items-center gap-1.5",
                         reportSource === 'system'
                           ? "bg-tmmc-dark text-white shadow-md"
                           : "text-zinc-400 hover:text-white"
@@ -5908,7 +5908,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     <button
                       onClick={() => setReportSource('inventory')}
                       className={cn(
-                        "px-4 py-2 rounded-lg text-xs font-black transition-all flex items-center gap-1.5",
+                        "px-4 py-2 rounded-none text-xs font-black transition-all flex items-center gap-1.5",
                         reportSource === 'inventory'
                           ? "bg-tmmc-dark text-white shadow-md"
                           : "text-zinc-400 hover:text-white"
@@ -5920,11 +5920,11 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 </div>
 
                 {/* Sub Segment Tabs */}
-                <div className="flex bg-zinc-100 p-1.5 rounded-2xl border border-zinc-200/50 shadow-inner gap-1">
+                <div className="flex bg-zinc-100 p-1.5 rounded-none border border-zinc-200/50 shadow-inner gap-1">
                   <button
                     onClick={() => setReportActiveSection('overview')}
                     className={cn(
-                      "flex-1 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2",
+                      "flex-1 px-4 py-2.5 rounded-none text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2",
                       reportActiveSection === 'overview'
                         ? "bg-white text-zinc-950 shadow-sm border border-zinc-200/20"
                         : "text-zinc-500 hover:text-zinc-950 hover:bg-white/40"
@@ -5935,7 +5935,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   <button
                     onClick={() => setReportActiveSection('tree')}
                     className={cn(
-                      "flex-1 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2",
+                      "flex-1 px-4 py-2.5 rounded-none text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2",
                       reportActiveSection === 'tree'
                         ? "bg-white text-zinc-950 shadow-sm border border-zinc-200/20"
                         : "text-zinc-500 hover:text-zinc-950 hover:bg-white/40"
@@ -5948,7 +5948,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 {/* Sub Section: OVERVIEW (Toàn viện có bao nhiêu thiết bị từng loại) */}
                 {reportActiveSection === 'overview' && (
                   <div className="space-y-4 animate-in fade-in duration-200">
-                    <div className="bg-white p-6 rounded-2xl border border-zinc-100 shadow-sm">
+                    <div className="bg-white p-6 rounded-none border border-zinc-100 shadow-sm">
                       <div className="flex items-center justify-between mb-6 pb-4 border-b border-zinc-100">
                         <div>
                           <h4 className="text-sm font-black text-zinc-800 uppercase tracking-wider">Tổng hợp Thiết bị toàn bệnh viện</h4>
@@ -5956,7 +5956,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                             Tổng số lượng thiết bị được ghi nhận: <span className="text-tmmc-light font-black">{reportData.grandTotalCount} cái</span> ({reportSource === 'system' ? 'Từ kho dữ liệu phân bổ' : 'Từ các phiếu kiểm kê thực tế'})
                           </p>
                         </div>
-                        <span className="text-xs font-black bg-tmmc-light/10 text-tmmc-light px-3 py-1 rounded-lg">
+                        <span className="text-xs font-black bg-tmmc-light/10 text-tmmc-light px-3 py-1 rounded-none">
                           {reportData.overviewCategories.length} Nhóm ngành
                         </span>
                       </div>
@@ -5990,13 +5990,13 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                     }
                                   });
                                 }}
-                                className="bg-zinc-50/50 p-5 rounded-2xl border border-zinc-100/80 hover:border-tmmc-light/40 hover:bg-white hover:shadow-md cursor-pointer transition-all duration-300 flex flex-col justify-between group"
+                                className="bg-zinc-50/50 p-5 rounded-none border border-zinc-100/80 hover:border-tmmc-light/40 hover:bg-white hover:shadow-md cursor-pointer transition-all duration-300 flex flex-col justify-between group"
                               >
                                 <div className="space-y-4">
                                   {/* Header card */}
                                   <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
-                                      <div className="w-11 h-11 bg-white border border-zinc-100 rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-all">
+                                      <div className="w-11 h-11 bg-white border border-zinc-100 rounded-none flex items-center justify-center shadow-sm group-hover:scale-105 transition-all">
                                         {iconMap}
                                       </div>
                                       <div>
@@ -6004,7 +6004,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                         <p className="text-[10px] text-zinc-400 font-bold mt-0.5">Tỷ trọng: {cat.percentage}% toàn viện</p>
                                       </div>
                                     </div>
-                                    <span className="text-xl font-black text-zinc-900 bg-white border border-zinc-100 px-3 py-1 rounded-xl shadow-sm">
+                                    <span className="text-xl font-black text-zinc-900 bg-white border border-zinc-100 px-3 py-1 rounded-none shadow-sm">
                                       {cat.count}
                                     </span>
                                   </div>
@@ -6061,7 +6061,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 {/* Sub Section: TREE BREAKDOWN (Phân ra cây ra ở mỗi khoa phòng là bao nhiêu) */}
                 {reportActiveSection === 'tree' && (
                   <div className="space-y-4 animate-in fade-in duration-200">
-                    <div className="bg-white p-6 rounded-2xl border border-zinc-100 shadow-sm">
+                    <div className="bg-white p-6 rounded-none border border-zinc-100 shadow-sm">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-zinc-100 mb-6">
                         <div>
                           <h4 className="text-sm font-black text-zinc-800 uppercase tracking-wider">Cơ cấu phân bổ cây phân nhánh</h4>
@@ -6073,7 +6073,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                           <Button
                             variant="outline"
                             size="sm"
-                            className="text-[10px] font-black rounded-lg h-8"
+                            className="text-[10px] font-black rounded-none h-8"
                             onClick={() => {
                               const keys = reportData.categoryTree.map(t => `cat-${t.categoryName}`);
                               const deptKeys = reportData.deptTree.map(t => `dept-${t.departmentName}`);
@@ -6085,7 +6085,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                           <Button
                             variant="outline"
                             size="sm"
-                            className="text-[10px] font-black rounded-lg h-8"
+                            className="text-[10px] font-black rounded-none h-8"
                             onClick={collapseAllNodes}
                           >
                             Thu gọn tất cả
@@ -6095,7 +6095,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
 
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         {/* Column Left: Browse by Device Type */}
-                        <div className="border border-zinc-100 rounded-2xl p-5 space-y-4">
+                        <div className="border border-zinc-100 rounded-none p-5 space-y-4">
                           <div className="flex items-center gap-2 pb-2 border-b border-zinc-50">
                             <Layers className="w-4 h-4 text-tmmc-light" />
                             <h5 className="text-[12px] font-black text-zinc-800 uppercase tracking-wider">Phân tích: LOẠI THIẾT BỊ &gt; KHOA PHÒNG</h5>
@@ -6107,7 +6107,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                               const isExpanded = !!expandedReportNodes[nodeKey];
 
                               return (
-                                <div key={node.categoryName} className="border border-zinc-100 rounded-xl overflow-hidden shadow-sm hover:border-zinc-200/60 transition-all">
+                                <div key={node.categoryName} className="border border-zinc-100 rounded-none overflow-hidden shadow-sm hover:border-zinc-200/60 transition-all">
                                   <button
                                     onClick={() => setExpandedReportNodes(prev => ({ ...prev, [nodeKey]: !isExpanded }))}
                                     className="w-full bg-zinc-50 hover:bg-zinc-100/60 p-3 flex items-center justify-between transition-colors text-left"
@@ -6116,7 +6116,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                       {isExpanded ? <ChevronDown className="w-4 h-4 text-zinc-500" /> : <ChevronRight className="w-4 h-4 text-zinc-500" />}
                                       <span className="text-[11px] font-black text-zinc-800 uppercase tracking-wide">{node.categoryName}</span>
                                     </div>
-                                    <span className="text-xs font-black text-tmmc-light bg-white px-2 py-0.5 rounded-lg border border-zinc-100 shadow-sm">
+                                    <span className="text-xs font-black text-tmmc-light bg-white px-2 py-0.5 rounded-none border border-zinc-100 shadow-sm">
                                       {node.total} cái
                                     </span>
                                   </button>
@@ -6143,7 +6143,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                         </div>
 
                         {/* Column Right: Browse by Department */}
-                        <div className="border border-zinc-100 rounded-2xl p-5 space-y-4">
+                        <div className="border border-zinc-100 rounded-none p-5 space-y-4">
                           <div className="flex items-center gap-2 pb-2 border-b border-zinc-50">
                             <Building2 className="w-4 h-4 text-emerald-600" />
                             <h5 className="text-[12px] font-black text-zinc-800 uppercase tracking-wider">Phân tích: KHOA PHÒNG &gt; LOẠI THIẾT BỊ</h5>
@@ -6155,7 +6155,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                               const isExpanded = !!expandedReportNodes[nodeKey];
 
                               return (
-                                <div key={node.departmentName} className="border border-zinc-100 rounded-xl overflow-hidden shadow-sm hover:border-zinc-200/60 transition-all">
+                                <div key={node.departmentName} className="border border-zinc-100 rounded-none overflow-hidden shadow-sm hover:border-zinc-200/60 transition-all">
                                   <button
                                     onClick={() => setExpandedReportNodes(prev => ({ ...prev, [nodeKey]: !isExpanded }))}
                                     className="w-full bg-zinc-50 hover:bg-zinc-100/60 p-3 flex items-center justify-between transition-colors text-left"
@@ -6166,7 +6166,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                         {node.departmentName}
                                       </span>
                                     </div>
-                                    <span className="text-xs font-black text-emerald-600 bg-white px-2 py-0.5 rounded-lg border border-zinc-100 shadow-sm">
+                                    <span className="text-xs font-black text-emerald-600 bg-white px-2 py-0.5 rounded-none border border-zinc-100 shadow-sm">
                                       {node.total} cái
                                     </span>
                                   </button>
@@ -6203,42 +6203,42 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
         <div className="space-y-6 animate-in fade-in duration-300">
           {/* Header & Quick stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-tmmc-light/5 p-5 rounded-2xl border border-tmmc-light/10 flex items-center justify-between">
+            <div className="bg-tmmc-light/5 p-5 rounded-none border border-tmmc-light/10 flex items-center justify-between">
               <div>
                 <p className="text-[9px] font-black uppercase tracking-wider text-tmmc-light">TỔNG SỐ GIAO DỊCH KHO</p>
                 <h4 className="text-2xl font-black text-blue-950 mt-1">{historyStats.total} <span className="text-xs font-semibold text-tmmc-light">bản ghi</span></h4>
                 <p className="text-[9px] text-tmmc-light font-bold mt-1">Trong khoảng thời gian đã chọn</p>
               </div>
-              <div className="w-12 h-12 bg-tmmc-light/15 text-tmmc-light rounded-xl flex items-center justify-center shadow-inner">
+              <div className="w-12 h-12 bg-tmmc-light/15 text-tmmc-light rounded-none flex items-center justify-center shadow-inner">
                 <History className="w-6 h-6" />
               </div>
             </div>
 
-            <div className="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-100/50 flex items-center justify-between">
+            <div className="bg-emerald-50/50 p-5 rounded-none border border-emerald-100/50 flex items-center justify-between">
               <div>
                 <p className="text-[9px] font-black uppercase tracking-wider text-emerald-500">ĐÃ ĐÍNH KÈM CHỨNG TỪ</p>
                 <h4 className="text-2xl font-black text-emerald-950 mt-1">{historyStats.hasDoc} <span className="text-xs font-semibold text-emerald-600">biên bản</span></h4>
                 <p className="text-[9px] text-emerald-500 font-bold mt-1">Đầy đủ file ký nhận / hóa đơn minh chứng</p>
               </div>
-              <div className="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center shadow-inner">
+              <div className="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-none flex items-center justify-center shadow-inner">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
             </div>
 
-            <div className="bg-amber-50/60 p-5 rounded-2xl border border-amber-100/50 flex items-center justify-between">
+            <div className="bg-amber-50/60 p-5 rounded-none border border-amber-100/50 flex items-center justify-between">
               <div>
                 <p className="text-[9px] font-black uppercase tracking-wider text-amber-500">THIẾU MINH CHỨNG - CẦN BỔ SUNG</p>
                 <h4 className="text-2xl font-black text-amber-950 mt-1">{historyStats.missingDoc} <span className="text-xs font-semibold text-amber-600">biên bản</span></h4>
                 <p className="text-[9px] text-amber-500 font-bold mt-1">Cần bổ sung ảnh chụp biên bản ký nhận giấy</p>
               </div>
-              <div className="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center shadow-inner">
+              <div className="w-12 h-12 bg-amber-100 text-amber-600 rounded-none flex items-center justify-center shadow-inner">
                 <AlertCircle className="w-6 h-6" />
               </div>
             </div>
           </div>
 
           {/* Action and Filter Hub */}
-          <div className="bg-white p-5 rounded-3xl border border-zinc-100 shadow-sm space-y-4">
+          <div className="bg-white p-5 rounded-none border border-zinc-100 shadow-sm space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-zinc-105">
                <div>
                  <h4 className="text-xs font-black uppercase tracking-wider text-zinc-800">Bộ lọc thông tin & Kết xuất dữ liệu</h4>
@@ -6248,13 +6248,13 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                  <Button 
                    variant="outline" 
                    onClick={() => printXNTReport(reportStartDate, reportEndDate)}
-                   className="h-9 px-4 rounded-xl text-[10px] font-black border-zinc-200 text-zinc-700 flex items-center gap-1.5 hover:bg-zinc-50"
+                   className="h-9 px-4 rounded-none text-[10px] font-black border-zinc-200 text-zinc-700 flex items-center gap-1.5 hover:bg-zinc-50"
                  >
                    <Printer className="w-3.5 h-3.5" /> IN BÁO CÁO XNT
                  </Button>
                  <Button 
                    onClick={handleExportXNT}
-                   className="h-9 px-4 rounded-xl text-[10px] font-black bg-emerald-600 hover:bg-emerald-700 text-white border-none flex items-center gap-1.5"
+                   className="h-9 px-4 rounded-none text-[10px] font-black bg-emerald-600 hover:bg-emerald-700 text-white border-none flex items-center gap-1.5"
                  >
                    <FileSpreadsheet className="w-3.5 h-3.5" /> XUẤT FILE EXCEL
                  </Button>
@@ -6270,7 +6270,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
               <DebouncedSearchInput 
                 placeholder="Tìm theo tên thiết bị, serial, người lập, nơi nhận..." 
-                className="w-full pl-9 pr-3 py-2.5 bg-zinc-50 border border-zinc-100 rounded-xl text-xs font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10 placeholder:text-zinc-300"
+                className="w-full pl-9 pr-3 py-2.5 bg-zinc-50 border border-zinc-100 rounded-none text-xs font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10 placeholder:text-zinc-300"
                 value={historySearchQuery}
                 onChange={setHistorySearchQuery}
                 icon={<Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-400" />}
@@ -6281,7 +6281,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 <select
                   value={historyTypeFilter}
                   onChange={(e) => setHistoryTypeFilter(e.target.value)}
-                  className="w-full bg-zinc-50 border border-zinc-100 rounded-xl px-3 py-2.5 text-[10px] font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10"
+                  className="w-full bg-zinc-50 border border-zinc-100 rounded-none px-3 py-2.5 text-[10px] font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10"
                 >
                   <option value="all">-- Tất cả giao dịch --</option>
                   <option value="import">Nhập kho mới</option>
@@ -6295,7 +6295,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 <select
                   value={historyVoucherFilter}
                   onChange={(e) => setHistoryVoucherFilter(e.target.value)}
-                  className="w-full bg-zinc-50 border border-zinc-100 rounded-xl px-3 py-2.5 text-[10px] font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10"
+                  className="w-full bg-zinc-50 border border-zinc-100 rounded-none px-3 py-2.5 text-[10px] font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10"
                 >
                   <option value="all">-- Trạng thái chứng từ --</option>
                   <option value="has_doc">Đã đính kèm minh chứng</option>
@@ -6309,7 +6309,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     type="date" 
                     value={reportStartDate} 
                     onChange={e => setReportStartDate(e.target.value)} 
-                    className="h-[38px] !py-0 text-[11px] rounded-xl font-semibold" 
+                    className="h-[38px] !py-0 text-[11px] rounded-none font-semibold" 
                     title="Từ ngày"
                   />
                 </div>
@@ -6319,7 +6319,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     type="date" 
                     value={reportEndDate} 
                     onChange={e => setReportEndDate(e.target.value)} 
-                    className="h-[38px] !py-0 text-[11px] rounded-xl font-semibold" 
+                    className="h-[38px] !py-0 text-[11px] rounded-none font-semibold" 
                     title="Đến ngày"
                   />
                 </div>
@@ -6328,7 +6328,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
           </div>
 
           {/* List of movements */}
-          <div className="overflow-x-auto rounded-[1.5rem] border border-zinc-150/80 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-none border border-zinc-150/80 bg-white shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-zinc-50 border-b border-zinc-150">
@@ -6350,7 +6350,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     </td>
                     <td className="p-4 whitespace-nowrap">
                       <Badge className={cn(
-                        "text-[8px] py-0.5 font-extrabold px-2 uppercase rounded-lg border-none",
+                        "text-[8px] py-0.5 font-extrabold px-2 uppercase rounded-none border-none",
                         move.type === 'import' ? 'bg-emerald-50 text-emerald-600' :
                         move.type === 'handover' ? 'bg-tmmc-light/10 text-tmmc-light' :
                         move.type === 'return' ? 'bg-amber-50 text-amber-600' : 'bg-rose-50 text-rose-600'
@@ -6367,7 +6367,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                       )}
                     </td>
                     <td className="p-4 text-center whitespace-nowrap">
-                      <span className="text-xs font-black text-zinc-700 bg-zinc-100 px-2.5 py-0.5 rounded-lg">
+                      <span className="text-xs font-black text-zinc-700 bg-zinc-100 px-2.5 py-0.5 rounded-none">
                         {move.quantity || 1} {move.unit || 'Cái'}
                       </span>
                     </td>
@@ -6395,7 +6395,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                             setSelectedMovement(move);
                             setIsMovementDetailOpen(true);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-600 border border-emerald-100 hover:bg-emerald-100 rounded-lg text-[9px] font-black transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-600 border border-emerald-100 hover:bg-emerald-100 rounded-none text-[9px] font-black transition-colors"
                           title="Xem ảnh chứng từ"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" /> ĐÃ ĐÍNH KÈM
@@ -6406,7 +6406,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                             setSelectedMovement(move);
                             setIsMovementDetailOpen(true);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50 text-amber-600 border border-amber-100 hover:bg-amber-100 rounded-lg text-[9px] font-black transition-colors animate-pulse"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50 text-amber-600 border border-amber-100 hover:bg-amber-100 rounded-none text-[9px] font-black transition-colors animate-pulse"
                           title="Bổ sung hình ảnh chứng từ"
                         >
                           <Upload className="w-3.5 h-3.5" /> TẢI LÊN FILE
@@ -6418,7 +6418,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                         <Button
                           onClick={() => printMovementReceipt(move)}
                           variant="outline"
-                          className="h-8 px-2.5 font-bold text-[8px] uppercase tracking-wider text-tmmc-light border-tmmc-light/20 hover:bg-tmmc-light/10 flex items-center gap-1 rounded-xl"
+                          className="h-8 px-2.5 font-bold text-[8px] uppercase tracking-wider text-tmmc-light border-tmmc-light/20 hover:bg-tmmc-light/10 flex items-center gap-1 rounded-none"
                           title="In Biên bản giao nhận khổ A4"
                         >
                           <Printer className="w-3.5 h-3.5" /> IN BIÊN BẢN
@@ -6428,14 +6428,14 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                             setSelectedMovement(move);
                             setIsMovementDetailOpen(true);
                           }}
-                          className="h-8 px-2.5 font-black text-[8px] uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-white border-none rounded-xl"
+                          className="h-8 px-2.5 font-black text-[8px] uppercase tracking-wider bg-zinc-900 hover:bg-zinc-800 text-white border-none rounded-none"
                         >
                           CHI TIẾT
                         </Button>
                         <Button
                           onClick={() => openEditMovementModal(move)}
                           variant="outline"
-                          className="h-8 px-2.5 font-bold text-[8px] uppercase tracking-wider text-amber-600 border-amber-200 hover:bg-amber-50 flex items-center gap-1 rounded-xl"
+                          className="h-8 px-2.5 font-bold text-[8px] uppercase tracking-wider text-amber-600 border-amber-200 hover:bg-amber-50 flex items-center gap-1 rounded-none"
                           title="Sửa phiếu"
                         >
                           <Edit className="w-3.5 h-3.5" /> SỬA
@@ -6443,7 +6443,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                         <Button
                           onClick={() => setDeleteMovementConfirmId(move.id)}
                           variant="outline"
-                          className="h-8 px-2.5 font-bold text-[8px] uppercase tracking-wider text-rose-600 border-rose-200 hover:bg-rose-50 flex items-center gap-1 rounded-xl"
+                          className="h-8 px-2.5 font-bold text-[8px] uppercase tracking-wider text-rose-600 border-rose-200 hover:bg-rose-50 flex items-center gap-1 rounded-none"
                           title="Xóa phiếu"
                         >
                           <Trash2 className="w-3.5 h-3.5" /> XÓA
@@ -6470,7 +6470,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             const totalHistoryPages = Math.ceil(filteredMovements.length / historyPageSize);
             if (totalHistoryPages <= 1) return null;
             return (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-zinc-50 p-4 rounded-2xl border border-zinc-150/50 mt-4">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-zinc-50 p-4 rounded-none border border-zinc-150/50 mt-4">
                 <span className="text-[10px] font-black text-zinc-500 uppercase tracking-wider">
                   Hiển thị {Math.min(filteredMovements.length, (historyPage - 1) * historyPageSize + 1)}-
                   {Math.min(filteredMovements.length, historyPage * historyPageSize)} trong số {filteredMovements.length} bản ghi
@@ -6502,7 +6502,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                           variant={historyPage === 1 ? "default" : "outline"}
                           onClick={() => setHistoryPage(1)}
                           className={cn(
-                            "h-8 w-8 p-0 text-[10px] font-black rounded-xl",
+                            "h-8 w-8 p-0 text-[10px] font-black rounded-none",
                             historyPage === 1 ? "bg-zinc-950 text-white font-black" : "border-zinc-200 text-zinc-700 hover:bg-zinc-100"
                           )}
                         >
@@ -6521,7 +6521,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                           variant={historyPage === p ? "default" : "outline"}
                           onClick={() => setHistoryPage(p)}
                           className={cn(
-                            "h-8 w-8 p-0 text-[10px] font-black rounded-xl",
+                            "h-8 w-8 p-0 text-[10px] font-black rounded-none",
                             historyPage === p ? "bg-zinc-950 text-white font-black" : "border-zinc-200 text-zinc-700 hover:bg-zinc-100"
                           )}
                         >
@@ -6540,7 +6540,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                           variant={historyPage === totalHistoryPages ? "default" : "outline"}
                           onClick={() => setHistoryPage(totalHistoryPages)}
                           className={cn(
-                            "h-8 w-8 p-0 text-[10px] font-black rounded-xl",
+                            "h-8 w-8 p-0 text-[10px] font-black rounded-none",
                             historyPage === totalHistoryPages ? "bg-zinc-950 text-white font-black" : "border-zinc-200 text-zinc-700 hover:bg-zinc-100"
                           )}
                         >
@@ -6567,9 +6567,9 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
       ) : (
         <div className="space-y-6">
           {/* Compact Tree Header & Quick Controls */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-50/50 p-3.5 rounded-2xl border border-zinc-150/60 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-50/50 p-3.5 rounded-none border border-zinc-150/60 shadow-sm">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-tmmc-light/10 border border-tmmc-light/20 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-none bg-tmmc-light/10 border border-tmmc-light/20 flex items-center justify-center shrink-0">
                 <FolderTree className="w-4 h-4 text-tmmc-light" />
               </div>
               <div className="min-w-0">
@@ -6586,7 +6586,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               <button
                 type="button"
                 onClick={() => setCollapsedNodes({})}
-                className="px-2.5 py-1.5 text-[9px] uppercase tracking-widest font-extrabold text-zinc-600 hover:text-zinc-950 hover:bg-zinc-50 active:bg-zinc-100 border border-zinc-200 rounded-xl shadow-sm transition-all flex items-center gap-1 bg-white"
+                className="px-2.5 py-1.5 text-[9px] uppercase tracking-widest font-extrabold text-zinc-600 hover:text-zinc-950 hover:bg-zinc-50 active:bg-zinc-100 border border-zinc-200 rounded-none shadow-sm transition-all flex items-center gap-1 bg-white"
               >
                 <ChevronDown className="w-3 h-3 text-zinc-500" /> Mở rộng
               </button>
@@ -6605,7 +6605,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   });
                   setCollapsedNodes(collapsed);
                 }}
-                className="px-2.5 py-1.5 text-[9px] uppercase tracking-widest font-extrabold text-zinc-600 hover:text-zinc-950 hover:bg-zinc-50 active:bg-zinc-100 border border-zinc-200 rounded-xl shadow-sm transition-all flex items-center gap-1 bg-white"
+                className="px-2.5 py-1.5 text-[9px] uppercase tracking-widest font-extrabold text-zinc-600 hover:text-zinc-950 hover:bg-zinc-50 active:bg-zinc-100 border border-zinc-200 rounded-none shadow-sm transition-all flex items-center gap-1 bg-white"
               >
                 <ChevronRight className="w-3 h-3 text-zinc-500" /> Thu gọn
               </button>
@@ -6613,7 +6613,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
           </div>
 
           {/* Tree Container */}
-          <div className="bg-white rounded-3xl p-6 border border-zinc-150 shadow-sm space-y-4">
+          <div className="bg-white rounded-none p-6 border border-zinc-150 shadow-sm space-y-4">
             {(() => {
               const isFiltering = searchQuery.trim() !== '' || filterCategory !== 'all' || filterStatus !== 'all';
               
@@ -6653,7 +6653,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                         }
                       }}
                       className={cn(
-                        "flex items-center justify-between p-3 bg-zinc-900 text-white rounded-2xl select-none transition-all hover:bg-zinc-850 shadow-sm",
+                        "flex items-center justify-between p-3 bg-zinc-900 text-white rounded-none select-none transition-all hover:bg-zinc-850 shadow-sm",
                         isFiltering ? "cursor-default" : "cursor-pointer"
                       )}
                     >
@@ -6710,7 +6710,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                   }
                                 }}
                                 className={cn(
-                                  "flex items-center justify-between p-2.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-150 rounded-xl select-none transition-all",
+                                  "flex items-center justify-between p-2.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-150 rounded-none select-none transition-all",
                                   isFiltering ? "cursor-default" : "cursor-pointer"
                                 )}
                               >
@@ -6722,7 +6722,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                       <ChevronDown className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                                     )
                                   )}
-                                  <div className="w-7 h-7 bg-emerald-50 rounded-lg flex items-center justify-center shrink-0 border border-emerald-100">
+                                  <div className="w-7 h-7 bg-emerald-50 rounded-none flex items-center justify-center shrink-0 border border-emerald-100">
                                     <Layers className="w-3.5 h-3.5 text-emerald-600" />
                                   </div>
                                   <h4 className="text-[11px] font-black text-zinc-800 uppercase tracking-widest">
@@ -6756,7 +6756,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                             }
                                           }}
                                           className={cn(
-                                            "flex items-center justify-between p-2 bg-tmmc-light/5 hover:bg-tmmc-light/5 border border-tmmc-light/10 rounded-xl select-none transition-all",
+                                            "flex items-center justify-between p-2 bg-tmmc-light/5 hover:bg-tmmc-light/5 border border-tmmc-light/10 rounded-none select-none transition-all",
                                             isFiltering ? "cursor-default" : "cursor-pointer"
                                           )}
                                         >
@@ -6768,14 +6768,14 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                                 <ChevronDown className="w-3 h-3 text-tmmc-light shrink-0" />
                                               )
                                             )}
-                                            <div className="w-6 h-6 bg-tmmc-light/10 rounded-md flex items-center justify-center shrink-0">
+                                            <div className="w-6 h-6 bg-tmmc-light/10 rounded-none flex items-center justify-center shrink-0">
                                               <Building2 className="w-3 h-3 text-tmmc-light" />
                                             </div>
                                             <h5 className="text-[10px] font-black text-zinc-900 uppercase tracking-wide leading-tight">
                                               {unit.name}
                                             </h5>
                                           </div>
-                                          <span className="text-[8px] font-black text-tmmc-light bg-tmmc-light/10 px-2 py-0.5 rounded-lg border border-blue-150/40">
+                                          <span className="text-[8px] font-black text-tmmc-light bg-tmmc-light/10 px-2 py-0.5 rounded-none border border-blue-150/40">
                                             {totalUnitAssets} thiết bị
                                           </span>
                                         </div>
@@ -6795,12 +6795,12 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                               return (
                                                 <div
                                                   key={asset.id}
-                                                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-2 bg-white hover:bg-zinc-50/50 border border-zinc-100 rounded-xl transition-all shadow-sm ring-1 ring-zinc-50 animate-in fade-in duration-150"
+                                                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-2 bg-white hover:bg-zinc-50/50 border border-zinc-100 rounded-none transition-all shadow-sm ring-1 ring-zinc-50 animate-in fade-in duration-150"
                                                 >
                                                   {/* Asset Name and Status */}
                                                   <div className="flex items-center gap-2.5 min-w-0">
                                                     <div className={cn(
-                                                      "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border",
+                                                      "w-7 h-7 rounded-none flex items-center justify-center shrink-0 border",
                                                       asset.status === 'available' ? "bg-emerald-50 text-emerald-600 border-emerald-100" :
                                                       asset.status === 'in-use' ? "bg-tmmc-light/10 text-tmmc-light border-tmmc-light/20" : "bg-rose-50 text-rose-600 border-rose-100"
                                                     )}>
@@ -6830,12 +6830,12 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                                     <span className="flex items-center gap-1 font-bold">
                                                       <Tag className="w-3 h-3 text-zinc-300 shrink-0" /> S/N: {asset.serialNumber || 'Không có'}
                                                     </span>
-                                                    <span className="flex items-center gap-1 font-bold text-emerald-800 bg-emerald-50/70 border border-emerald-100 rounded-lg px-2 py-0.5">
+                                                    <span className="flex items-center gap-1 font-bold text-emerald-800 bg-emerald-50/70 border border-emerald-100 rounded-none px-2 py-0.5">
                                                       <MapPin className="w-3 h-3 text-emerald-500 shrink-0" /> Vị trí: {asset.location || 'Khoa phòng'}
                                                     </span>
                                                     
                                                     {assignedUser ? (
-                                                      <span className="flex items-center gap-1 bg-zinc-100 px-2 py-0.5 rounded-lg font-bold text-zinc-600 font-mono">
+                                                      <span className="flex items-center gap-1 bg-zinc-100 px-2 py-0.5 rounded-none font-bold text-zinc-600 font-mono">
                                                         <div className="w-3.5 h-3.5 rounded-full bg-zinc-200 flex items-center justify-center text-[5px] font-black overflow-hidden shrink-0">
                                                           {assignedUser.photoURL ? <img src={assignedUser.photoURL} alt="" /> : assignedUser.displayName.charAt(0)}
                                                         </div>
@@ -6857,7 +6857,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                                         setReturnQuantity(asset.quantity || 1);
                                                         setIsReturnModalOpen(true);
                                                       }} 
-                                                      className="p-1 hover:bg-amber-100 bg-amber-50 rounded-lg transition-colors text-amber-600 hover:text-amber-800"
+                                                      className="p-1 hover:bg-amber-100 bg-amber-50 rounded-none transition-colors text-amber-600 hover:text-amber-800"
                                                     >
                                                       <RotateCcw className="w-3 h-3" />
                                                     </button>
@@ -6871,7 +6871,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                                         setTransferQuantity(asset.quantity || 1);
                                                         setIsTransferModalOpen(true);
                                                       }} 
-                                                      className="p-1 hover:bg-tmmc-light/15 bg-tmmc-light/10 rounded-lg transition-colors text-tmmc-light hover:text-tmmc-dark"
+                                                      className="p-1 hover:bg-tmmc-light/15 bg-tmmc-light/10 rounded-none transition-colors text-tmmc-light hover:text-tmmc-dark"
                                                     >
                                                       <MoveRight className="w-3 h-3" />
                                                     </button>
@@ -6883,7 +6883,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                                         e.stopPropagation();
                                                         setEditingAsset(asset);
                                                       }} 
-                                                      className="p-1 hover:bg-tmmc-light/15 bg-tmmc-light/10 rounded-lg transition-colors text-tmmc-light hover:text-tmmc-dark"
+                                                      className="p-1 hover:bg-tmmc-light/15 bg-tmmc-light/10 rounded-none transition-colors text-tmmc-light hover:text-tmmc-dark"
                                                     >
                                                       <ArrowUpRight className="w-3 h-3" />
                                                     </button>
@@ -6941,7 +6941,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
           )}
 
           {filteredAssets.length === 0 && groupedAssets.length === 0 && (
-            <div className="py-24 text-center bg-zinc-50 rounded-[3rem] border-2 border-dashed border-zinc-200">
+            <div className="py-24 text-center bg-zinc-50 rounded-none border-2 border-dashed border-zinc-200">
               <Monitor className="w-16 h-16 text-zinc-200 mx-auto mb-6" />
               <p className="text-xs font-black text-zinc-400 uppercase tracking-widest">Hệ thống chưa có danh mục tòa nhà hoặc tài sản</p>
             </div>
@@ -6976,12 +6976,12 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             </button>
           </div>
 
-          <div className="bg-rose-50/50 p-5 rounded-2xl border border-rose-100/50 space-y-4">
+          <div className="bg-rose-50/50 p-5 rounded-none border border-rose-100/50 space-y-4">
             <h4 className="text-[10px] font-black text-rose-600 uppercase tracking-[0.2em]">I. THÔNG TIN THIẾT BỊ XUẤT KHO</h4>
             
             {exportMode === 'batch' ? (
               <div className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end bg-white p-3 rounded-xl border border-rose-100">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end bg-white p-3 rounded-none border border-rose-100">
                   <div className="md:col-span-6">
                     <label className="text-[9px] font-black uppercase tracking-wider text-zinc-500 mb-1.5 block">Chọn tài sản khả dụng *</label>
                     <select
@@ -6990,7 +6990,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                         setSelectedBatchExportAssetId(e.target.value);
                         setSelectedBatchExportQty(1);
                       }}
-                      className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-1.5 text-[11px] font-bold focus:outline-none"
+                      className="w-full bg-zinc-50 border border-zinc-200 rounded-none px-2.5 py-1.5 text-[11px] font-bold focus:outline-none"
                     >
                       <option value="">-- Click để chọn thiết bị khả dụng trong kho --</option>
                       {warehouseAssets.map(w => (
@@ -7007,7 +7007,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                       min={1}
                       value={selectedBatchExportQty}
                       onChange={(e) => setSelectedBatchExportQty(Number(e.target.value))}
-                      className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-1.5 text-[11px] font-black focus:outline-none"
+                      className="w-full bg-zinc-50 border border-zinc-200 rounded-none px-2.5 py-1.5 text-[11px] font-black focus:outline-none"
                     />
                   </div>
                   <div className="md:col-span-3">
@@ -7015,14 +7015,14 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                       type="button"
                       onClick={addAssetToBatchExport}
                       disabled={!selectedBatchExportAssetId}
-                      className="w-full h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 shadow-md shadow-rose-200"
+                      className="w-full h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-none text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 shadow-md shadow-rose-200"
                     >
                       <Plus className="w-3.5 h-3.5" /> Thêm vào danh sách
                     </Button>
                   </div>
                 </div>
 
-                <div className="overflow-x-auto rounded-xl border border-zinc-100 bg-white p-2">
+                <div className="overflow-x-auto rounded-none border border-zinc-100 bg-white p-2">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-zinc-200">
@@ -7091,7 +7091,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                       setExportAssetId(e.target.value);
                       setExportQuantity(1);
                     }}
-                    className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-rose-500/10 focus:border-rose-500"
+                    className="w-full bg-white border border-zinc-200 rounded-none px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-rose-500/10 focus:border-rose-500"
                     required={exportMode === 'single'}
                   >
                     <option value="">-- Click để chọn thiết bị khả dụng trong kho --</option>
@@ -7112,7 +7112,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                       max={selectedWarehouseAsset ? (selectedWarehouseAsset.quantity || 1) : undefined}
                       value={exportQuantity}
                       onChange={(e) => setExportQuantity(Number(e.target.value))}
-                      className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-rose-500/10 focus:border-rose-500"
+                      className="w-full bg-white border border-zinc-200 rounded-none px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-rose-500/10 focus:border-rose-500"
                       required={exportMode === 'single'}
                     />
                     {selectedWarehouseAsset && (
@@ -7132,7 +7132,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     <input
                       type="text"
                       value={selectedWarehouseAsset?.unit || 'Cái'}
-                      className="w-full bg-zinc-50/50 border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black text-zinc-400 cursor-not-allowed"
+                      className="w-full bg-zinc-50/50 border border-zinc-200 rounded-none px-3 py-2 text-xs font-black text-zinc-400 cursor-not-allowed"
                       disabled
                     />
                   </div>
@@ -7149,7 +7149,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   setExportDeptId('');
                   setExportUserId('');
                 }}
-                className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-rose-500/10 focus:border-rose-500"
+                className="w-full bg-white border border-zinc-200 rounded-none px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-rose-500/10 focus:border-rose-500"
                 required
               >
                 <option value="allocation">Phân bổ cấp phát (Bàn giao cá nhân/bộ phận)</option>
@@ -7160,7 +7160,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
           </div>
 
           {(exportType === 'allocation' || exportType === 'transfer' || exportType === 'return') && (
-            <div className="bg-tmmc-light/5 p-5 rounded-2xl border border-tmmc-light/10 space-y-4">
+            <div className="bg-tmmc-light/5 p-5 rounded-none border border-tmmc-light/10 space-y-4">
               <h4 className="text-[10px] font-black text-tmmc-light uppercase tracking-[0.2em]">II. THÔNG TIN BÀN GIAO</h4>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -7201,7 +7201,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               placeholder="Nhập ghi chú xuất kho chi tiết (VD: Bán thanh lý sắt vụn, bàn giao bổ sung phòng Hành chính...)"
               value={exportNotes}
               onChange={(e) => setExportNotes(e.target.value)}
-              className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-rose-500/10 focus:border-rose-500 min-h-[80px]"
+              className="w-full bg-white border border-zinc-200 rounded-none px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-rose-500/10 focus:border-rose-500 min-h-[80px]"
             />
           </div>
 
@@ -7214,7 +7214,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 setBatchExportAssets([]);
                 setExportAssetId('');
               }}
-              className="px-6 rounded-xl font-bold text-xs animate-none"
+              className="px-6 rounded-none font-bold text-xs animate-none"
             >
               Hủy
             </Button>
@@ -7225,7 +7225,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   ? batchExportAssets.length === 0 || ((exportType === 'allocation' || exportType === 'transfer') && !exportDeptId)
                   : !exportAssetId || exportQuantity <= 0 || (selectedWarehouseAsset && exportQuantity > (selectedWarehouseAsset.quantity || 1)) || ((exportType === 'allocation' || exportType === 'transfer') && !exportDeptId)
               }
-              className="bg-rose-600 hover:bg-rose-700 text-white px-8 rounded-xl font-black text-xs shadow-lg shadow-rose-250 disabled:opacity-40 animate-none"
+              className="bg-rose-600 hover:bg-rose-700 text-white px-8 rounded-none font-black text-xs shadow-lg shadow-rose-250 disabled:opacity-40 animate-none"
             >
               XÁC NHẬN XUẤT KHO
             </Button>
@@ -7252,7 +7252,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
         maxWidth="max-w-2xl"
       >
         <form onSubmit={handleReturnStock} className="space-y-5">
-          <div className="bg-amber-50/50 p-5 rounded-2xl border border-amber-100/50 space-y-4">
+          <div className="bg-amber-50/50 p-5 rounded-none border border-amber-100/50 space-y-4">
             <h4 className="text-[10px] font-black text-amber-600 uppercase tracking-[0.15em] flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5" /> THÔNG TIN PHIẾU THU HỒI TÀI SẢN
             </h4>
@@ -7303,7 +7303,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 </div>
 
                 {returnFilteredAssets.length > 0 ? (
-                  <div className="space-y-2 border border-zinc-200 bg-white rounded-2xl p-3 max-h-[250px] overflow-y-auto">
+                  <div className="space-y-2 border border-zinc-200 bg-white rounded-none p-3 max-h-[250px] overflow-y-auto">
                     <div className="relative mb-2">
                       <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-2" />
                       <input
@@ -7311,7 +7311,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                         placeholder="Tìm nhanh thiết bị trong khoa phòng này..."
                         value={localReturnAssetSearch}
                         onChange={(e) => setLocalReturnAssetSearch(e.target.value)}
-                        className="w-full bg-zinc-50 border border-zinc-200 rounded-xl pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500"
+                        className="w-full bg-zinc-50 border border-zinc-200 rounded-none pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500"
                       />
                     </div>
 
@@ -7371,7 +7371,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                         }
                                       });
                                     }}
-                                    className="w-16 bg-zinc-50 border border-zinc-200 rounded-lg px-2 py-1 text-center text-xs font-black focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500"
+                                    className="w-16 bg-zinc-50 border border-zinc-200 rounded-none px-2 py-1 text-center text-xs font-black focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500"
                                     required
                                   />
                                   <span className="text-[10px] font-bold text-zinc-500">{a.unit || 'Cái'}</span>
@@ -7386,7 +7386,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     </div>
                   </div>
                 ) : (
-                  <div className="p-6 text-center border-2 border-dashed border-zinc-200 rounded-2xl bg-zinc-50/50">
+                  <div className="p-6 text-center border-2 border-dashed border-zinc-200 rounded-none bg-zinc-50/50">
                     <p className="text-xs font-semibold text-zinc-400">Không có thiết bị nào đang được phân bổ tại khoa phòng này.</p>
                   </div>
                 )}
@@ -7428,7 +7428,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     placeholder="Nhập đầy đủ họ tên người bàn giao..."
                     value={returnRecipientName}
                     onChange={(e) => setReturnRecipientName(e.target.value)}
-                    className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500"
+                    className="w-full bg-white border border-zinc-200 rounded-none px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500"
                     required
                   />
                 </div>
@@ -7442,7 +7442,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               placeholder="Nhập chi tiết lý do (Ví dụ: Thu hồi trả rạp nâng cấp, thiết bị dư thừa do tinh giảm biên chế, chuyển giao về kho sửa lỗi phần mềm...)"
               value={returnNotes}
               onChange={(e) => setReturnNotes(e.target.value)}
-              className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500 min-h-[90px]"
+              className="w-full bg-white border border-zinc-200 rounded-none px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500 min-h-[90px]"
               required
             />
           </div>
@@ -7463,7 +7463,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 setReturnRecipientName('');
                 setIsCustomReturnRecipient(false);
               }}
-              className="px-6 rounded-xl font-bold text-xs"
+              className="px-6 rounded-none font-bold text-xs"
             >
               Hủy
             </Button>
@@ -7475,7 +7475,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 !returnRecipientName.trim() ||
                 Object.values(selectedReturnAssets).filter(a => (a as any).checked).length === 0
               }
-              className="px-8 bg-amber-600 hover:bg-amber-700 text-white rounded-xl shadow-lg shadow-amber-500/20 text-xs font-black tracking-wider border-none"
+              className="px-8 bg-amber-600 hover:bg-amber-700 text-white rounded-none shadow-lg shadow-amber-500/20 text-xs font-black tracking-wider border-none"
             >
               XÁC NHẬN THU HỒI
             </Button>
@@ -7502,7 +7502,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
       >
         <form onSubmit={handleTransferStock} className="space-y-4">
           {/* PHẦN I: THÔNG TIN THIẾT BỊ NGUỒN */}
-          <div className="bg-tmmc-light/5 p-4 rounded-2xl border border-tmmc-light/10 space-y-4">
+          <div className="bg-tmmc-light/5 p-4 rounded-none border border-tmmc-light/10 space-y-4">
             <h4 className="text-[10px] font-black text-tmmc-light uppercase tracking-[0.15em] flex items-center gap-1.5">
               <MoveRight className="w-3.5 h-3.5" /> THÔNG TIN THIẾT BỊ NGUỒN
             </h4>
@@ -7546,13 +7546,13 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     placeholder="Gõ tên thiết bị, serial number hoặc mã kiểm kê để lọc nhanh..."
                     value={localTransferAssetSearch}
                     onChange={(e) => setLocalTransferAssetSearch(e.target.value)}
-                    className="w-full bg-white border border-zinc-200 rounded-xl pl-9 pr-3 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15 focus:border-tmmc-light"
+                    className="w-full bg-white border border-zinc-200 rounded-none pl-9 pr-3 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15 focus:border-tmmc-light"
                     disabled={!transferFromDeptId}
                   />
                 </div>
 
                 {/* Danh sách scrollable hiển thị các thiết bị để click chọn */}
-                <div className="border border-zinc-200 rounded-xl bg-white overflow-hidden">
+                <div className="border border-zinc-200 rounded-none bg-white overflow-hidden">
                   <div className="bg-zinc-50/70 border-b border-zinc-150 px-3 py-2 grid grid-cols-12 text-[9px] font-black text-zinc-400 uppercase tracking-widest">
                     <span className="col-span-5">Tên thiết bị</span>
                     <span className="col-span-3">Mã / Số Serial</span>
@@ -7602,7 +7602,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                             </div>
                             <div className="col-span-2 text-right text-[10px] font-bold text-zinc-500 truncate">
                               {usr ? (
-                                <span className="bg-zinc-100 text-zinc-700 px-1.5 py-0.5 rounded-md" title={usr.displayName}>
+                                <span className="bg-zinc-100 text-zinc-700 px-1.5 py-0.5 rounded-none" title={usr.displayName}>
                                   👤 {usr.displayName.split(' ').pop()}
                                 </span>
                               ) : (
@@ -7628,7 +7628,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     max={assets.find(a => a.id === transferAssetId)?.quantity || 1}
                     value={transferQuantity}
                     onChange={(e) => setTransferQuantity(Number(e.target.value))}
-                    className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10 focus:border-tmmc-light"
+                    className="w-full bg-white border border-zinc-200 rounded-none px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10 focus:border-tmmc-light"
                     required
                   />
                   <p className="text-[10px] font-bold text-tmmc-light mt-1">
@@ -7641,7 +7641,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   <input
                     type="text"
                     value={assets.find(a => a.id === transferAssetId)?.unit || 'Cái'}
-                    className="w-full bg-zinc-50/50 border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black text-zinc-400 cursor-not-allowed"
+                    className="w-full bg-zinc-50/50 border border-zinc-200 rounded-none px-3 py-2 text-xs font-black text-zinc-400 cursor-not-allowed"
                     disabled
                   />
                 </div>
@@ -7651,7 +7651,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
 
           {/* PHẦN II: KHU VỰC TIẾP NHẬN */}
           {transferAssetId && (
-            <div className="bg-tmmc-light/5 p-4 rounded-2xl border border-tmmc-light/10 space-y-4 animate-in fade-in duration-250">
+            <div className="bg-tmmc-light/5 p-4 rounded-none border border-tmmc-light/10 space-y-4 animate-in fade-in duration-250">
               <h4 className="text-[10px] font-black text-tmmc-light uppercase tracking-[0.15em]">ĐỊA ĐIỂM TIẾP NHẬN PHÒNG BAN MỚI</h4>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -7713,7 +7713,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               placeholder="Nhập ghi chú hoặc lý do chuyển giao (Ví dụ: Chuyển máy làm việc do điều chuyển cán bộ, sáp nhập cơ sở khoa thần kinh, hỗ trợ máy phụ trợ đợt cao điểm...)"
               value={transferNotes}
               onChange={(e) => setTransferNotes(e.target.value)}
-              className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10 focus:border-tmmc-light min-h-[75px]"
+              className="w-full bg-white border border-zinc-200 rounded-none px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-tmmc-light/10 focus:border-tmmc-light min-h-[75px]"
               required
             />
           </div>
@@ -7733,14 +7733,14 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 setTransferAssetSearch('');
                 setShowAllUsersForTransfer(false);
               }}
-              className="px-6 rounded-xl font-bold text-xs"
+              className="px-6 rounded-none font-bold text-xs"
             >
               Hủy
             </Button>
             <Button
               type="submit"
               disabled={!transferAssetId || !transferToDeptId || transferQuantity <= 0 || !transferNotes.trim() || transferQuantity > (assets.find(a => a.id === transferAssetId)?.quantity || 1)}
-              className="px-8 bg-tmmc-dark hover:bg-tmmc-dark text-white rounded-xl shadow-lg shadow-none text-xs font-black tracking-wider border-none"
+              className="px-8 bg-tmmc-dark hover:bg-tmmc-dark text-white rounded-none shadow-lg shadow-none text-xs font-black tracking-wider border-none"
             >
               XÁC NHẬN CHUYỂN
             </Button>
@@ -7777,11 +7777,11 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
         maxWidth="max-w-3xl"
       >
         {/* Tab switcher */}
-        <div className="flex bg-zinc-100 p-1.5 rounded-2xl mb-6">
+        <div className="flex bg-zinc-100 p-1.5 rounded-none mb-6">
           <button
             type="button"
             onClick={() => setCategoryModalTab('tree')}
-            className={`flex-1 py-2 text-[11px] font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 py-2 text-[11px] font-black uppercase tracking-wider rounded-none transition-all flex items-center justify-center gap-1.5 ${
               categoryModalTab === 'tree'
                 ? 'bg-white text-blue-650 shadow-sm border border-zinc-150'
                 : 'text-zinc-500 hover:text-zinc-805'
@@ -7792,7 +7792,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
           <button
             type="button"
             onClick={() => setCategoryModalTab('presets')}
-            className={`flex-1 py-2 text-[11px] font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+            className={`flex-1 py-2 text-[11px] font-black uppercase tracking-wider rounded-none transition-all flex items-center justify-center gap-1.5 ${
               categoryModalTab === 'presets'
                 ? 'bg-white text-blue-650 shadow-sm border border-zinc-150'
                 : 'text-zinc-500 hover:text-zinc-805'
@@ -7804,7 +7804,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
 
         {categoryModalTab === 'tree' ? (
           <div className="space-y-8 animate-in fade-in duration-200">
-            <form onSubmit={editingCategory ? handleUpdateCategory : handleCreateCategory} className="p-6 bg-zinc-50 rounded-3xl border border-zinc-100 space-y-4">
+            <form onSubmit={editingCategory ? handleUpdateCategory : handleCreateCategory} className="p-6 bg-zinc-50 rounded-none border border-zinc-100 space-y-4">
               <h4 className="text-xs font-black text-zinc-900 uppercase tracking-widest mb-2 flex items-center gap-2">
                 <Plus className="w-4 h-4 text-tmmc-light" /> {editingCategory ? 'Cập nhật danh mục' : 'Thêm danh mục mới'}
               </h4>
@@ -7866,7 +7866,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
           </div>
         ) : (
           <div className="space-y-8 animate-in fade-in duration-200">
-            <form onSubmit={handleSavePresetAsset} className="p-6 bg-tmmc-light/5 rounded-3xl border border-tmmc-light/20/30 space-y-4">
+            <form onSubmit={handleSavePresetAsset} className="p-6 bg-tmmc-light/5 rounded-none border border-tmmc-light/20/30 space-y-4">
               <h4 className="text-xs font-black text-blue-900 uppercase tracking-widest mb-2 flex items-center gap-2">
                 <Plus className="w-4 h-4 text-tmmc-light" /> {editingPresetAsset ? 'Cập nhật tài sản mẫu' : 'Thêm thiết bị mẫu sẵn mới'}
               </h4>
@@ -7902,7 +7902,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 {editingPresetAsset && (
                   <button 
                     type="button" 
-                    className="bg-zinc-150 hover:bg-zinc-200 text-zinc-800 text-[10px] font-black uppercase px-3 py-1.5 rounded-lg transition-colors"
+                    className="bg-zinc-150 hover:bg-zinc-200 text-zinc-800 text-[10px] font-black uppercase px-3 py-1.5 rounded-none transition-colors"
                     onClick={() => {
                       setEditingPresetAsset(null);
                       setNewPresetAsset({ name: '', categoryId: '', unit: 'Cái' });
@@ -7937,17 +7937,17 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   placeholder="Tìm mẫu nhanh..."
                   value={localPresetSearch}
                   onChange={e => setLocalPresetSearch(e.target.value)}
-                  className="bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-1 text-[11px] font-black focus:outline-none focus:ring-1 focus:ring-tmmc-light w-full md:w-48"
+                  className="bg-zinc-50 border border-zinc-200 rounded-none px-2.5 py-1 text-[11px] font-black focus:outline-none focus:ring-1 focus:ring-tmmc-light w-full md:w-48"
                 />
               </div>
 
-              <div className="max-h-[300px] overflow-y-auto border border-zinc-100 rounded-2xl bg-zinc-50/30 p-2 space-y-2">
+              <div className="max-h-[300px] overflow-y-auto border border-zinc-100 rounded-none bg-zinc-50/30 p-2 space-y-2">
                 {presetAssets
                   .filter(p => !presetSearch || p.name.toLowerCase().includes(presetSearch.toLowerCase()) || getFullCategoryPath(p.categoryId).toLowerCase().includes(presetSearch.toLowerCase()))
                   .map(preset => {
                     const catPath = getFullCategoryPath(preset.categoryId);
                     return (
-                      <div key={preset.id} className="flex items-center justify-between p-3 bg-white border border-zinc-100 rounded-xl hover:shadow-sm transition-all duration-200">
+                      <div key={preset.id} className="flex items-center justify-between p-3 bg-white border border-zinc-100 rounded-none hover:shadow-sm transition-all duration-200">
                         <div className="min-w-0 pr-3">
                           <span className="text-xs font-black text-zinc-800 uppercase block leading-tight">{preset.name}</span>
                           <div className="flex items-center gap-2 mt-1">
@@ -8012,11 +8012,11 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
       {/* Reports Modal */}
       <Modal isOpen={isReportsModalOpen} onClose={() => setIsReportsModalOpen(false)} title="Hệ thống Báo cáo Tài sản" maxWidth="max-w-6xl">
         <div className="space-y-6">
-          <div className="flex items-center gap-4 p-1 bg-zinc-100 rounded-2xl w-fit">
+          <div className="flex items-center gap-4 p-1 bg-zinc-100 rounded-none w-fit">
             <button 
               onClick={() => setActiveReportTab('xnt')}
               className={cn(
-                "px-6 py-2 rounded-xl text-xs font-black transition-all cursor-pointer",
+                "px-6 py-2 rounded-none text-xs font-black transition-all cursor-pointer",
                 activeReportTab === 'xnt' ? "bg-white text-tmmc-light shadow-sm" : "text-zinc-400 hover:text-zinc-600"
               )}
             >
@@ -8025,7 +8025,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             <button 
               onClick={() => setActiveReportTab('allocation')}
               className={cn(
-                "px-6 py-2 rounded-xl text-xs font-black transition-all cursor-pointer",
+                "px-6 py-2 rounded-none text-xs font-black transition-all cursor-pointer",
                 activeReportTab === 'allocation' ? "bg-white text-emerald-600 shadow-sm" : "text-zinc-400 hover:text-zinc-600"
               )}
             >
@@ -8034,7 +8034,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             <button 
               onClick={() => setActiveReportTab('category_summary')}
               className={cn(
-                "px-6 py-2 rounded-xl text-xs font-black transition-all cursor-pointer",
+                "px-6 py-2 rounded-none text-xs font-black transition-all cursor-pointer",
                 activeReportTab === 'category_summary' ? "bg-white text-tmmc-light shadow-sm" : "text-zinc-400 hover:text-zinc-600"
               )}
             >
@@ -8042,7 +8042,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             </button>
           </div>
 
-          <div className="bg-white rounded-3xl border border-zinc-100 p-6 space-y-6">
+          <div className="bg-white rounded-none border border-zinc-100 p-6 space-y-6">
             {activeReportTab === 'xnt' ? (
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div className="flex flex-wrap items-center gap-4">
@@ -8078,7 +8078,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   </div>
                 </div>
 
-                <div className="overflow-x-auto rounded-2xl border border-zinc-100">
+                <div className="overflow-x-auto rounded-none border border-zinc-100">
                   <table className="w-full text-left border-collapse">
                     <thead className="bg-zinc-50">
                       <tr>
@@ -8170,7 +8170,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   </div>
                 </div>
 
-                <div className="overflow-x-auto rounded-2xl border border-zinc-100">
+                <div className="overflow-x-auto rounded-none border border-zinc-100">
                   <table className="w-full text-left border-collapse">
                     <thead className="bg-zinc-50">
                       <tr>
@@ -8235,7 +8235,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   </div>
                 </div>
 
-                <div className="overflow-x-auto rounded-2xl border border-zinc-100">
+                <div className="overflow-x-auto rounded-none border border-zinc-100">
                   <table className="w-full text-left border-collapse">
                     <thead className="bg-zinc-50">
                       <tr>
@@ -8358,7 +8358,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               <select
                 value={movementForm.type}
                 onChange={e => setMovementForm({ ...movementForm, type: e.target.value })}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
                 required
               >
                 <option value="import">Nhập kho (PN)</option>
@@ -8378,13 +8378,13 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 placeholder="Hệ thống tự tạo nếu để trống"
                 value={movementForm.voucherId}
                 onChange={e => setMovementForm({ ...movementForm, voucherId: e.target.value })}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl font-bold uppercase placeholder:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none font-bold uppercase placeholder:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
               />
             </div>
           </div>
 
           {/* Chọn tài sản liên kết */}
-          <div className="p-3 bg-zinc-50 rounded-2xl border border-zinc-100 space-y-3">
+          <div className="p-3 bg-zinc-50 rounded-none border border-zinc-100 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[9px] font-black uppercase tracking-widest text-zinc-400">Liên kết tài sản hệ thống</span>
               <span className="text-[9px] text-zinc-400 font-bold">Giúp tự động điền thông tin nhanh</span>
@@ -8415,7 +8415,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     });
                   }
                 }}
-                className="w-full px-3 py-2 bg-white border border-zinc-200 rounded-xl font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                className="w-full px-3 py-2 bg-white border border-zinc-200 rounded-none font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
               >
                 <option value="">-- Thiết bị tự do / Ngoài hệ thống --</option>
                 {assets.map(a => (
@@ -8434,7 +8434,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   required
                   value={movementForm.assetName}
                   onChange={e => setMovementForm({ ...movementForm, assetName: e.target.value })}
-                  className="w-full px-3 py-2 bg-white border border-zinc-200 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                  className="w-full px-3 py-2 bg-white border border-zinc-200 rounded-none font-semibold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
                   placeholder="Nhập tên thiết bị"
                 />
               </div>
@@ -8444,7 +8444,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   type="text"
                   value={movementForm.serialNumber}
                   onChange={e => setMovementForm({ ...movementForm, serialNumber: e.target.value })}
-                  className="w-full px-3 py-2 bg-white border border-zinc-200 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                  className="w-full px-3 py-2 bg-white border border-zinc-200 rounded-none font-mono focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
                   placeholder="Nhập serial"
                 />
               </div>
@@ -8461,7 +8461,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 required
                 value={movementForm.quantity}
                 onChange={e => setMovementForm({ ...movementForm, quantity: Number(e.target.value) || 1 })}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
               />
             </div>
 
@@ -8472,7 +8472,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 type="text"
                 value={movementForm.unit}
                 onChange={e => setMovementForm({ ...movementForm, unit: e.target.value })}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none font-semibold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
                 placeholder="Cái, Bộ, chiếc..."
               />
             </div>
@@ -8485,20 +8485,20 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 required
                 value={movementForm.createdAtDate}
                 onChange={e => setMovementForm({ ...movementForm, createdAtDate: e.target.value })}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
               />
             </div>
           </div>
 
           {/* Nơi giao nhận & người nhận (cho bàn giao, thu hồi, điều chuyển, xuất kho) */}
           {['handover', 'return', 'transfer', 'export'].includes(movementForm.type) && (
-            <div className="p-3 bg-tmmc-light/5 rounded-2xl border border-tmmc-light/10 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="p-3 bg-tmmc-light/5 rounded-none border border-tmmc-light/10 grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
                 <label className="block text-[10px] font-black text-tmmc-dark uppercase tracking-wider mb-1">Khoa/Phòng liên quan</label>
                 <select
                   value={movementForm.departmentId}
                   onChange={e => setMovementForm({ ...movementForm, departmentId: e.target.value })}
-                  className="w-full px-3 py-2 bg-white border border-tmmc-light/20 rounded-xl font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                  className="w-full px-3 py-2 bg-white border border-tmmc-light/20 rounded-none font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
                 >
                   <option value="">-- Chọn khoa phòng --</option>
                   {getTreeSortedDepartments(departments).map(opt => (
@@ -8524,7 +8524,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                       recipientName: foundUsr ? foundUsr.displayName : ''
                     });
                   }}
-                  className="w-full px-3 py-2 bg-white border border-tmmc-light/20 rounded-xl font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                  className="w-full px-3 py-2 bg-white border border-tmmc-light/20 rounded-none font-bold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
                 >
                   <option value="">
                     {movementForm.type === 'return' ? '-- Chọn người giao (tùy chọn) --' : '-- Chọn người nhận (tùy chọn) --'}
@@ -8543,7 +8543,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   type="text"
                   value={movementForm.recipientName}
                   onChange={e => setMovementForm({ ...movementForm, recipientName: e.target.value })}
-                  className="w-full px-3 py-2 bg-white border border-tmmc-light/20 rounded-xl font-semibold focus:outline-none"
+                  className="w-full px-3 py-2 bg-white border border-tmmc-light/20 rounded-none font-semibold focus:outline-none"
                   placeholder={movementForm.type === 'return' ? "Tên người giao..." : "Tên người nhận..."}
                 />
               </div>
@@ -8558,7 +8558,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 type="text"
                 value={movementForm.userName}
                 onChange={e => setMovementForm({ ...movementForm, userName: e.target.value })}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none font-semibold focus:outline-none focus:ring-2 focus:ring-tmmc-light/15"
                 placeholder="Tên kỹ sư / bác sĩ lập phiếu"
               />
             </div>
@@ -8572,9 +8572,9 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   placeholder="Dán link ảnh hoặc chọn file..."
                   value={movementForm.documentUrl}
                   onChange={e => setMovementForm({ ...movementForm, documentUrl: e.target.value })}
-                  className="flex-1 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl font-mono text-[10px] focus:outline-none"
+                  className="flex-1 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none font-mono text-[10px] focus:outline-none"
                 />
-                <label className="h-9 px-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl flex items-center justify-center gap-1 cursor-pointer font-black text-[10px] transition shrink-0 select-none border border-zinc-200">
+                <label className="h-9 px-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-none flex items-center justify-center gap-1 cursor-pointer font-black text-[10px] transition shrink-0 select-none border border-zinc-200">
                   <Upload className="w-3.5 h-3.5" /> CHỌN FILE
                   <input
                     type="file"
@@ -8596,7 +8596,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 </label>
               </div>
               {movementForm.documentUrl && (
-                <div className="mt-1 flex items-center justify-between p-2 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-xl">
+                <div className="mt-1 flex items-center justify-between p-2 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-none">
                   <span className="font-bold text-[9px] truncate max-w-[200px]">Đã đính kèm minh chứng ({movementForm.documentUrl.startsWith('data:') ? 'Dữ liệu ảnh' : 'Đường dẫn'})</span>
                   <button
                     type="button"
@@ -8617,7 +8617,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               <textarea
                 value={movementForm.notes}
                 onChange={e => setMovementForm({ ...movementForm, notes: e.target.value })}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-tmmc-light/15 h-16 resize-none"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none font-medium focus:outline-none focus:ring-2 focus:ring-tmmc-light/15 h-16 resize-none"
                 placeholder="Nhập ghi chú chung..."
               />
             </div>
@@ -8628,7 +8628,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               <textarea
                 value={movementForm.details}
                 onChange={e => setMovementForm({ ...movementForm, details: e.target.value })}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-tmmc-light/15 h-16 resize-none"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none font-medium focus:outline-none focus:ring-2 focus:ring-tmmc-light/15 h-16 resize-none"
                 placeholder="Chi tiết cấu hình, lý do chi tiết..."
               />
             </div>
@@ -8642,7 +8642,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 setIsMovementModalOpen(false);
                 setEditingMovement(null);
               }}
-              className="h-10 px-4 rounded-xl font-black text-[10px] uppercase border-zinc-200 text-zinc-600"
+              className="h-10 px-4 rounded-none font-black text-[10px] uppercase border-zinc-200 text-zinc-600"
             >
               HỦY BỎ
             </Button>
@@ -8668,11 +8668,11 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
       >
         {selectedMovement && (
           <div className="space-y-5">
-            <div className="p-4 bg-zinc-50 rounded-2xl border border-zinc-100 space-y-3">
+            <div className="p-4 bg-zinc-50 rounded-none border border-zinc-100 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[9px] font-black uppercase tracking-widest text-zinc-400">Chi tiết giao dịch</span>
                 <Badge className={cn(
-                  "text-[8px] py-0 font-extrabold px-2 uppercase rounded-lg border-none",
+                  "text-[8px] py-0 font-extrabold px-2 uppercase rounded-none border-none",
                   selectedMovement.type === 'import' ? 'bg-emerald-50 text-emerald-600' :
                   selectedMovement.type === 'handover' ? 'bg-tmmc-light/10 text-tmmc-light' :
                   selectedMovement.type === 'return' ? 'bg-amber-50 text-amber-600' : 'bg-rose-50 text-rose-600'
@@ -8725,7 +8725,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     </label>
                     <div className="space-y-1.5 max-h-[220px] overflow-y-auto pr-1">
                       {selectedVoucherMovements.map((m, i) => (
-                        <div key={m.id || i} className="p-2.5 bg-zinc-100/70 border border-zinc-200 rounded-xl flex items-start justify-between gap-3 text-xs">
+                        <div key={m.id || i} className="p-2.5 bg-zinc-100/70 border border-zinc-200 rounded-none flex items-start justify-between gap-3 text-xs">
                           <div className="min-w-0 flex-1">
                             <p className="font-bold text-zinc-900 uppercase truncate">{m.assetName}</p>
                             {m.serialNumber && (
@@ -8797,7 +8797,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             </div>
 
             {/* Print action card */}
-            <div className="border border-tmmc-light/20 bg-tmmc-light/5 p-4 rounded-2xl flex items-center justify-between gap-4">
+            <div className="border border-tmmc-light/20 bg-tmmc-light/5 p-4 rounded-none flex items-center justify-between gap-4">
               <div className="space-y-1">
                 <h5 className="text-[11px] font-black text-blue-950 uppercase tracking-wider">In biên bản giao nhận</h5>
                 <p className="text-[10px] text-tmmc-light font-semibold leading-relaxed">Khổ giấy A4, chia 2 liên (Bên giao và Bên nhận). Sẵn sàng ký nhận và lưu kho giấy tờ biên bản.</p>
@@ -8815,7 +8815,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               <span className="text-[9px] font-black uppercase tracking-widest text-zinc-400 block">Minh chứng đính kèm (Ảnh chứng từ/Hóa đơn/Phiếu thu)</span>
               
               {selectedMovement.documentUrl ? (
-                <div className="relative rounded-2xl overflow-hidden border border-zinc-200">
+                <div className="relative rounded-none overflow-hidden border border-zinc-200">
                   {selectedMovement.documentUrl.startsWith('data:image/') || selectedMovement.documentUrl.startsWith('http') ? (
                     <img 
                       src={selectedMovement.documentUrl} 
@@ -8838,14 +8838,14 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                         link.download = `chung-tu-${selectedMovement.assetName}.png`;
                         link.click();
                       }}
-                      className="bg-white/85 backdrop-blur hover:bg-white text-zinc-700 p-2 rounded-xl transition shadow-sm border border-zinc-200"
+                      className="bg-white/85 backdrop-blur hover:bg-white text-zinc-700 p-2 rounded-none transition shadow-sm border border-zinc-200"
                       title="Tải xuống tài liệu"
                     >
                       <Download className="w-4 h-4" />
                     </button>
                     <button 
                       onClick={handleDeleteDocument}
-                      className="bg-rose-600/85 backdrop-blur hover:bg-rose-700 text-white p-2 rounded-xl transition shadow-sm border border-rose-500"
+                      className="bg-rose-600/85 backdrop-blur hover:bg-rose-700 text-white p-2 rounded-none transition shadow-sm border border-rose-500"
                       title="Xóa minh chứng"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -8855,7 +8855,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               ) : (
                 <div 
                   className={cn(
-                    "border-2 border-dashed rounded-2xl p-6 text-center transition-all cursor-pointer relative",
+                    "border-2 border-dashed rounded-none p-6 text-center transition-all cursor-pointer relative",
                     isDragging ? "border-tmmc-light bg-tmmc-light/5 scale-[1.01]" : "border-zinc-200 bg-zinc-50/50 hover:bg-zinc-50"
                   )}
                   onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
@@ -8871,7 +8871,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                     accept="image/*,application/pdf"
                   />
                   <div className="space-y-2">
-                    <div className="w-12 h-12 bg-white rounded-xl border border-zinc-100 shadow-sm flex items-center justify-center mx-auto text-zinc-400">
+                    <div className="w-12 h-12 bg-white rounded-none border border-zinc-100 shadow-sm flex items-center justify-center mx-auto text-zinc-400">
                       <Upload className="w-6 h-6" />
                     </div>
                     <div className="space-y-0.5">
@@ -8889,7 +8889,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                   setIsMovementDetailOpen(false);
                   setSelectedMovement(null);
                 }}
-                className="bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-[10px] uppercase tracking-wider h-10 px-5 rounded-xl border-none"
+                className="bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-[10px] uppercase tracking-wider h-10 px-5 rounded-none border-none"
               >
                 Hoàn tất giao dịch
               </Button>
@@ -8918,7 +8918,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
         maxWidth="max-w-2xl"
       >
         <div className="space-y-6">
-          <div className="flex gap-4 p-4 bg-amber-50 border border-amber-200 rounded-2xl">
+          <div className="flex gap-4 p-4 bg-amber-50 border border-amber-200 rounded-none">
             <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
               <h5 className="text-[10px] font-black text-amber-950 uppercase tracking-wide">Lưu ý trước khi thực hiện</h5>
@@ -8932,13 +8932,13 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             <label className="text-[10px] font-black text-zinc-400 uppercase tracking-wider block">
               Danh sách {syncAllMode ? filteredFlatAuditedAssets.length : selectedSummaryAssets.length} thiết bị đồng bộ
             </label>
-            <div className="max-h-60 overflow-y-auto border border-zinc-100 rounded-xl divide-y divide-zinc-50 bg-zinc-50 p-2">
+            <div className="max-h-60 overflow-y-auto border border-zinc-100 rounded-none divide-y divide-zinc-50 bg-zinc-50 p-2">
               {(syncAllMode ? filteredFlatAuditedAssets : selectedSummaryAssets.map(key => flatAuditedAssets.find(i => i.syncKey === key))).map((item, mapIdx) => {
                 if (!item) return null;
                 const isNew = !item.systemAsset;
                 const key = item?.syncKey || `sync-${mapIdx}`;
                 return (
-                  <div key={key} className="p-3 text-xs flex justify-between items-center gap-4 bg-white rounded-lg shadow-sm mb-1.5 last:mb-0">
+                  <div key={key} className="p-3 text-xs flex justify-between items-center gap-4 bg-white rounded-none shadow-sm mb-1.5 last:mb-0">
                     <div className="min-w-0 text-left">
                       <span className="font-extrabold text-zinc-900 block truncate">{item.assetName}</span>
                       <span className="text-[10px] text-zinc-400 block mt-0.5 font-mono">S/N thực tế: {item.serialActual || 'N/A'}</span>
@@ -8963,7 +8963,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             <Button 
               variant="outline" 
               onClick={() => setIsSyncModalOpen(false)}
-              className="px-5 py-2 text-xs font-black rounded-xl"
+              className="px-5 py-2 text-xs font-black rounded-none"
               disabled={isSyncing}
             >
               HỦY BỎ
@@ -9017,12 +9017,12 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 placeholder="Tìm tên thiết bị..."
                 value={localDetailSearchTerm}
                 onChange={(e) => setLocalDetailSearchTerm(e.target.value)}
-                className="pl-9 pr-4 py-2 text-xs bg-zinc-50 border-zinc-250 focus:bg-white rounded-xl font-bold w-full"
+                className="pl-9 pr-4 py-2 text-xs bg-zinc-50 border-zinc-250 focus:bg-white rounded-none font-bold w-full"
               />
             </div>
           </div>
 
-          <div className="overflow-x-auto border border-zinc-150 rounded-xl max-h-[500px] overflow-y-auto">
+          <div className="overflow-x-auto border border-zinc-150 rounded-none max-h-[500px] overflow-y-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead className="bg-zinc-50 sticky top-0 border-b border-zinc-150 z-10">
                 <tr className="text-[10px] font-black text-zinc-400 uppercase tracking-wider">
@@ -9065,7 +9065,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                 setSelectedReportDetail(null);
                 setDetailSearchTerm('');
               }}
-              className="px-6 py-2 text-xs font-black rounded-xl"
+              className="px-6 py-2 text-xs font-black rounded-none"
             >
               ĐÓNG
             </Button>
@@ -9081,7 +9081,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
         maxWidth="max-w-5xl"
       >
         <div className="space-y-6">
-          <div className="bg-amber-50 p-4 rounded-2xl border border-amber-200/80 text-amber-950 space-y-2">
+          <div className="bg-amber-50 p-4 rounded-none border border-amber-200/80 text-amber-950 space-y-2">
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
               <p className="text-xs font-black uppercase tracking-wider">Phát hiện và Xử lý tài sản trùng do đồng bộ kiểm kê</p>
@@ -9090,11 +9090,11 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
               Các mã trùng này thường do <b>đồng bộ dữ liệu kiểm kê phát hiện thừa</b> tạo ra bản ghi mới chồng lấn lên bản ghi hệ thống sẵn có. Bạn có thể dễ dàng phân biệt bằng các nhãn nguồn gốc bên dưới:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-1.5 text-[10px] font-bold text-amber-850">
-              <div className="flex items-start gap-1.5 bg-white/60 p-2 rounded-xl border border-amber-100">
+              <div className="flex items-start gap-1.5 bg-white/60 p-2 rounded-none border border-amber-100">
                 <span className="bg-tmmc-light/10 text-indigo-750 text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-indigo-150 shrink-0">ĐỒNG BỘ KIỂM KÊ</span>
                 <span>Là tài sản sinh ra hoặc cập nhật trong quá trình đồng bộ đối chiếu kiểm kê.</span>
               </div>
-              <div className="flex items-start gap-1.5 bg-white/60 p-2 rounded-xl border border-amber-100">
+              <div className="flex items-start gap-1.5 bg-white/60 p-2 rounded-none border border-amber-100">
                 <span className="bg-zinc-100 text-zinc-650 text-[8px] font-black uppercase px-1.5 py-0.5 rounded border border-zinc-250 shrink-0">HỆ THỐNG GỐC</span>
                 <span>Là tài sản nhập kho gốc ban đầu hoặc nhập mới thủ công trong kỳ hoạt động.</span>
               </div>
@@ -9108,10 +9108,10 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
             {Object.keys(duplicateSNGroups.groups).map((sn, groupIdx) => {
               const groupAssets = duplicateSNGroups.groups[sn];
               return (
-                <div key={sn} className="border border-zinc-200 rounded-2xl bg-zinc-50 overflow-hidden shadow-sm">
+                <div key={sn} className="border border-zinc-200 rounded-none bg-zinc-50 overflow-hidden shadow-sm">
                   <div className="bg-zinc-100 px-4 py-3 border-b border-zinc-200 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="bg-amber-100 text-amber-800 text-[9px] font-black uppercase px-2 py-0.5 rounded-md">
+                      <span className="bg-amber-100 text-amber-800 text-[9px] font-black uppercase px-2 py-0.5 rounded-none">
                         TRÙNG LẶP {groupIdx + 1}
                       </span>
                       <span className="text-xs font-black text-zinc-800 font-mono">
@@ -9223,7 +9223,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                                   setSavingAssetId(null);
                                 }
                               }}
-                              className="bg-zinc-950 hover:bg-zinc-850 text-white text-[10px] font-black h-9 px-3 rounded-xl disabled:opacity-40"
+                              className="bg-zinc-950 hover:bg-zinc-850 text-white text-[10px] font-black h-9 px-3 rounded-none disabled:opacity-40"
                             >
                               {isSaving ? "ĐANG LƯU..." : "LƯU"}
                             </Button>
@@ -9231,7 +9231,7 @@ export const AssetManagement: React.FC<AssetManagementProps> = ({ users, departm
                             <Button
                               variant="ghost"
                               onClick={() => setDupAssetToDelete(asset)}
-                              className="text-rose-600 hover:bg-rose-50 hover:text-rose-700 h-9 w-9 p-0 flex items-center justify-center rounded-xl border border-rose-100 shrink-0"
+                              className="text-rose-600 hover:bg-rose-50 hover:text-rose-700 h-9 w-9 p-0 flex items-center justify-center rounded-none border border-rose-100 shrink-0"
                               title="Xóa tài sản trùng lặp dư thừa"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -9304,11 +9304,11 @@ const StatSummary = ({ label, value, icon, color, onClick }: { label: string, va
 
   return (
     <div 
-      className={`bg-white border border-zinc-200/80 rounded-2xl p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-200 hover:border-zinc-400 select-none ${onClick ? 'cursor-pointer hover:shadow-md' : ''}`}
+      className={`bg-white border border-zinc-200/80 rounded-none p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-200 hover:border-zinc-400 select-none ${onClick ? 'cursor-pointer hover:shadow-md' : ''}`}
       onClick={onClick}
     >
       <div className="flex items-center gap-3">
-        <div className={cn("w-9 h-9 rounded-xl flex items-center justify-center border shadow-[0_1px_3px_rgba(0,0,0,0.015)] transition-transform shrink-0", colorMap[color])}>
+        <div className={cn("w-9 h-9 rounded-none flex items-center justify-center border shadow-[0_1px_3px_rgba(0,0,0,0.015)] transition-transform shrink-0", colorMap[color])}>
           {React.cloneElement(icon as React.ReactElement, { className: 'w-4 h-4 shrink-0' })}
         </div>
         <div className="flex flex-col min-w-0">
@@ -9327,9 +9327,9 @@ interface CategoryListItemProps {
 }
 
 const CategoryListItem: React.FC<CategoryListItemProps> = ({ category, onEdit, onDelete }) => (
-  <div className="flex items-center justify-between p-3 bg-white rounded-xl border border-zinc-100 group">
+  <div className="flex items-center justify-between p-3 bg-white rounded-none border border-zinc-100 group">
     <div className="flex items-center gap-3">
-      <div className="w-8 h-8 rounded-lg bg-zinc-50 flex items-center justify-center text-zinc-400">
+      <div className="w-8 h-8 rounded-none bg-zinc-50 flex items-center justify-center text-zinc-400">
         <Tag className="w-4 h-4" />
       </div>
       <div>

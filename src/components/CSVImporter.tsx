@@ -1179,13 +1179,13 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
               <button 
                 onClick={() => setImportType('departments')} 
-                className={`p-6 rounded-3xl border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
+                className={`p-6 rounded-none border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
                   importType === 'departments' 
                     ? 'border-tmmc-light bg-tmmc-light/10/10 shadow-lg shadow-blue-500/5' 
                     : 'border-zinc-100 hover:border-zinc-200 bg-white'
                 }`}
               >
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${importType === 'departments' ? 'bg-tmmc-dark text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
+                <div className={`w-12 h-12 rounded-none flex items-center justify-center ${importType === 'departments' ? 'bg-tmmc-dark text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
                   <Layers className="w-6 h-6" />
                 </div>
                 <div>
@@ -1196,13 +1196,13 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
 
               <button 
                 onClick={() => setImportType('assets')} 
-                className={`p-6 rounded-3xl border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
+                className={`p-6 rounded-none border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
                   importType === 'assets' 
                     ? 'border-emerald-500 bg-emerald-50/10 shadow-lg shadow-emerald-500/5' 
                     : 'border-zinc-100 hover:border-zinc-200 bg-white'
                 }`}
               >
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${importType === 'assets' ? 'bg-emerald-500 text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
+                <div className={`w-12 h-12 rounded-none flex items-center justify-center ${importType === 'assets' ? 'bg-emerald-500 text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
                   <Monitor className="w-6 h-6" />
                 </div>
                 <div>
@@ -1213,13 +1213,13 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
 
               <button 
                 onClick={() => setImportType('tasks')} 
-                className={`p-6 rounded-3xl border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
+                className={`p-6 rounded-none border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
                   importType === 'tasks' 
                     ? 'border-purple-500 bg-purple-50/10 shadow-lg shadow-purple-500/5' 
                     : 'border-zinc-100 hover:border-zinc-200 bg-white'
                 }`}
               >
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${importType === 'tasks' ? 'bg-purple-500 text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
+                <div className={`w-12 h-12 rounded-none flex items-center justify-center ${importType === 'tasks' ? 'bg-purple-500 text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
                   <CheckSquare className="w-6 h-6" />
                 </div>
                 <div>
@@ -1230,13 +1230,13 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
 
               <button 
                 onClick={() => setImportType('purchasingProposals')} 
-                className={`p-6 rounded-3xl border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
+                className={`p-6 rounded-none border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
                   importType === 'purchasingProposals' 
                     ? 'border-tmmc-light bg-tmmc-light/10/10 shadow-lg shadow-indigo-500/5' 
                     : 'border-zinc-100 hover:border-zinc-200 bg-white'
                 }`}
               >
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${importType === 'purchasingProposals' ? 'bg-tmmc-dark text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
+                <div className={`w-12 h-12 rounded-none flex items-center justify-center ${importType === 'purchasingProposals' ? 'bg-tmmc-dark text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
                   <ShoppingCart className="w-6 h-6" />
                 </div>
                 <div>
@@ -1247,13 +1247,13 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
 
               <button 
                 onClick={() => setImportType('purchasingSuppliers')} 
-                className={`p-6 rounded-3xl border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
+                className={`p-6 rounded-none border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
                   importType === 'purchasingSuppliers' 
                     ? 'border-rose-500 bg-rose-50/10 shadow-lg shadow-rose-500/5' 
                     : 'border-zinc-100 hover:border-zinc-200 bg-white'
                 }`}
               >
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${importType === 'purchasingSuppliers' ? 'bg-rose-500 text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
+                <div className={`w-12 h-12 rounded-none flex items-center justify-center ${importType === 'purchasingSuppliers' ? 'bg-rose-500 text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
                   <Users className="w-6 h-6" />
                 </div>
                 <div>
@@ -1264,13 +1264,13 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
 
               <button 
                 onClick={() => setImportType('purchasingPOs')} 
-                className={`p-6 rounded-3xl border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
+                className={`p-6 rounded-none border-2 text-left transition-all flex flex-col gap-3 group relative overflow-hidden ${
                   importType === 'purchasingPOs' 
                     ? 'border-emerald-500 bg-emerald-50/10 shadow-lg shadow-emerald-500/5' 
                     : 'border-zinc-100 hover:border-zinc-200 bg-white'
                 }`}
               >
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${importType === 'purchasingPOs' ? 'bg-emerald-500 text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
+                <div className={`w-12 h-12 rounded-none flex items-center justify-center ${importType === 'purchasingPOs' ? 'bg-emerald-500 text-white' : 'bg-zinc-50 text-zinc-600 group-hover:bg-zinc-100'}`}>
                   <FileSpreadsheet className="w-6 h-6" />
                 </div>
                 <div>
@@ -1281,7 +1281,7 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
             </div>
 
             {/* Encoding Selector */}
-            <div className="bg-zinc-50/50 border border-zinc-100 p-6 rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-zinc-50/50 border border-zinc-100 p-6 rounded-none flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
                 <h5 className="text-sm font-black text-zinc-900 leading-none flex items-center gap-1.5 flex-wrap">
                   Bộ mã hóa Tiếng Việt (File Encoding) <span className="text-[10px] text-zinc-400 font-bold bg-zinc-100 px-1.5 py-0.5 rounded uppercase font-sans">Chỉ dùng cho .CSV/.TXT</span>
@@ -1298,7 +1298,7 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
                     setFileEncoding(e.target.value);
                     showToast(`Đã chọn bộ mã hóa tệp: ${e.target.value.toUpperCase()}`, 'success');
                   }}
-                  className="w-full h-11 px-4 rounded-xl border border-zinc-200 bg-white text-xs font-black uppercase tracking-wider text-zinc-700 focus:outline-none focus:border-tmmc-light shadow-sm cursor-pointer"
+                  className="w-full h-11 px-4 rounded-none border border-zinc-200 bg-white text-xs font-black uppercase tracking-wider text-zinc-700 focus:outline-none focus:border-tmmc-light shadow-sm cursor-pointer"
                 >
                   <option value="utf-8">UTF-8 (Mặc định chuẩn Unicode)</option>
                   <option value="windows-1258">Windows-1258 (Tiếng Việt từ Microsoft Excel)</option>
@@ -1313,9 +1313,9 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
               onDragOver={handleDragOver}
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-zinc-200 hover:border-tmmc-light/40/80 rounded-3xl p-12 text-center bg-zinc-50/40 hover:bg-zinc-50/10 transition-all cursor-pointer group flex flex-col items-center justify-center min-h-[220px]"
+              className="border-2 border-dashed border-zinc-200 hover:border-tmmc-light/40/80 rounded-none p-12 text-center bg-zinc-50/40 hover:bg-zinc-50/10 transition-all cursor-pointer group flex flex-col items-center justify-center min-h-[220px]"
             >
-              <div className="w-16 h-16 rounded-2xl bg-white border border-zinc-100 flex items-center justify-center text-zinc-400 group-hover:text-tmmc-light group-hover:border-tmmc-light/20 group-hover:scale-105 transition-all shadow-sm mb-4">
+              <div className="w-16 h-16 rounded-none bg-white border border-zinc-100 flex items-center justify-center text-zinc-400 group-hover:text-tmmc-light group-hover:border-tmmc-light/20 group-hover:scale-105 transition-all shadow-sm mb-4">
                 <Upload className="w-8 h-8" />
               </div>
               <p className="text-sm font-black text-zinc-800 mb-1">Nhấp đúp chuột hoặc Kéo thả tệp EXCEL / CSV / TXT vào đây</p>
@@ -1335,9 +1335,9 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
         {/* STEP 2: Configure column mappings */}
         {step === 2 && (
           <div className="space-y-8 animate-in fade-in duration-300">
-            <div className="flex items-center justify-between bg-zinc-50 p-6 rounded-3xl border border-zinc-100">
+            <div className="flex items-center justify-between bg-zinc-50 p-6 rounded-none border border-zinc-100">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-emerald-500 font-bold border border-zinc-100">
+                <div className="w-12 h-12 bg-white rounded-none flex items-center justify-center text-emerald-500 font-bold border border-zinc-100">
                   <FileSpreadsheet className="w-6 h-6" />
                 </div>
                 <div>
@@ -1356,11 +1356,11 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
                 <h4 className="text-xs font-black text-zinc-400 uppercase tracking-widest">Xem trước bảng dữ liệu nguồn mẫu (3 dòng đầu)</h4>
                 
                 {file?.name.toLowerCase().endsWith('.xlsx') || file?.name.toLowerCase().endsWith('.xls') ? (
-                  <span className="text-[10px] text-emerald-600 font-black bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-xl uppercase tracking-wider">
+                  <span className="text-[10px] text-emerald-600 font-black bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-none uppercase tracking-wider">
                     Chuẩn tài liệu Excel (Tự động tải phông Việt)
                   </span>
                 ) : (
-                  <div className="flex items-center gap-2 bg-zinc-50 px-3 py-1.5 rounded-xl border border-zinc-100 self-start sm:self-auto">
+                  <div className="flex items-center gap-2 bg-zinc-50 px-3 py-1.5 rounded-none border border-zinc-100 self-start sm:self-auto">
                     <span className="text-[10px] font-black text-zinc-500 uppercase tracking-wider">Đổi bộ mã hóa:</span>
                     <select
                       id="preview-encoding-select"
@@ -1373,7 +1373,7 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
                           showToast(`Đã chuyển đổi phông chữ sang mã hóa ${newEnc.toUpperCase()}!`, 'success');
                         }
                       }}
-                      className="h-7 px-2 py-0 rounded-lg border border-zinc-200 bg-white text-[10px] font-black uppercase tracking-wider text-zinc-700 focus:outline-none focus:border-tmmc-light shadow-sm cursor-pointer"
+                      className="h-7 px-2 py-0 rounded-none border border-zinc-200 bg-white text-[10px] font-black uppercase tracking-wider text-zinc-700 focus:outline-none focus:border-tmmc-light shadow-sm cursor-pointer"
                     >
                       <option value="utf-8">UTF-8 (Unicode chuẩn)</option>
                       <option value="windows-1258">Windows-1258 (Excel tiếng Việt)</option>
@@ -1382,7 +1382,7 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
                   </div>
                 )}
               </div>
-              <div className="overflow-x-auto rounded-2xl border border-zinc-100 max-h-56">
+              <div className="overflow-x-auto rounded-none border border-zinc-100 max-h-56">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead className="bg-zinc-50 border-b border-zinc-100">
                     <tr>
@@ -1405,7 +1405,7 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
             </div>
 
             {/* Mappings Matrix */}
-            <div className="bg-white border border-zinc-100 rounded-3xl p-6 md:p-8 space-y-6">
+            <div className="bg-white border border-zinc-100 rounded-none p-6 md:p-8 space-y-6">
               <div>
                 <h4 className="text-lg font-black text-zinc-900 tracking-tight leading-none mb-1">Cấu hình ánh xạ các dòng cột dữ liệu</h4>
                 <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest mt-1">Kết nối cột có sẵn trong file với biến số tương ứng của phần mềm</p>
@@ -1415,7 +1415,7 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
                 {fieldDefinitions[importType].map((f) => {
                   const currentValue = mappings[f.key] !== undefined ? String(mappings[f.key]) : '-1';
                   return (
-                    <div key={f.key} className="flex flex-col gap-2 p-4 bg-zinc-50/40 border border-zinc-50 rounded-2xl">
+                    <div key={f.key} className="flex flex-col gap-2 p-4 bg-zinc-50/40 border border-zinc-50 rounded-none">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-black text-zinc-800 flex items-center gap-1.5 leading-none">
                           {f.label}
@@ -1439,7 +1439,7 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
                           const val = parseInt(e.target.value, 10);
                           setMappings(prev => ({ ...prev, [f.key]: val }));
                         }}
-                        className="w-full text-xs font-bold bg-white border border-zinc-250 py-2.5 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-tmmc-light/20 focus:border-tmmc-light tracking-tight text-zinc-800 transition-all cursor-pointer shadow-sm"
+                        className="w-full text-xs font-bold bg-white border border-zinc-250 py-2.5 px-4 rounded-none focus:outline-none focus:ring-2 focus:ring-tmmc-light/20 focus:border-tmmc-light tracking-tight text-zinc-800 transition-all cursor-pointer shadow-sm"
                       >
                         <option value="-1">-- Không ánh xạ / Bỏ chọn cột --</option>
                         {csvHeaders.map((header, idx) => (
@@ -1468,7 +1468,7 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
         {/* STEP 3: Progress & logs console */}
         {step === 3 && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="bg-zinc-950 text-emerald-400 font-mono text-xs rounded-3xl p-6 md:p-8 shadow-2xl space-y-4 max-h-[420px] overflow-y-auto">
+            <div className="bg-zinc-950 text-emerald-400 font-mono text-xs rounded-none p-6 md:p-8 shadow-2xl space-y-4 max-h-[420px] overflow-y-auto">
               {/* Progress and status */}
               <div className="flex items-center justify-between border-b border-zinc-900 pb-4">
                 <div className="flex items-center gap-3">
@@ -1488,7 +1488,7 @@ export const CSVImporter: React.FC<CSVImporterProps> = ({ currentUser, onImportC
                 </Badge>
               </div>
 
-              <div className="font-bold text-zinc-200 select-all p-2 bg-zinc-900/50 rounded-xl">
+              <div className="font-bold text-zinc-200 select-all p-2 bg-zinc-900/50 rounded-none">
                 Cập nhật: {importProgress}
               </div>
 

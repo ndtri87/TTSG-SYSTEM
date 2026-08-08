@@ -621,7 +621,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-4">
       {/* 🚀 TOP NAVIGATION TABS (EspoCRM Style) */}
-      <div className="flex flex-wrap items-center justify-between bg-white border border-zinc-200 rounded-lg p-2 gap-3 shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between bg-white border border-zinc-200 rounded-none p-2 gap-3 shadow-2xs">
         <div className="flex items-center gap-1.5 pl-1">
           <Activity className="w-5 h-5 text-amber-600 animate-pulse" />
           <span className="font-extrabold text-sm text-zinc-800">Dashboard</span>
@@ -706,7 +706,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* LEFT COLUMN */}
           <div className="space-y-4">
             {/* Luồng (Activity Feed) */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <Activity className="w-4 h-4 text-zinc-700" />
@@ -770,7 +770,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
  
             {/* My Activities (Nhiệm vụ của tôi) */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <CheckSquare className="w-4 h-4 text-zinc-700" />
@@ -805,7 +805,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* RIGHT COLUMN */}
           <div className="space-y-4">
             {/* Calendar Week Grid */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <CalendarIcon className="w-4 h-4 text-zinc-700" />
@@ -881,7 +881,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
  
             {/* My Cases (Danh sách phản ánh của tôi) */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <Briefcase className="w-4 h-4 text-zinc-700" />
@@ -925,7 +925,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* LEFT COLUMN */}
           <div className="space-y-4">
             {/* Revenue by month Bar Chart */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 flex flex-col justify-between min-h-[320px]">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 flex flex-col justify-between min-h-[320px]">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2 mb-3">
                 <div className="flex items-center gap-1.5">
                   <TrendingUp className="w-4 h-4 text-emerald-600" />
@@ -947,7 +947,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* My Opportunities list */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <DollarSign className="w-4 h-4 text-emerald-600" />
@@ -983,7 +983,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* RIGHT COLUMN */}
           <div className="space-y-4">
             {/* Opportunities by Lead Source Pie Chart */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 flex flex-col justify-between min-h-[320px]">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 flex flex-col justify-between min-h-[320px]">
               <div className="border-b border-zinc-200 pb-2 mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <PieIcon className="w-4 h-4 text-zinc-700" />
@@ -1028,7 +1028,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* My Leads list */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <UserCheck className="w-4 h-4 text-zinc-700" />
@@ -1068,7 +1068,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {activeTab === 'analytics' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Opportunities by User Bar Chart */}
-          <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
+          <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
             <div className="border-b border-zinc-200 pb-2 mb-3">
               <h3 className="text-xs font-extrabold uppercase tracking-wide text-zinc-900">Cơ hội theo nhân viên</h3>
             </div>
@@ -1087,7 +1087,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Sales Pipeline Funnel Design */}
-          <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 min-h-[300px] flex flex-col justify-between">
+          <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 min-h-[300px] flex flex-col justify-between">
             <div className="border-b border-zinc-200 pb-2 mb-3">
               <h3 className="text-xs font-extrabold uppercase tracking-wide text-zinc-900">Phễu kinh doanh</h3>
             </div>
@@ -1095,27 +1095,27 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {/* Custom high fidelity trapezoid pipeline funnel to perfectly look like EspoCRM screenshot */}
             <div className="flex-1 flex flex-col justify-center items-center space-y-1.5 py-4 max-w-sm mx-auto w-full">
               {/* Funnel Stage 1 */}
-              <div className="w-full h-8 bg-[#6292d6] text-white flex items-center justify-between px-3 text-[10px] font-black rounded-sm shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 93% 100%, 7% 100%)' }}>
+              <div className="w-full h-8 bg-[#6292d6] text-white flex items-center justify-between px-3 text-[10px] font-black rounded-none shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 93% 100%, 7% 100%)' }}>
                 <span className="pl-6 font-bold uppercase">Khảo sát</span>
                 <span className="pr-6 font-mono font-black">22%</span>
               </div>
               {/* Funnel Stage 2 */}
-              <div className="w-[86%] h-8 bg-[#325e8a] text-white flex items-center justify-between px-3 text-[10px] font-black rounded-sm shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)' }}>
+              <div className="w-[86%] h-8 bg-[#325e8a] text-white flex items-center justify-between px-3 text-[10px] font-black rounded-none shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%)' }}>
                 <span className="pl-5 font-bold uppercase">Trình độ chuyên môn</span>
                 <span className="pr-5 font-mono font-black">20%</span>
               </div>
               {/* Funnel Stage 3 */}
-              <div className="w-[72%] h-8 bg-[#f3c159] text-zinc-900 flex items-center justify-between px-3 text-[10px] font-black rounded-sm shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 91% 100%, 9% 100%)' }}>
+              <div className="w-[72%] h-8 bg-[#f3c159] text-zinc-900 flex items-center justify-between px-3 text-[10px] font-black rounded-none shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 91% 100%, 9% 100%)' }}>
                 <span className="pl-4 font-black uppercase">Giá đưa ra</span>
                 <span className="pr-4 font-mono font-black">16%</span>
               </div>
               {/* Funnel Stage 4 */}
-              <div className="w-[58%] h-8 bg-[#d87575] text-white flex items-center justify-between px-3 text-[10px] font-black rounded-sm shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 90% 100%, 10% 100%)' }}>
+              <div className="w-[58%] h-8 bg-[#d87575] text-white flex items-center justify-between px-3 text-[10px] font-black rounded-none shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 90% 100%, 10% 100%)' }}>
                 <span className="pl-3 font-bold uppercase">Đàm phán</span>
                 <span className="pr-3 font-mono font-black">32%</span>
               </div>
               {/* Funnel Stage 5 */}
-              <div className="w-[44%] h-8 bg-[#70b166] text-white flex items-center justify-between px-3 text-[10px] font-black rounded-sm shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' }}>
+              <div className="w-[44%] h-8 bg-[#70b166] text-white flex items-center justify-between px-3 text-[10px] font-black rounded-none shadow-3xs" style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' }}>
                 <span className="pl-2 font-bold uppercase">Chốt đơn</span>
                 <span className="pr-2 font-mono font-black">6%</span>
               </div>
@@ -1132,7 +1132,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Opportunities by Stage Horizontal Bar Chart */}
-          <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
+          <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
             <div className="border-b border-zinc-200 pb-2 mb-3">
               <h3 className="text-xs font-extrabold uppercase tracking-wide text-zinc-900">Cơ hội theo giai đoạn</h3>
             </div>
@@ -1154,7 +1154,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Opportunities by Lead Source Pie (Analytics page duplicates) */}
-          <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
+          <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
             <div className="border-b border-zinc-200 pb-2 mb-3">
               <h3 className="text-xs font-extrabold uppercase tracking-wide text-zinc-900">Cơ hội theo nguồn khách hàng</h3>
             </div>
@@ -1199,19 +1199,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="space-y-4">
           {/* TOP METRIC BLOCKS */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="bg-white border border-zinc-200 rounded-lg p-4 shadow-2xs text-center space-y-1">
+            <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-2xs text-center space-y-1">
               <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">Số cuộc gọi hôm nay</span>
               <span className="text-4xl font-black text-[#588ab4] font-mono block">4</span>
             </div>
-            <div className="bg-white border border-zinc-200 rounded-lg p-4 shadow-2xs text-center space-y-1">
+            <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-2xs text-center space-y-1">
               <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">Email gửi trong 7 ngày</span>
               <span className="text-4xl font-black text-[#588ab4] font-mono block">8</span>
             </div>
-            <div className="bg-white border border-zinc-200 rounded-lg p-4 shadow-2xs text-center space-y-1">
+            <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-2xs text-center space-y-1">
               <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">Nhiệm vụ đã hoàn thành</span>
               <span className="text-4xl font-black text-emerald-600 font-mono block">12</span>
             </div>
-            <div className="bg-white border border-zinc-200 rounded-lg p-4 shadow-2xs text-center space-y-1">
+            <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-2xs text-center space-y-1">
               <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">Cơ hội đang hoạt động</span>
               <span className="text-4xl font-black text-amber-500 font-mono block">$72.9k</span>
             </div>
@@ -1219,7 +1219,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Leads converted */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
               <div className="border-b border-zinc-200 pb-2 mb-3">
                 <h3 className="text-xs font-extrabold uppercase tracking-wide text-zinc-900">Chỉ dẫn đã chuyển đổi</h3>
               </div>
@@ -1236,7 +1236,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* Revenue by month and user Multi-Line Chart */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 min-h-[300px]">
               <div className="border-b border-zinc-200 pb-2 mb-3">
                 <h3 className="text-xs font-extrabold uppercase tracking-wide text-zinc-900">Doanh thu theo tháng và nhân viên</h3>
               </div>
@@ -1258,7 +1258,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* My Opportunities List */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <h3 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wide border-b pb-2">Cơ hội của tôi</h3>
               <div className="space-y-2 max-h-[250px] overflow-y-auto custom-scrollbar">
                 {opportunitiesList.map((opp) => (
@@ -1274,7 +1274,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* My Leads with full email and phone fields */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <h3 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wide border-b pb-2">Chỉ dẫn của tôi</h3>
               <div className="space-y-2 max-h-[250px] overflow-y-auto custom-scrollbar text-xs">
                 {leadsList.slice(0, 3).map((ld) => (
@@ -1300,7 +1300,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* LEFT COLUMN */}
           <div className="space-y-4">
             {/* My Calls list */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <Phone className="w-4 h-4 text-rose-500" />
@@ -1333,7 +1333,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* Luồng Activity (Duplicated standard stream for call center) */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <h3 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wide border-b pb-2">Luồng</h3>
               <div className="space-y-2.5 max-h-[300px] overflow-y-auto custom-scrollbar">
                 {activityStream.map((act) => (
@@ -1354,13 +1354,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* RIGHT COLUMN */}
           <div className="space-y-4">
             {/* Top Call center Metrics */}
-            <div className="bg-white border border-zinc-200 rounded-lg p-4 shadow-2xs text-center space-y-1 min-h-[110px] flex flex-col justify-center">
+            <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-2xs text-center space-y-1 min-h-[110px] flex flex-col justify-center">
               <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">Số cuộc gọi hôm nay</span>
               <span className="text-4xl font-black text-[#588ab4] font-mono block">4</span>
             </div>
 
             {/* Calls by status Horizontal Bar Chart */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 min-h-[220px]">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 min-h-[220px]">
               <div className="border-b border-zinc-200 pb-2 mb-3">
                 <h3 className="text-xs font-extrabold uppercase tracking-wide text-zinc-900">Cuộc gọi theo trạng thái</h3>
               </div>
@@ -1377,7 +1377,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* Calls by month Line Chart */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 min-h-[220px]">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 min-h-[220px]">
               <div className="border-b border-zinc-200 pb-2 mb-3">
                 <h3 className="text-xs font-extrabold uppercase tracking-wide text-zinc-900">Cuộc gọi theo tháng</h3>
               </div>
@@ -1394,7 +1394,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* Calls by account and user stacked bar chart */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 min-h-[260px]">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 min-h-[260px]">
               <div className="border-b border-zinc-200 pb-2 mb-3">
                 <h3 className="text-xs font-extrabold uppercase tracking-wide text-zinc-900">Cuộc gọi theo tài khoản và nhân viên</h3>
               </div>
@@ -1423,7 +1423,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* LEFT COLUMN */}
           <div className="space-y-4">
             {/* Projects list */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <FolderOpen className="w-4 h-4 text-zinc-700" />
@@ -1447,7 +1447,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* My Triage Tasks */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <HelpCircle className="w-4 h-4 text-zinc-700" />
@@ -1474,7 +1474,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* RIGHT COLUMN */}
           <div className="space-y-4">
             {/* My Work Tasks */}
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs p-4 space-y-3">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                 <div className="flex items-center gap-1.5">
                   <CheckSquare className="w-4 h-4 text-zinc-700" />
@@ -1505,7 +1505,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* 🔍 CALENDAR EVENT DETAIL MODAL */}
       {selectedCalEvent && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-lg max-w-md w-full p-5 shadow-2xl space-y-4 border border-zinc-200 text-xs">
+          <div className="bg-white rounded-none max-w-md w-full p-5 shadow-2xl space-y-4 border border-zinc-200 text-xs">
             <div className="flex items-center justify-between border-b pb-2">
               <div className="flex items-center gap-2">
                 <span className={cn("px-2 py-0.5 rounded text-[10px] font-bold text-white", getEventBadgeClass(selectedCalEvent.type))}>

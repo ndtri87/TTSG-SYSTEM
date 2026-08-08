@@ -45,7 +45,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            className="absolute right-0 mt-2 w-80 max-h-[480px] bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden flex flex-col"
+            className="absolute right-0 mt-2 w-80 max-h-[480px] bg-white rounded-none shadow-2xl border border-gray-100 z-50 overflow-hidden flex flex-col"
           >
             <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
                 <div className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                         )}
                       >
                         <div className={cn(
-                          "w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0",
+                          "w-8 h-8 rounded-none flex items-center justify-center flex-shrink-0",
                           n.type === 'task' ? 'bg-tmmc-light/15 text-tmmc-light' :
                           n.type === 'comment' ? 'bg-purple-100 text-purple-600' :
                           'bg-orange-100 text-orange-600'

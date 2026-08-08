@@ -353,7 +353,7 @@ export const TeamManagement: React.FC<TeamManagementProps> = ({ users, departmen
                       <tr key={user.uid} className="hover:bg-zinc-50/50 transition-colors group">
                         <td className="px-8 py-5">
                           <div className="flex items-center gap-4">
-                              <div className="w-11 h-11 rounded-xl bg-zinc-100 flex items-center justify-center text-sm font-black text-zinc-900 overflow-hidden border-2 border-white shadow-sm ring-1 ring-zinc-100 flex-shrink-0">
+                              <div className="w-11 h-11 rounded-none bg-zinc-100 flex items-center justify-center text-sm font-black text-zinc-900 overflow-hidden border-2 border-white shadow-sm ring-1 ring-zinc-100 flex-shrink-0">
                                   {user.photoURL ? (
                                     <img src={user.photoURL} alt={user.displayName || 'User'} className="w-full h-full object-cover" />
                                   ) : (
@@ -420,7 +420,7 @@ export const TeamManagement: React.FC<TeamManagementProps> = ({ users, departmen
                                 <>
                                   <Button 
                                     variant="outline" 
-                                    className="h-9 px-3 rounded-xl hover:bg-tmmc-light/10 hover:text-tmmc-light hover:border-tmmc-light/20"
+                                    className="h-9 px-3 rounded-none hover:bg-tmmc-light/10 hover:text-tmmc-light hover:border-tmmc-light/20"
                                     onClick={() => {
                                       setEditingUser(user);
                                       const dept = departments.find(d => d.id === user.departmentId);
@@ -432,7 +432,7 @@ export const TeamManagement: React.FC<TeamManagementProps> = ({ users, departmen
                                   </Button>
                                   <Button 
                                     variant="outline" 
-                                    className="h-9 px-3 rounded-xl hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-rose-500"
+                                    className="h-9 px-3 rounded-none hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-rose-500"
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       setDeleteConfirm({ type: 'user', id: user.uid, name: user.displayName });
@@ -500,10 +500,10 @@ export const TeamManagement: React.FC<TeamManagementProps> = ({ users, departmen
                      {buildings.map((building, bIdx) => {
                        const floors = sortedDepts.filter(d => d.type === 'floor' && d.parentId === building.id);
                        return (
-                         <div key={building.id} className="bg-white rounded-[3rem] p-10 shadow-2xl shadow-zinc-200/40 border border-zinc-100 overflow-hidden group">
+                         <div key={building.id} className="bg-white rounded-none p-10 shadow-2xl shadow-zinc-200/40 border border-zinc-100 overflow-hidden group">
                             <div className="flex items-center justify-between mb-10">
                                <div className="flex items-center gap-6">
-                                  <div className="w-20 h-20 bg-tmmc-dark rounded-[2rem] flex items-center justify-center text-white shadow-xl shadow-blue-200 group-hover:rotate-3 transition-transform">
+                                  <div className="w-20 h-20 bg-tmmc-dark rounded-none flex items-center justify-center text-white shadow-xl shadow-blue-200 group-hover:rotate-3 transition-transform">
                                      <Home className="w-10 h-10" />
                                   </div>
                                   <div>
@@ -608,7 +608,7 @@ export const TeamManagement: React.FC<TeamManagementProps> = ({ users, departmen
 
                
                {departments.length === 0 && (
-                 <div className="py-32 bg-zinc-50 rounded-[3rem] border-2 border-dashed border-zinc-200 flex flex-col items-center">
+                 <div className="py-32 bg-zinc-50 rounded-none border-2 border-dashed border-zinc-200 flex flex-col items-center">
                     <Building2 className="w-16 h-16 text-zinc-200 mb-6" />
                     <p className="text-sm font-black text-zinc-400 uppercase tracking-widest">Hệ thống chưa có danh mục khoa phòng</p>
                  </div>
@@ -775,14 +775,14 @@ export const TeamManagement: React.FC<TeamManagementProps> = ({ users, departmen
                     <input 
                       type="text"
                       placeholder="Nhập mật khẩu mới..." 
-                      className="flex-1 px-4 py-2 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:border-tmmc-light"
+                      className="flex-1 px-4 py-2 border border-zinc-200 rounded-none text-sm focus:outline-none focus:border-tmmc-light"
                       value={resetPasswordVal}
                       onChange={e => setResetPasswordVal(e.target.value)}
                     />
                     <Button 
                       variant="primary" 
                       type="button" 
-                      className="whitespace-nowrap h-10 px-4 bg-orange-600 hover:bg-orange-700 text-white border-0 shadow-md rounded-xl text-xs font-bold font-sans uppercase tracking-wider"
+                      className="whitespace-nowrap h-10 px-4 bg-orange-600 hover:bg-orange-700 text-white border-0 shadow-md rounded-none text-xs font-bold font-sans uppercase tracking-wider"
                       onClick={handleResetUserPassword}
                       disabled={!resetPasswordVal.trim()}
                     >
@@ -865,14 +865,14 @@ export const TeamManagement: React.FC<TeamManagementProps> = ({ users, departmen
 
               {isOwner && (
                 <div className="pt-6 border-t border-zinc-100">
-                  <div className="bg-rose-50 p-4 rounded-2xl border border-rose-100 flex items-center justify-between">
+                  <div className="bg-rose-50 p-4 rounded-none border border-rose-100 flex items-center justify-between">
                     <div>
                       <p className="text-[10px] font-black text-rose-600 uppercase tracking-widest leading-none mb-1">Khu vực nguy hiểm</p>
                       <p className="text-[11px] text-rose-400 font-bold">Thao tác này rất quan trọng.</p>
                     </div>
                     <Button 
                       variant="ghost" 
-                      className="text-rose-600 hover:bg-rose-100 h-9 px-4 rounded-xl font-black text-[10px] border border-rose-200"
+                      className="text-rose-600 hover:bg-rose-100 h-9 px-4 rounded-none font-black text-[10px] border border-rose-200"
                       onClick={() => setDeleteConfirm({ type: 'dept', id: editingDept.id, name: editingDept.name })}
                     >
                       XÓA ĐƠN VỊ

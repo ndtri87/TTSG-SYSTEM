@@ -3878,7 +3878,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               setSelectedWarehouseDeptId(node.department.id);
             }
           }}
-          className={`flex items-center justify-between p-2 rounded-lg transition-all cursor-pointer group ${
+          className={`flex items-center justify-between p-2 rounded-none transition-all cursor-pointer group ${
             isSelected 
               ? 'bg-[#2B6D7D] text-white shadow-sm font-bold' 
               : 'hover:bg-zinc-100 text-zinc-700'
@@ -3962,11 +3962,11 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
     return (
       <div 
         key={device.id} 
-        className="bg-white rounded-xl border border-zinc-200 hover:border-zinc-300 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden text-slate-700 animate-fadeIn"
+        className="bg-white rounded-none border border-zinc-200 hover:border-zinc-300 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden text-slate-700 animate-fadeIn"
       >
         {/* Card Header */}
         <div className="p-4 flex gap-3.5 items-start border-b border-zinc-100 bg-slate-50/40">
-          <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center border border-zinc-200 shrink-0 overflow-hidden relative shadow-xs">
+          <div className="w-12 h-12 rounded-none bg-white flex items-center justify-center border border-zinc-200 shrink-0 overflow-hidden relative shadow-xs">
             {device.imageUrl ? (
               <img src={device.imageUrl} alt={device.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
             ) : (
@@ -3979,15 +3979,15 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               {device.name}
             </span>
             <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-zinc-500 font-bold uppercase tracking-wider">
-              <span className="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded-sm">Code: {device.code}</span>
-              <span className="bg-zinc-100 text-zinc-700 px-1.5 py-0.5 rounded-sm">Model: {device.model}</span>
+              <span className="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded-none">Code: {device.code}</span>
+              <span className="bg-zinc-100 text-zinc-700 px-1.5 py-0.5 rounded-none">Model: {device.model}</span>
             </div>
           </div>
 
           {/* Lock Toggle Button */}
           <button
             onClick={() => toggleDeviceMask(device.id)}
-            className={`p-1.5 rounded-md hover:bg-zinc-100 text-zinc-500 shrink-0 transition-colors ${shouldMask ? 'text-teal-600 bg-teal-50/50' : 'text-zinc-400 bg-zinc-50'}`}
+            className={`p-1.5 rounded-none hover:bg-zinc-100 text-zinc-500 shrink-0 transition-colors ${shouldMask ? 'text-teal-600 bg-teal-50/50' : 'text-zinc-400 bg-zinc-50'}`}
             title={shouldMask ? "Click để bỏ ẩn thông tin bảo mật" : "Click để ẩn thông tin bảo mật"}
           >
             {shouldMask ? (
@@ -4025,7 +4025,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
           </div>
 
           {/* Secure technical data segment */}
-          <div className="p-2.5 bg-slate-50/60 rounded-lg border border-zinc-150 space-y-1.5 text-[11px]">
+          <div className="p-2.5 bg-slate-50/60 rounded-none border border-zinc-150 space-y-1.5 text-[11px]">
             <div className="flex justify-between items-center">
               <span className="text-zinc-500 font-semibold">Mã Serial (S/N):</span>
               <span className="font-bold text-slate-900 font-mono">
@@ -4082,7 +4082,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
           <div className="flex items-center gap-1.5">
             <button 
               onClick={() => { setSelectedDevice(device); setShowDetailModal(true); }}
-              className="p-1.5 bg-white hover:bg-zinc-100 border border-zinc-250 text-slate-700 rounded-md transition-colors cursor-pointer"
+              className="p-1.5 bg-white hover:bg-zinc-100 border border-zinc-250 text-slate-700 rounded-none transition-colors cursor-pointer"
               title="Xem chi tiết & Khấu hao"
             >
               <Eye className="w-3.5 h-3.5" />
@@ -4095,14 +4095,14 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     setEditingDevice(device);
                     setShowEditModal(true);
                   }}
-                  className="p-1.5 bg-white hover:bg-zinc-100 border border-zinc-250 text-slate-700 rounded-md transition-colors cursor-pointer"
+                  className="p-1.5 bg-white hover:bg-zinc-100 border border-zinc-250 text-slate-700 rounded-none transition-colors cursor-pointer"
                   title="Chỉnh sửa hồ sơ"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                 </button>
                 <button 
                   onClick={() => confirmDeleteDevice(device)}
-                  className="p-1.5 bg-white hover:bg-red-50 border border-red-200 text-red-600 rounded-md transition-colors cursor-pointer"
+                  className="p-1.5 bg-white hover:bg-red-50 border border-red-200 text-red-600 rounded-none transition-colors cursor-pointer"
                   title="Xóa thiết bị"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -4117,7 +4117,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 {device.departmentId === 'warehouse' ? (
                   <button 
                     onClick={() => { setShowActionDevice(device); setShowExportModal(true); }}
-                    className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-lg text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+                    className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-none text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     Bàn giao lâm sàng
                   </button>
@@ -4125,21 +4125,21 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="flex items-center gap-1">
                     <button 
                       onClick={() => { setShowActionDevice(device); setShowAllocateModal(true); }}
-                      className="p-1.5 bg-white border border-zinc-200 text-sky-600 hover:bg-sky-50 rounded-md cursor-pointer"
+                      className="p-1.5 bg-white border border-zinc-200 text-sky-600 hover:bg-sky-50 rounded-none cursor-pointer"
                       title="Gán người phụ trách"
                     >
                       <UserCheck className="w-3.5 h-3.5" />
                     </button>
                     <button 
                       onClick={() => { setShowActionDevice(device); setShowTransferModal(true); }}
-                      className="p-1.5 bg-white border border-zinc-200 text-purple-600 hover:bg-purple-50 rounded-md cursor-pointer"
+                      className="p-1.5 bg-white border border-zinc-200 text-purple-600 hover:bg-purple-50 rounded-none cursor-pointer"
                       title="Luân chuyển khoa"
                     >
                       <ArrowLeftRight className="w-3.5 h-3.5" />
                     </button>
                     <button 
                       onClick={() => { setShowActionDevice(device); setShowReclaimModal(true); }}
-                      className="p-1.5 bg-white border border-zinc-200 text-rose-600 hover:bg-rose-50 rounded-md cursor-pointer"
+                      className="p-1.5 bg-white border border-zinc-200 text-rose-600 hover:bg-rose-50 rounded-none cursor-pointer"
                       title="Thu hồi về kho"
                     >
                       <ShieldAlert className="w-3.5 h-3.5" />
@@ -4152,7 +4152,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             {device.status === 'in-use' && (
               <button 
                 onClick={() => { setShowActionDevice(device); setShowRepairModal(true); }}
-                className="p-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-md cursor-pointer"
+                className="p-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-none cursor-pointer"
                 title="Báo sự cố hỏng"
               >
                 <Wrench className="w-3.5 h-3.5" />
@@ -4676,7 +4676,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <div className="space-y-6 animate-in fade-in duration-250">
                   {/* High-Performance Overview Stat Boxes */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div id="stat-list-available" onClick={() => { setStatusFilter('available'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'available' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}>
+                    <div id="stat-list-available" onClick={() => { setStatusFilter('available'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'available' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}>
                       <div className="flex justify-between items-start">
                         <span className="text-[11px] font-extrabold text-zinc-500 uppercase tracking-wider">Thiết bị trong kho tổng</span>
                         <Warehouse className="w-4 h-4 text-zinc-400" />
@@ -4689,7 +4689,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       </div>
                     </div>
 
-                    <div id="stat-list-in-use" onClick={() => { setStatusFilter('in-use'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'in-use' ? 'ring-2 ring-[#2B6D7D] border-transparent' : ''}`}>
+                    <div id="stat-list-in-use" onClick={() => { setStatusFilter('in-use'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'in-use' ? 'ring-2 ring-[#2B6D7D] border-transparent' : ''}`}>
                       <div className="flex justify-between items-start">
                         <span className="text-[11px] font-extrabold text-[#2B6D7D] uppercase tracking-wider">Thiết bị đã phân bổ</span>
                         <MapPin className="w-4 h-4 text-[#2B6D7D]" />
@@ -4702,7 +4702,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       </div>
                     </div>
 
-                    <div id="stat-list-all" onClick={() => { setStatusFilter('all'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'all' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}>
+                    <div id="stat-list-all" onClick={() => { setStatusFilter('all'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'all' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}>
                       <div className="flex justify-between items-start">
                         <span className="text-[11px] font-extrabold text-emerald-600 uppercase tracking-wider">Tổng tài sản hệ thống</span>
                         <Boxes className="w-4 h-4 text-emerald-500" />
@@ -4718,13 +4718,13 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     {/* FULL PANEL: Interactive Devices Catalog Grid */}
                     <div className="space-y-4">
                       {/* Unified Search & Filter Controls */}
-                      <div className="flex flex-col xl:flex-row gap-3 bg-white p-3 rounded-xl border border-zinc-200 shadow-sm items-center">
+                      <div className="flex flex-col xl:flex-row gap-3 bg-white p-3 rounded-none border border-zinc-200 shadow-sm items-center">
                         <div className="flex-1 w-full relative">
                           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                           <input 
                             type="text" 
                             placeholder="Tìm theo tên thiết bị, mã code, model, nhà cung cấp, đối tác kỹ thuật..."
-                            className="w-full pl-9 pr-4 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-semibold focus:outline-none focus:border-zinc-950 transition-colors"
+                            className="w-full pl-9 pr-4 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-semibold focus:outline-none focus:border-zinc-950 transition-colors"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                           />
@@ -4732,7 +4732,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         
                         <div className="flex flex-wrap md:flex-nowrap items-center gap-2 w-full xl:w-auto">
                           <select 
-                            className="w-full md:w-36 lg:w-40 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold text-zinc-700 focus:outline-none cursor-pointer"
+                            className="w-full md:w-36 lg:w-40 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold text-zinc-700 focus:outline-none cursor-pointer"
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
                           >
@@ -4745,7 +4745,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           </select>
 
                           <select 
-                            className="w-full md:w-40 lg:w-48 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold text-zinc-700 focus:outline-none cursor-pointer"
+                            className="w-full md:w-40 lg:w-48 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold text-zinc-700 focus:outline-none cursor-pointer"
                             value={deptFilter}
                             onChange={(e) => {
                               const val = e.target.value;
@@ -4761,7 +4761,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           </select>
 
                           <select 
-                            className="w-full md:w-48 lg:w-56 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold text-zinc-700 focus:outline-none cursor-pointer"
+                            className="w-full md:w-48 lg:w-56 px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold text-zinc-700 focus:outline-none cursor-pointer"
                             value={categoryFilter}
                             onChange={(e) => setCategoryFilter(e.target.value)}
                           >
@@ -4771,17 +4771,17 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                             ))}
                           </select>
 
-                          <div className="flex bg-zinc-100 p-1 rounded-lg shrink-0">
+                          <div className="flex bg-zinc-100 p-1 rounded-none shrink-0">
                             <button
                               onClick={() => setDeviceViewMode('grid')}
-                              className={`p-1.5 rounded-md transition-colors ${deviceViewMode === 'grid' ? 'bg-white shadow-sm text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
+                              className={`p-1.5 rounded-none transition-colors ${deviceViewMode === 'grid' ? 'bg-white shadow-sm text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
                               title="Hiển thị dạng thẻ"
                             >
                               <Grid className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => setDeviceViewMode('table')}
-                              className={`p-1.5 rounded-md transition-colors ${deviceViewMode === 'table' ? 'bg-white shadow-sm text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
+                              className={`p-1.5 rounded-none transition-colors ${deviceViewMode === 'table' ? 'bg-white shadow-sm text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
                               title="Hiển thị dạng bảng"
                             >
                               <List className="w-4 h-4" />
@@ -4798,7 +4798,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                 setSelectedCategoryId('all');
                                 setSelectedWarehouseDeptId(null);
                               }}
-                              className="px-3 py-2 bg-zinc-100 hover:bg-zinc-200 rounded-lg text-xs font-extrabold uppercase tracking-wider text-zinc-600 transition-colors shrink-0 cursor-pointer"
+                              className="px-3 py-2 bg-zinc-100 hover:bg-zinc-200 rounded-none text-xs font-extrabold uppercase tracking-wider text-zinc-600 transition-colors shrink-0 cursor-pointer"
                             >
                               Xóa lọc
                             </button>
@@ -4807,7 +4807,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           {devices.length > 0 && canModify && (
                             <button
                               onClick={confirmDeleteAllDevices}
-                              className="px-3 py-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer"
+                              className="px-3 py-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 rounded-none text-xs font-extrabold uppercase tracking-wider transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer"
                               title="Xóa toàn bộ thiết bị khỏi hệ thống"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -4819,7 +4819,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
                       {/* Device Catalog */}
                       {devices.length === 0 ? (
-                        <div className="py-16 text-center bg-white border-2 border-dashed border-zinc-200 rounded-2xl p-8 space-y-4">
+                        <div className="py-16 text-center bg-white border-2 border-dashed border-zinc-200 rounded-none p-8 space-y-4">
                           <div className="w-12 h-12 bg-zinc-50 rounded-full flex items-center justify-center mx-auto border border-zinc-100">
                             <Database className="w-6 h-6 text-zinc-400" />
                           </div>
@@ -4831,7 +4831,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                             <button
                               type="button"
                               onClick={() => { setIsBulkImport(true); setActiveSubTab('import'); }}
-                              className="px-4 py-2 bg-zinc-950 hover:bg-zinc-850 text-white rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                              className="px-4 py-2 bg-zinc-950 hover:bg-zinc-850 text-white rounded-none text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
                             >
                               <FileText className="w-3.5 h-3.5" />
                               <span>Nhập từ tệp Excel/CSV</span>
@@ -4845,7 +4845,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                               {visibleDevices.map(device => renderDeviceCard(device))}
                             </div>
                           ) : (
-                            <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm">
+                            <div className="bg-white border border-zinc-200 rounded-none overflow-hidden shadow-sm">
                               <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs whitespace-nowrap">
                                   <thead className="bg-zinc-50 border-b border-zinc-200">
@@ -4876,7 +4876,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                           </span>
                                         </td>
                                         <td className="px-4 py-3">
-                                          <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border ${
+                                          <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-none text-[10px] font-black uppercase tracking-wider border ${
                                             (device.status === 'in-use' && device.departmentId !== 'warehouse') ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
                                             (device.status === 'available' || device.departmentId === 'warehouse') ? 'bg-tmmc-light/10 text-tmmc-dark border-tmmc-light/20' :
                                             device.status === 'broken' ? 'bg-red-50 text-red-700 border-red-200' :
@@ -4940,7 +4940,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           )}
 
                           {filteredDevices.length === 0 && (
-                            <div className="py-16 text-center text-zinc-400 italic bg-white border border-dashed border-zinc-200 rounded-xl">
+                            <div className="py-16 text-center text-zinc-400 italic bg-white border border-dashed border-zinc-200 rounded-none">
                               Không tìm thấy thiết bị y tế nào phù hợp với bộ lọc.
                             </div>
                           )}
@@ -4956,7 +4956,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           <button
                             type="button"
                             onClick={() => setVisibleCount(prev => prev + 12)}
-                            className="px-6 py-2.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-xl text-xs font-extrabold shadow-sm hover:shadow transition-all flex items-center gap-1.5 cursor-pointer"
+                            className="px-6 py-2.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-800 rounded-none text-xs font-extrabold shadow-sm hover:shadow transition-all flex items-center gap-1.5 cursor-pointer"
                           >
                             <RefreshCw className="w-3.5 h-3.5 animate-spin-slow" />
                             Xem thêm thiết bị y tế (+12)
@@ -4973,17 +4973,17 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <div className="space-y-6 animate-in fade-in duration-250">
                   {/* Summary Stats */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="bg-white border border-zinc-200 rounded-xl p-4 shadow-sm">
+                    <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-sm">
                       <span className="text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest block">Tổng khoa lâm sàng ghi nhận</span>
                       <span className="text-2xl font-black text-zinc-900 mt-1 block">{clinicalDeptsFromDevices.length} khoa</span>
                     </div>
-                    <div className="bg-white border border-zinc-200 rounded-xl p-4 shadow-sm">
+                    <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-sm">
                       <span className="text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest block">Đã đồng bộ sơ đồ</span>
                       <span className="text-2xl font-black text-emerald-600 mt-1 block">
                         {clinicalDeptsFromDevices.filter(d => d.isSynced).length} khoa
                       </span>
                     </div>
-                    <div className="bg-white border border-zinc-200 rounded-xl p-4 shadow-sm">
+                    <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-sm">
                       <span className="text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest block">Chưa đồng bộ sơ đồ</span>
                       <span className="text-2xl font-black text-amber-500 mt-1 block">
                         {clinicalDeptsFromDevices.filter(d => !d.isSynced).length} khoa
@@ -4992,7 +4992,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
 
                   {/* Department List Table */}
-                  <div className="bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden">
+                  <div className="bg-white rounded-none border border-zinc-200 shadow-sm overflow-hidden">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="bg-zinc-50 border-b border-zinc-200 text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest">
@@ -5059,7 +5059,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                     <button
                                       onClick={() => handleSyncClinicalDepartment(item.name)}
                                       disabled={syncingDept === item.name}
-                                      className="px-3 py-1.5 bg-[#2B6D7D] hover:bg-[#20525E] text-white rounded-lg text-[10px] font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-sm hover:shadow"
+                                      className="px-3 py-1.5 bg-[#2B6D7D] hover:bg-[#20525E] text-white rounded-none text-[10px] font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-sm hover:shadow"
                                     >
                                       {syncingDept === item.name ? (
                                         <RefreshCw className="w-3 h-3 animate-spin" />
@@ -5088,7 +5088,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               {categoryListTab === 'departments_tree' && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-in fade-in duration-250">
                   {/* LEFT PANEL: Interactive Department Tree (col-span-4) */}
-                  <div className="lg:col-span-4 bg-white border border-zinc-200 rounded-xl shadow-sm p-4 space-y-4">
+                  <div className="lg:col-span-4 bg-white border border-zinc-200 rounded-none shadow-sm p-4 space-y-4">
                     <div className="border-b border-zinc-100 pb-3 flex items-center justify-between">
                       <div>
                         <h4 className="font-extrabold text-xs uppercase text-zinc-900 tracking-wider">Cơ cấu & Cây phân bổ</h4>
@@ -5107,7 +5107,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         placeholder="Tìm kiếm khoa phòng..."
                         value={treeSearchTerm}
                         onChange={(e) => setTreeSearchTerm(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all placeholder:text-zinc-400"
+                        className="w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all placeholder:text-zinc-400"
                       />
                       {treeSearchTerm && (
                         <button 
@@ -5120,7 +5120,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     </div>
 
                     {/* Department Tree render */}
-                    <div className="border border-zinc-100 rounded-lg p-2 max-h-[350px] overflow-y-auto space-y-1 bg-zinc-50/50">
+                    <div className="border border-zinc-100 rounded-none p-2 max-h-[350px] overflow-y-auto space-y-1 bg-zinc-50/50">
                       {departmentTree.length === 0 ? (
                         <div className="text-center py-6 text-xs text-zinc-400 font-bold">Chưa có khoa phòng nào</div>
                       ) : (
@@ -5140,7 +5140,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       return (
                         <div className="space-y-4 animate-in fade-in duration-200">
                           {/* Department Banner & Overview Stats */}
-                          <div className="bg-white border border-zinc-200 rounded-xl shadow-sm p-5 space-y-4">
+                          <div className="bg-white border border-zinc-200 rounded-none shadow-sm p-5 space-y-4">
                             <div className="flex items-start justify-between gap-3 border-b border-zinc-100 pb-3">
                               <div className="space-y-1">
                                 <div className="flex items-center gap-2">
@@ -5155,17 +5155,17 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                 </div>
                                 <p className="text-xs text-zinc-500">{selectedDept.description || 'Không có mô tả cho khoa phòng này'}</p>
                               </div>
-                              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 bg-zinc-100 text-zinc-700 rounded-lg">
+                              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 bg-zinc-100 text-zinc-700 rounded-none">
                                 Phân loại: {selectedDept.type === 'building' ? 'Tòa nhà' : selectedDept.type === 'floor' ? 'Tầng' : 'Khoa / Phòng'}
                               </span>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                              <div className="bg-zinc-50/70 border border-zinc-100 rounded-lg p-3 flex flex-col justify-center">
+                              <div className="bg-zinc-50/70 border border-zinc-100 rounded-none p-3 flex flex-col justify-center">
                                 <span className="text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest block">Số lượng thiết bị bàn giao</span>
                                 <span className="text-lg font-black text-zinc-900 mt-0.5 block">{allocatedHere.length} thiết bị</span>
                               </div>
-                              <div className="bg-zinc-50/70 border border-zinc-100 rounded-lg p-3 flex flex-col justify-center">
+                              <div className="bg-zinc-50/70 border border-zinc-100 rounded-none p-3 flex flex-col justify-center">
                                 <span className="text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest block">Tổng nguyên giá tài sản bàn giao</span>
                                 <span className="text-lg font-black text-emerald-600 mt-0.5 block">
                                   {allocatedHere.reduce((sum, d) => sum + (d.purchaseCost || 0), 0).toLocaleString()} VND
@@ -5180,11 +5180,11 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                               <h4 className="text-xs font-black text-zinc-400 uppercase tracking-wider">Danh sách thiết bị chi tiết ({allocatedHere.length})</h4>
                               
                               {allocatedHere.length > 0 && (
-                                <div className="flex items-center gap-1 bg-zinc-100 p-1 rounded-lg">
+                                <div className="flex items-center gap-1 bg-zinc-100 p-1 rounded-none">
                                   <button
                                     type="button"
                                     onClick={() => setDeptDeviceViewMode('grid')}
-                                    className={`p-1.5 rounded-md transition-all cursor-pointer flex items-center justify-center ${deptDeviceViewMode === 'grid' ? 'bg-white shadow-xs text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
+                                    className={`p-1.5 rounded-none transition-all cursor-pointer flex items-center justify-center ${deptDeviceViewMode === 'grid' ? 'bg-white shadow-xs text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
                                     title="Xem dạng lưới"
                                   >
                                     <Grid className="w-3.5 h-3.5" />
@@ -5192,7 +5192,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                   <button
                                     type="button"
                                     onClick={() => setDeptDeviceViewMode('table')}
-                                    className={`p-1.5 rounded-md transition-all cursor-pointer flex items-center justify-center ${deptDeviceViewMode === 'table' ? 'bg-white shadow-xs text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
+                                    className={`p-1.5 rounded-none transition-all cursor-pointer flex items-center justify-center ${deptDeviceViewMode === 'table' ? 'bg-white shadow-xs text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
                                     title="Xem dạng bảng"
                                   >
                                     <List className="w-3.5 h-3.5" />
@@ -5202,7 +5202,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                             </div>
                             
                             {allocatedHere.length === 0 ? (
-                              <div className="bg-white border-2 border-dashed border-zinc-200 rounded-2xl p-12 text-center space-y-3">
+                              <div className="bg-white border-2 border-dashed border-zinc-200 rounded-none p-12 text-center space-y-3">
                                 <div className="w-12 h-12 bg-zinc-50 rounded-full flex items-center justify-center mx-auto border border-zinc-100">
                                   <Boxes className="w-6 h-6 text-zinc-400" />
                                 </div>
@@ -5214,7 +5214,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                 {allocatedHere.map(dev => renderDeviceCard(dev))}
                               </div>
                             ) : (
-                              <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm animate-in fade-in duration-200">
+                              <div className="bg-white border border-zinc-200 rounded-none overflow-hidden shadow-sm animate-in fade-in duration-200">
                                 <div className="overflow-x-auto">
                                   <table className="w-full text-left text-xs whitespace-nowrap">
                                     <thead className="bg-zinc-50 border-b border-zinc-200">
@@ -5244,7 +5244,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                             </span>
                                           </td>
                                           <td className="px-4 py-3">
-                                            <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border ${
+                                            <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-none text-[10px] font-black uppercase tracking-wider border ${
                                               (device.status === 'in-use' && device.departmentId !== 'warehouse') ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
                                               (device.status === 'available' || device.departmentId === 'warehouse') ? 'bg-tmmc-light/10 text-tmmc-dark border-tmmc-light/20' :
                                               device.status === 'broken' ? 'bg-red-50 text-red-700 border-red-200' :
@@ -5297,7 +5297,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         </div>
                       );
                     })() : (
-                      <div className="bg-white border border-zinc-200 rounded-xl p-12 text-center space-y-4 shadow-sm">
+                      <div className="bg-white border border-zinc-200 rounded-none p-12 text-center space-y-4 shadow-sm">
                         <div className="w-16 h-16 bg-zinc-50 rounded-full flex items-center justify-center mx-auto border border-zinc-100">
                           <MapPin className="w-8 h-8 text-zinc-400 animate-bounce-slow" />
                         </div>
@@ -5316,7 +5316,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <div className="space-y-4">
                   {/* Add Supplier Inline Form */}
                   {canModify && (
-                    <div className="bg-white p-4 rounded-xl border border-zinc-200 shadow-sm">
+                    <div className="bg-white p-4 rounded-none border border-zinc-200 shadow-sm">
                       <form onSubmit={handleAddSupplier} className="flex flex-col sm:flex-row gap-3 items-end">
                         <div className="flex-1 space-y-1.5 flex flex-col">
                           <label className="text-[10px] font-extrabold uppercase tracking-widest text-zinc-400">Tên Nhà cung cấp / Đơn vị phân phối mới</label>
@@ -5325,12 +5325,12 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                             placeholder="Nhập tên nhà cung cấp mới..."
                             value={newSupplierName}
                             onChange={(e) => setNewSupplierName(e.target.value)}
-                            className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-semibold focus:outline-none focus:border-zinc-950"
+                            className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-semibold focus:outline-none focus:border-zinc-950"
                           />
                         </div>
                         <button
                           type="submit"
-                          className="w-full sm:w-auto px-4 py-2.5 bg-zinc-950 hover:bg-zinc-850 text-white rounded-lg text-xs font-bold transition-colors uppercase tracking-wider shrink-0"
+                          className="w-full sm:w-auto px-4 py-2.5 bg-zinc-950 hover:bg-zinc-850 text-white rounded-none text-xs font-bold transition-colors uppercase tracking-wider shrink-0"
                         >
                           + Thêm Nhà cung cấp
                         </button>
@@ -5338,7 +5338,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     </div>
                   )}
                   
-                  <div className="bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden">
+                  <div className="bg-white rounded-none border border-zinc-200 shadow-sm overflow-hidden">
                     <div className="p-4 bg-zinc-50 border-b border-zinc-150 flex items-center justify-between">
                       <div>
                         <h4 className="font-extrabold text-xs text-zinc-950 uppercase tracking-wider">Danh mục Nhà cung cấp / Đơn vị phân phối</h4>
@@ -5394,12 +5394,12 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                 </td>
                                 <td className="px-6 py-4 text-center font-extrabold text-zinc-900 font-mono">{sup.totalCount}</td>
                                 <td className="px-6 py-4 text-center">
-                                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-600 rounded-md font-bold text-[10px] border border-emerald-100">
+                                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-600 rounded-none font-bold text-[10px] border border-emerald-100">
                                     {sup.activeCount} máy
                                   </span>
                                 </td>
                                 <td className="px-6 py-4 text-center">
-                                  <span className={`px-2 py-0.5 rounded-md font-bold text-[10px] border ${sup.brokenCount > 0 ? 'bg-red-50 text-red-600 border-red-100' : 'bg-zinc-50 text-zinc-400 border-zinc-150'}`}>
+                                  <span className={`px-2 py-0.5 rounded-none font-bold text-[10px] border ${sup.brokenCount > 0 ? 'bg-red-50 text-red-600 border-red-100' : 'bg-zinc-50 text-zinc-400 border-zinc-150'}`}>
                                     {sup.brokenCount} máy
                                   </span>
                                 </td>
@@ -5451,7 +5451,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <div className="space-y-4">
                   {/* Add AMC Inline Form */}
                   {canModify && (
-                    <div className="bg-white p-4 rounded-xl border border-zinc-200 shadow-sm">
+                    <div className="bg-white p-4 rounded-none border border-zinc-200 shadow-sm">
                       <form onSubmit={handleAddAmc} className="flex flex-col sm:flex-row gap-3 items-end">
                         <div className="flex-1 space-y-1.5 flex flex-col">
                           <label className="text-[10px] font-extrabold uppercase tracking-widest text-zinc-400">Tên Đối tác cung cấp dịch vụ AMC/CMC mới</label>
@@ -5460,12 +5460,12 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                             placeholder="Nhập tên đối tác kỹ thuật mới..."
                             value={newAmcName}
                             onChange={(e) => setNewAmcName(e.target.value)}
-                            className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-semibold focus:outline-none focus:border-zinc-950"
+                            className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-semibold focus:outline-none focus:border-zinc-950"
                           />
                         </div>
                         <button
                           type="submit"
-                          className="w-full sm:w-auto px-4 py-2.5 bg-zinc-950 hover:bg-zinc-850 text-white rounded-lg text-xs font-bold transition-colors uppercase tracking-wider shrink-0"
+                          className="w-full sm:w-auto px-4 py-2.5 bg-zinc-950 hover:bg-zinc-850 text-white rounded-none text-xs font-bold transition-colors uppercase tracking-wider shrink-0"
                         >
                           + Thêm Đối tác
                         </button>
@@ -5473,7 +5473,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     </div>
                   )}
                   
-                  <div className="bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden">
+                  <div className="bg-white rounded-none border border-zinc-200 shadow-sm overflow-hidden">
                     <div className="p-4 bg-zinc-50 border-b border-zinc-150 flex items-center justify-between">
                       <div>
                         <h4 className="font-extrabold text-xs text-zinc-950 uppercase tracking-wider">Đơn vị cung cấp dịch vụ AMC/CMC</h4>
@@ -5528,7 +5528,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                 </td>
                                 <td className="px-6 py-4 text-center font-extrabold text-zinc-900 font-mono">{amc.totalCount}</td>
                                 <td className="px-6 py-4 text-center">
-                                  <span className="px-2 py-0.5 bg-tmmc-light/10 text-tmmc-light rounded-md font-bold text-[10px] border border-tmmc-light/20">
+                                  <span className="px-2 py-0.5 bg-tmmc-light/10 text-tmmc-light rounded-none font-bold text-[10px] border border-tmmc-light/20">
                                     {amc.activeContractCount} hợp đồng
                                   </span>
                                 </td>
@@ -5593,7 +5593,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       departments.forEach(d => { allIds[d.id] = true; });
                       setExpandedWarehouseNodes(allIds);
                     }}
-                    className="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-lg text-xs font-bold transition-all cursor-pointer"
+                    className="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-none text-xs font-bold transition-all cursor-pointer"
                   >
                     Mở rộng tất cả
                   </button>
@@ -5601,7 +5601,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     onClick={() => {
                       setExpandedWarehouseNodes({});
                     }}
-                    className="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-lg text-xs font-bold transition-all cursor-pointer"
+                    className="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-none text-xs font-bold transition-all cursor-pointer"
                   >
                     Thu gọn tất cả
                   </button>
@@ -5610,7 +5610,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
               {/* Stat Boxes */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div id="stat-list-available" onClick={() => { setStatusFilter('available'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'available' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}>
+                <div id="stat-list-available" onClick={() => { setStatusFilter('available'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'available' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}>
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-zinc-500">Thiết bị trong kho tổng</span>
                     <Warehouse className="w-4 h-4 text-zinc-400" />
@@ -5623,7 +5623,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
                 </div>
 
-                <div id="stat-list-in-use" onClick={() => { setStatusFilter('in-use'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'in-use' ? 'ring-2 ring-[#2B6D7D] border-transparent' : ''}`}>
+                <div id="stat-list-in-use" onClick={() => { setStatusFilter('in-use'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'in-use' ? 'ring-2 ring-[#2B6D7D] border-transparent' : ''}`}>
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-tmmc-light">Thiết bị đã phân bổ</span>
                     <MapPin className="w-4 h-4 text-tmmc-light" />
@@ -5636,7 +5636,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
                 </div>
 
-                <div id="stat-list-all" onClick={() => { setStatusFilter('all'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'all' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}>
+                <div id="stat-list-all" onClick={() => { setStatusFilter('all'); document.getElementById('list-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${statusFilter === 'all' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}>
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-emerald-600">Tổng tài sản hệ thống</span>
                     <Boxes className="w-4 h-4 text-emerald-500" />
@@ -5651,7 +5651,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
                 {/* LEFT PANEL: Department Tree */}
-                <div className="lg:col-span-5 bg-white border border-zinc-200 rounded-xl shadow-sm p-4 space-y-4">
+                <div className="lg:col-span-5 bg-white border border-zinc-200 rounded-none shadow-sm p-4 space-y-4">
                   <div className="border-b border-zinc-100 pb-3 flex items-center justify-between">
                     <h4 className="font-extrabold text-xs uppercase text-zinc-400 tracking-wider">Sơ đồ cây khoa phòng (TTSG)</h4>
                     <span className="text-[10px] font-bold px-2 py-0.5 bg-zinc-100 text-zinc-600 rounded-full">
@@ -5667,7 +5667,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       placeholder="Tìm kiếm khoa phòng..."
                       value={treeSearchTerm}
                       onChange={(e) => setTreeSearchTerm(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all placeholder:text-zinc-400"
+                      className="w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all placeholder:text-zinc-400"
                     />
                     {treeSearchTerm && (
                       <button 
@@ -5680,7 +5680,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
 
                   {/* Department Tree render */}
-                  <div className="border border-zinc-100 rounded-lg p-2 max-h-[400px] overflow-y-auto space-y-1 bg-zinc-50/50">
+                  <div className="border border-zinc-100 rounded-none p-2 max-h-[400px] overflow-y-auto space-y-1 bg-zinc-50/50">
                     {departmentTree.length === 0 ? (
                       <div className="text-center py-6 text-xs text-zinc-400 font-bold">Chưa có khoa phòng nào</div>
                     ) : (
@@ -5696,7 +5696,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     const allocatedHere = devices.filter(d => d.departmentId && selectedDeptIds.includes(d.departmentId));
 
                     return (
-                      <div className="bg-[#F8FAFC] border border-zinc-200 rounded-lg p-3.5 space-y-3 mt-4 animate-in fade-in duration-200">
+                      <div className="bg-[#F8FAFC] border border-zinc-200 rounded-none p-3.5 space-y-3 mt-4 animate-in fade-in duration-200">
                         <div className="flex items-start justify-between gap-2 border-b border-zinc-200/60 pb-2">
                           <div>
                             <div className="flex items-center gap-1.5">
@@ -5726,7 +5726,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           ) : (
                             <div className="space-y-1.5 max-h-[160px] overflow-y-auto pr-1">
                               {allocatedHere.map(dev => (
-                                <div key={dev.id} className="flex items-center justify-between p-2 bg-white rounded-lg border border-zinc-200/80 shadow-2xs hover:border-zinc-300 transition-all">
+                                <div key={dev.id} className="flex items-center justify-between p-2 bg-white rounded-none border border-zinc-200/80 shadow-2xs hover:border-zinc-300 transition-all">
                                   <div className="min-w-0 pr-2">
                                     <p className="text-[11px] font-black text-zinc-800 truncate leading-tight">{dev.name}</p>
                                     <p className="text-[9px] font-mono text-zinc-400 mt-0.5">{dev.code} • SN: {dev.serialNumber}</p>
@@ -5746,7 +5746,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       </div>
                     );
                   })() : (
-                    <div className="bg-zinc-50 border border-zinc-200 rounded-lg p-4 text-center text-zinc-400 text-xs font-semibold mt-4">
+                    <div className="bg-zinc-50 border border-zinc-200 rounded-none p-4 text-center text-zinc-400 text-xs font-semibold mt-4">
                       Chọn một Khoa/Phòng từ cây phân bổ trên để quản lý chi tiết thiết bị đã bàn giao.
                     </div>
                   )}
@@ -5754,13 +5754,13 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 </div>
 
                 {/* RIGHT PANEL: Unallocated Devices in Warehouse */}
-                <div className="lg:col-span-7 bg-white border border-zinc-200 rounded-xl shadow-sm p-4 space-y-4">
+                <div className="lg:col-span-7 bg-white border border-zinc-200 rounded-none shadow-sm p-4 space-y-4">
                   
                   <div className="border-b border-zinc-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <h4 className="font-extrabold text-xs uppercase text-zinc-400 tracking-wider">Thiết bị chưa phân bổ trong kho tổng</h4>
                     <div className="flex items-center gap-2">
                       <select
-                        className="bg-zinc-50 border border-zinc-200 rounded-lg px-2.5 py-1 text-[11px] font-bold text-zinc-600 focus:outline-none focus:ring-1 focus:ring-zinc-950 cursor-pointer"
+                        className="bg-zinc-50 border border-zinc-200 rounded-none px-2.5 py-1 text-[11px] font-bold text-zinc-600 focus:outline-none focus:ring-1 focus:ring-zinc-950 cursor-pointer"
                         value={warehouseCategoryFilter}
                         onChange={(e) => setWarehouseCategoryFilter(e.target.value)}
                       >
@@ -5780,7 +5780,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       placeholder="Tìm theo tên thiết bị, mã code, model, hãng sản xuất..."
                       value={warehouseSearchTerm}
                       onChange={(e) => setWarehouseSearchTerm(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all placeholder:text-zinc-400"
+                      className="w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all placeholder:text-zinc-400"
                     />
                     {warehouseSearchTerm && (
                       <button 
@@ -5810,7 +5810,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
                     if (filteredUnallocated.length === 0) {
                       return (
-                        <div className="text-center py-12 border-2 border-dashed border-zinc-200 rounded-xl space-y-3">
+                        <div className="text-center py-12 border-2 border-dashed border-zinc-200 rounded-none space-y-3">
                           <Warehouse className="w-8 h-8 text-zinc-300 mx-auto" />
                           <div className="space-y-1">
                             <p className="font-bold text-sm text-zinc-700">Không tìm thấy thiết bị nào chưa phân bổ!</p>
@@ -5818,7 +5818,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           </div>
                           <button
                             onClick={() => setActiveSubTab('import')}
-                            className="px-4 py-1.5 bg-[#2B6D7D] hover:bg-[#1E4D58] text-white rounded-lg text-xs font-bold transition-all shadow-sm uppercase tracking-wide cursor-pointer"
+                            className="px-4 py-1.5 bg-[#2B6D7D] hover:bg-[#1E4D58] text-white rounded-none text-xs font-bold transition-all shadow-sm uppercase tracking-wide cursor-pointer"
                           >
                             Đến trang Nhập kho TBYT
                           </button>
@@ -5833,7 +5833,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           const targetDeptName = departments.find(d => d.id === selectedWarehouseDeptId)?.name || '';
 
                           return (
-                            <div key={device.id} className="bg-white rounded-xl border border-zinc-200 p-3.5 shadow-sm space-y-3 flex flex-col justify-between hover:shadow-md hover:border-zinc-300 transition-all">
+                            <div key={device.id} className="bg-white rounded-none border border-zinc-200 p-3.5 shadow-sm space-y-3 flex flex-col justify-between hover:shadow-md hover:border-zinc-300 transition-all">
                               <div className="space-y-2">
                                 <div className="flex items-start justify-between gap-1">
                                   <div className="min-w-0">
@@ -5867,7 +5867,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                 {isDeptSelectedOnLeft ? (
                                   <button
                                     onClick={() => handleAllocateToDept(device.id, selectedWarehouseDeptId)}
-                                    className="w-full py-2 bg-[#2B6D7D] hover:bg-[#1E4D58] text-white text-[11px] font-black uppercase rounded-lg tracking-wider shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                                    className="w-full py-2 bg-[#2B6D7D] hover:bg-[#1E4D58] text-white text-[11px] font-black uppercase rounded-none tracking-wider shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                   >
                                     <MapPin className="w-3.5 h-3.5" />
                                     Bàn giao sang {targetDeptName}
@@ -5884,7 +5884,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                           e.target.value = '';
                                         }
                                       }}
-                                      className="w-full px-2.5 py-1.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold text-zinc-700 focus:outline-none focus:ring-1 focus:ring-zinc-950 cursor-pointer"
+                                      className="w-full px-2.5 py-1.5 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold text-zinc-700 focus:outline-none focus:ring-1 focus:ring-zinc-950 cursor-pointer"
                                       defaultValue=""
                                     >
                                       <option value="" disabled>Chọn khoa phòng để bàn giao...</option>
@@ -5919,7 +5919,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
               {/* Stat Boxes Grid */}
               <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
-                <div id="stat-transfer-all" onClick={() => { setTransferStatusFilter('all'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'all' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}>
+                <div id="stat-transfer-all" onClick={() => { setTransferStatusFilter('all'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'all' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}>
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-zinc-500">Tổng</span>
                     <ClipboardList className="w-4 h-4 text-zinc-400" />
@@ -5930,7 +5930,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
                 </div>
 
-                <div id="stat-transfer-pending" onClick={() => { setTransferStatusFilter('pending'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'pending' ? 'ring-2 ring-amber-500 border-transparent' : ''}`}>
+                <div id="stat-transfer-pending" onClick={() => { setTransferStatusFilter('pending'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'pending' ? 'ring-2 ring-amber-500 border-transparent' : ''}`}>
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-amber-600">Chờ duyệt</span>
                     <Clock className="w-4 h-4 text-amber-500 animate-pulse" />
@@ -5941,7 +5941,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
                 </div>
 
-                <div id="stat-transfer-approved" onClick={() => { setTransferStatusFilter('approved'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'approved' ? 'ring-2 ring-blue-500 border-transparent' : ''}`}>
+                <div id="stat-transfer-approved" onClick={() => { setTransferStatusFilter('approved'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'approved' ? 'ring-2 ring-blue-500 border-transparent' : ''}`}>
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-tmmc-light">Đã duyệt</span>
                     <CheckCircle2 className="w-4 h-4 text-tmmc-light" />
@@ -5952,7 +5952,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
                 </div>
 
-                <div id="stat-transfer-transferring" onClick={() => { setTransferStatusFilter('transferring'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'transferring' ? 'ring-2 ring-sky-500 border-transparent' : ''}`}>
+                <div id="stat-transfer-transferring" onClick={() => { setTransferStatusFilter('transferring'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'transferring' ? 'ring-2 ring-sky-500 border-transparent' : ''}`}>
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-sky-600">Đang chuyển</span>
                     <ArrowLeftRight className="w-4 h-4 text-sky-500" />
@@ -5963,7 +5963,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
                 </div>
 
-                <div id="stat-transfer-delivered" onClick={() => { setTransferStatusFilter('delivered'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'delivered' ? 'ring-2 ring-indigo-500 border-transparent' : ''}`}>
+                <div id="stat-transfer-delivered" onClick={() => { setTransferStatusFilter('delivered'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'delivered' ? 'ring-2 ring-indigo-500 border-transparent' : ''}`}>
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-tmmc-light">Đã bàn giao</span>
                     <Boxes className="w-4 h-4 text-tmmc-light" />
@@ -5974,7 +5974,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
                 </div>
 
-                <div id="stat-transfer-completed" onClick={() => { setTransferStatusFilter('completed'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'completed' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}>
+                <div id="stat-transfer-completed" onClick={() => { setTransferStatusFilter('completed'); document.getElementById('transfer-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${transferStatusFilter === 'completed' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}>
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-emerald-600">Hoàn thành</span>
                     <Check className="w-4 h-4 text-emerald-500" />
@@ -5987,7 +5987,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               </div>
 
               {/* Filter / Action Bar */}
-              <div className="bg-white p-3 rounded-xl border border-zinc-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
+              <div className="bg-white p-3 rounded-none border border-zinc-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
                   {/* Search box */}
                   <div className="relative flex-1 md:w-80">
@@ -5997,7 +5997,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       placeholder="Tìm kiếm mã yêu cầu, thiết bị, lý do..."
                       value={transferSearchTerm}
                       onChange={(e) => setTransferSearchTerm(e.target.value)}
-                      className="w-full pl-9 pr-4 py-1.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 focus:bg-white rounded-lg text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                      className="w-full pl-9 pr-4 py-1.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 focus:bg-white rounded-none text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                     />
                   </div>
 
@@ -6005,7 +6005,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <select
                     value={transferStatusFilter}
                     onChange={(e) => setTransferStatusFilter(e.target.value)}
-                    className="px-3 py-1.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 focus:bg-white rounded-lg text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
+                    className="px-3 py-1.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 focus:bg-white rounded-none text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
                   >
                     <option value="all">Trạng thái (Tất cả)</option>
                     <option value="pending">Chờ duyệt</option>
@@ -6017,7 +6017,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
                   {/* Date fields */}
                   <div className="flex items-center gap-1.5">
-                    <div className="flex items-center gap-1 bg-zinc-50 border border-zinc-200 rounded-lg px-2 py-1 hover:bg-zinc-100 focus-within:bg-white focus-within:ring-1 focus-within:ring-zinc-950 transition-all">
+                    <div className="flex items-center gap-1 bg-zinc-50 border border-zinc-200 rounded-none px-2 py-1 hover:bg-zinc-100 focus-within:bg-white focus-within:ring-1 focus-within:ring-zinc-950 transition-all">
                       <span className="text-[10px] font-bold text-zinc-400 uppercase">Từ</span>
                       <input
                         type="date"
@@ -6027,7 +6027,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       />
                     </div>
                     <span className="text-zinc-400 text-xs">-</span>
-                    <div className="flex items-center gap-1 bg-zinc-50 border border-zinc-200 rounded-lg px-2 py-1 hover:bg-zinc-100 focus-within:bg-white focus-within:ring-1 focus-within:ring-zinc-950 transition-all">
+                    <div className="flex items-center gap-1 bg-zinc-50 border border-zinc-200 rounded-none px-2 py-1 hover:bg-zinc-100 focus-within:bg-white focus-within:ring-1 focus-within:ring-zinc-950 transition-all">
                       <span className="text-[10px] font-bold text-zinc-400 uppercase">Đến</span>
                       <input
                         type="date"
@@ -6041,17 +6041,17 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
                 <div className="flex items-center gap-2 w-full md:w-auto justify-end">
                   {/* View mode buttons */}
-                  <div className="flex items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200">
+                  <div className="flex items-center bg-zinc-100 p-0.5 rounded-none border border-zinc-200">
                     <button
                       onClick={() => setTransferViewMode('table')}
-                      className={`px-3 py-1 text-xs font-semibold rounded-md flex items-center gap-1 transition-all cursor-pointer ${transferViewMode === 'table' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
+                      className={`px-3 py-1 text-xs font-semibold rounded-none flex items-center gap-1 transition-all cursor-pointer ${transferViewMode === 'table' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
                     >
                       <ClipboardList className="w-3 h-3" />
                       <span>Bảng</span>
                     </button>
                     <button
                       onClick={() => setTransferViewMode('kanban')}
-                      className={`px-3 py-1 text-xs font-semibold rounded-md flex items-center gap-1 transition-all cursor-pointer ${transferViewMode === 'kanban' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
+                      className={`px-3 py-1 text-xs font-semibold rounded-none flex items-center gap-1 transition-all cursor-pointer ${transferViewMode === 'kanban' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
                     >
                       <Boxes className="w-3 h-3" />
                       <span>Kanban</span>
@@ -6061,7 +6061,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   {canModify && (
                     <button
                       onClick={() => setShowCreateTransferModal(true)}
-                      className="flex items-center gap-1.5 px-4 py-1.5 bg-[#2B6D7D] hover:bg-[#20515D] text-white rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer"
+                      className="flex items-center gap-1.5 px-4 py-1.5 bg-[#2B6D7D] hover:bg-[#20515D] text-white rounded-none text-xs font-bold transition-all shadow-xs cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Tạo yêu cầu mới</span>
@@ -6104,7 +6104,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               {/* View Content */}
               <div id="transfer-table" className="scroll-mt-24">
               {transferViewMode === 'table' ? (
-                <div className="bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden">
+                <div className="bg-white rounded-none border border-zinc-200 shadow-sm overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
@@ -6162,7 +6162,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                               <td className="px-6 py-4">
                                 <div className="font-extrabold text-zinc-900">{t.deviceName}</div>
                                 <div className="text-[10px] text-zinc-400 font-bold mt-0.5">{t.deviceCode}</div>
-                                <div className="text-[10px] text-zinc-500 font-bold mt-1 bg-zinc-50 px-2 py-0.5 rounded-md inline-block border border-zinc-150">
+                                <div className="text-[10px] text-zinc-500 font-bold mt-1 bg-zinc-50 px-2 py-0.5 rounded-none inline-block border border-zinc-150">
                                   Khoa/phòng: <span className="text-zinc-800">{t.fromDeptName}</span>
                                 </div>
                               </td>
@@ -6246,14 +6246,14 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     <div className="flex items-center gap-4">
                       <div className="flex items-center gap-1.5">
                         <span>Số dòng</span>
-                        <select className="bg-white border border-zinc-200 px-2 py-1 rounded-lg text-xs">
+                        <select className="bg-white border border-zinc-200 px-2 py-1 rounded-none text-xs">
                           <option>20</option>
                           <option>50</option>
                         </select>
                       </div>
                       <div className="flex items-center gap-2">
                         <span>Trang 1/1</span>
-                        <input type="number" defaultValue={1} className="w-10 text-center bg-white border border-zinc-200 px-1 py-1 rounded-lg text-xs font-mono" />
+                        <input type="number" defaultValue={1} className="w-10 text-center bg-white border border-zinc-200 px-1 py-1 rounded-none text-xs font-mono" />
                       </div>
                       <div className="flex items-center gap-1">
                         <button className="p-1 bg-white border border-none rounded-none text-zinc-400 cursor-not-allowed">«</button>
@@ -6268,7 +6268,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 /* Kanban View (beautiful adaptive bento layout) */
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* Column 1: Active Transfers */}
-                  <div className="bg-zinc-50 p-4 rounded-xl border border-zinc-200 space-y-4">
+                  <div className="bg-zinc-50 p-4 rounded-none border border-zinc-200 space-y-4">
                     <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                       <h4 className="text-xs font-black text-amber-700 uppercase tracking-widest flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-amber-500" />
@@ -6282,7 +6282,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       {transfers
                         .filter(t => t.transferType === transferTypeTab && t.status !== 'completed')
                         .map(t => (
-                          <div key={t.id} className="bg-white p-4 rounded-xl border border-zinc-150 shadow-xs hover:shadow-md transition-all space-y-3">
+                          <div key={t.id} className="bg-white p-4 rounded-none border border-zinc-150 shadow-xs hover:shadow-md transition-all space-y-3">
                             <div>
                               <h5 className="font-extrabold text-zinc-900">{t.deviceName}</h5>
                               <p className="text-[10px] text-zinc-400 font-bold">{t.deviceCode}</p>
@@ -6298,7 +6298,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                               {canModify && (
                                 <button
                                   onClick={() => handleCompleteTransfer(t.id!)}
-                                  className="px-2.5 py-1 bg-zinc-900 hover:bg-[#2B6D7D] text-white hover:text-white rounded-lg text-[10px] font-black uppercase transition-all cursor-pointer"
+                                  className="px-2.5 py-1 bg-zinc-900 hover:bg-[#2B6D7D] text-white hover:text-white rounded-none text-[10px] font-black uppercase transition-all cursor-pointer"
                                 >
                                   Hoàn trả
                                 </button>
@@ -6310,7 +6310,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
 
                   {/* Column 2: Completed Transfers */}
-                  <div className="bg-zinc-50 p-4 rounded-xl border border-zinc-200 space-y-4 md:col-span-2">
+                  <div className="bg-zinc-50 p-4 rounded-none border border-zinc-200 space-y-4 md:col-span-2">
                     <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
                       <h4 className="text-xs font-black text-emerald-700 uppercase tracking-widest flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -6324,7 +6324,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       {transfers
                         .filter(t => t.transferType === transferTypeTab && t.status === 'completed')
                         .map(t => (
-                          <div key={t.id} className="bg-white p-4 rounded-xl border border-zinc-150 shadow-xs space-y-2">
+                          <div key={t.id} className="bg-white p-4 rounded-none border border-zinc-150 shadow-xs space-y-2">
                             <div>
                               <h5 className="font-extrabold text-zinc-900">{t.deviceName}</h5>
                               <p className="text-[10px] text-zinc-400 font-bold">{t.deviceCode}</p>
@@ -6352,21 +6352,21 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             <div className="space-y-6">
 
               {/* Toggle Manual Form vs Bulk Import */}
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-zinc-50 p-4 rounded-xl border border-zinc-200 gap-4">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-zinc-50 p-4 rounded-none border border-zinc-200 gap-4">
                 <div>
                   <h3 className="text-xs font-black text-zinc-900 uppercase tracking-widest">Phương thức Nhập kho TBYT</h3>
                   <p className="text-[11px] text-zinc-400 font-bold mt-0.5">Chọn khai báo lẻ thủ công hoặc nhập hàng loạt từ tệp Excel / CSV</p>
                 </div>
-                <div className="flex bg-zinc-200 p-1 rounded-lg self-stretch sm:self-auto">
+                <div className="flex bg-zinc-200 p-1 rounded-none self-stretch sm:self-auto">
                   <button
                     onClick={() => setIsBulkImport(false)}
-                    className={`flex-1 sm:flex-none px-4 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${!isBulkImport ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
+                    className={`flex-1 sm:flex-none px-4 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${!isBulkImport ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
                   >
                     Khai báo thủ công
                   </button>
                   <button
                     onClick={() => setIsBulkImport(true)}
-                    className={`flex-1 sm:flex-none px-4 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${isBulkImport ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
+                    className={`flex-1 sm:flex-none px-4 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${isBulkImport ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
                   >
                     Nhập từ tệp Excel/CSV
                   </button>
@@ -6377,7 +6377,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <div className="space-y-6">
                   <Card title="Nhập danh sách Thiết bị Y tế hàng loạt từ tệp Excel hoặc CSV">
                     <div className="space-y-6">
-                      <div className="bg-zinc-50 p-6 rounded-xl border border-zinc-200 space-y-4">
+                      <div className="bg-zinc-50 p-6 rounded-none border border-zinc-200 space-y-4">
                         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                           <div>
                             <h4 className="text-xs font-black text-zinc-900 uppercase tracking-wider">Tải tệp mẫu chuẩn</h4>
@@ -6386,7 +6386,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           <button
                             type="button"
                             onClick={downloadExcelTemplate}
-                            className="px-4 py-2 bg-zinc-950 hover:bg-zinc-850 text-white rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs"
+                            className="px-4 py-2 bg-zinc-950 hover:bg-zinc-850 text-white rounded-none text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs"
                           >
                             <FileText className="w-3.5 h-3.5" />
                             <span>Tải tệp mẫu Excel (.xlsx)</span>
@@ -6395,7 +6395,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       </div>
 
                       {/* File Drag and Drop / Input Upload Area */}
-                      <div className="border-2 border-dashed border-zinc-200 hover:border-zinc-300 rounded-xl p-8 text-center relative transition-colors bg-white">
+                      <div className="border-2 border-dashed border-zinc-200 hover:border-zinc-300 rounded-none p-8 text-center relative transition-colors bg-white">
                         <input
                           type="file"
                           accept=".xlsx, .xls, .csv"
@@ -6416,7 +6416,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       {/* Preview section if rows are parsed */}
                       {bulkDevices.length > 0 && (
                         <div className="space-y-4">
-                          <div className="flex justify-between items-center bg-emerald-50 border border-emerald-150 p-4 rounded-xl">
+                          <div className="flex justify-between items-center bg-emerald-50 border border-emerald-150 p-4 rounded-none">
                             <div>
                               <h4 className="text-sm font-black text-emerald-800">Đã đọc dữ liệu thành công!</h4>
                               <p className="text-xs text-emerald-600 mt-0.5">Tìm thấy <span className="font-bold">{bulkDevices.length}</span> thiết bị y tế hợp lệ sẵn sàng nhập kho.</p>
@@ -6425,7 +6425,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                               <button
                                 type="button"
                                 onClick={() => setBulkDevices([])}
-                                className="px-4 py-2 bg-white border border-zinc-200 hover:bg-zinc-50 text-zinc-700 rounded-lg text-xs font-bold transition-all cursor-pointer"
+                                className="px-4 py-2 bg-white border border-zinc-200 hover:bg-zinc-50 text-zinc-700 rounded-none text-xs font-bold transition-all cursor-pointer"
                               >
                                 Hủy bỏ
                               </button>
@@ -6433,7 +6433,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                 type="button"
                                 disabled={bulkImporting}
                                 onClick={handleExecuteBulkImport}
-                                className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-sm disabled:opacity-50"
+                                className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-none text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-sm disabled:opacity-50"
                               >
                                 {bulkImporting ? (
                                   <>
@@ -6451,7 +6451,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           </div>
 
                           {/* Preview Grid/Table */}
-                          <div className="border border-zinc-200 rounded-xl overflow-hidden bg-white max-h-96 overflow-y-auto">
+                          <div className="border border-zinc-200 rounded-none overflow-hidden bg-white max-h-96 overflow-y-auto">
                             <table className="w-full text-left border-collapse">
                               <thead className="bg-zinc-50 border-b border-zinc-200 sticky top-0">
                                 <tr>
@@ -6498,7 +6498,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       {bulkImportLogs.length > 0 && (
                         <div className="space-y-2">
                           <h4 className="text-xs font-black text-zinc-800 uppercase tracking-widest">Nhật ký kết quả nhập kho</h4>
-                          <div className="bg-zinc-900 text-zinc-100 p-4 rounded-xl font-mono text-[11px] space-y-1 max-h-48 overflow-y-auto">
+                          <div className="bg-zinc-900 text-zinc-100 p-4 rounded-none font-mono text-[11px] space-y-1 max-h-48 overflow-y-auto">
                             {bulkImportLogs.map((log, idx) => (
                               <div key={idx} className={log.startsWith('✅') ? 'text-emerald-400' : log.startsWith('⚠️') ? 'text-amber-400' : 'text-rose-400'}>
                                 {log}
@@ -6520,7 +6520,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                       <div className="md:col-span-1">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block mb-2">Ảnh thiết bị y tế</label>
-                        <div className="border border-dashed border-zinc-200 hover:border-zinc-400 rounded-lg p-4 text-center cursor-pointer transition-colors relative h-36 flex flex-col items-center justify-center bg-zinc-50">
+                        <div className="border border-dashed border-zinc-200 hover:border-zinc-400 rounded-none p-4 text-center cursor-pointer transition-colors relative h-36 flex flex-col items-center justify-center bg-zinc-50">
                           <input 
                             type="file" 
                             accept="image/*"
@@ -6571,7 +6571,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                   placeholder="Ví dụ: Nồi hấp tiệt trùng SA600A"
                                   value={importForm.name}
                                   onChange={(e) => setImportForm(prev => ({ ...prev, name: e.target.value }))}
-                                  className="w-full px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-semibold focus:outline-none focus:border-zinc-950"
+                                  className="w-full px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-semibold focus:outline-none focus:border-zinc-950"
                                   required
                                 />
                               )}
@@ -6586,7 +6586,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           <div className="space-y-1.5">
                             <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Danh mục phân loại TBYT</label>
                             <select 
-                              className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                              className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                               value={importForm.categoryId}
                               onChange={(e) => {
                                 const catId = e.target.value;
@@ -6642,7 +6642,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Nhà cung cấp / Đơn vị phân phối</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.supplier}
                           onChange={(e) => setImportForm(prev => ({ ...prev, supplier: e.target.value }))}
                         >
@@ -6662,7 +6662,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           <input
                             type="text"
                             placeholder="Nhập tên nhà cung cấp khác..."
-                            className="w-full mt-1.5 px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                            className="w-full mt-1.5 px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                             onChange={(e) => setImportForm(prev => ({ ...prev, supplier: e.target.value }))}
                           />
                         )}
@@ -6670,7 +6670,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Dạng sở hữu</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.ownershipType}
                           onChange={(e) => setImportForm(prev => ({ ...prev, ownershipType: e.target.value }))}
                         >
@@ -6683,7 +6683,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Mức độ quan trọng</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.criticalityLevel}
                           onChange={(e) => setImportForm(prev => ({ ...prev, criticalityLevel: e.target.value }))}
                         >
@@ -6702,7 +6702,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Nơi lắp đặt tại bệnh viện (Khoa/Phòng)</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.installationLocation}
                           onChange={(e) => setImportForm(prev => ({ ...prev, installationLocation: e.target.value }))}
                         >
@@ -6721,7 +6721,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Bên cung cấp dịch vụ bảo trì</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.serviceProvider}
                           onChange={(e) => setImportForm(prev => ({ ...prev, serviceProvider: e.target.value }))}
                         >
@@ -6733,7 +6733,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Tần suất bảo trì định kì</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.pmFrequency}
                           onChange={(e) => setImportForm(prev => ({ ...prev, pmFrequency: e.target.value }))}
                         >
@@ -6788,7 +6788,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Tình trạng thiết bị hiện tại</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.equipmentCondition}
                           onChange={(e) => setImportForm(prev => ({ ...prev, equipmentCondition: e.target.value }))}
                         >
@@ -6800,7 +6800,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Khuyến nghị thay thế</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.replacementRecommended}
                           onChange={(e) => setImportForm(prev => ({ ...prev, replacementRecommended: e.target.value }))}
                         >
@@ -6855,7 +6855,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Hợp đồng AMC/CMC</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.amcCoverage}
                           onChange={(e) => setImportForm(prev => ({ ...prev, amcCoverage: e.target.value }))}
                         >
@@ -6867,7 +6867,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <div className="space-y-1.5">
                         <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Đơn vị cung cấp AMC/CMC</label>
                         <select 
-                          className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                          className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                           value={importForm.amcProvider}
                           onChange={(e) => setImportForm(prev => ({ ...prev, amcProvider: e.target.value }))}
                         >
@@ -6885,7 +6885,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           <input
                             type="text"
                             placeholder="Nhập tên đơn vị AMC/CMC khác..."
-                            className="w-full mt-1.5 px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                            className="w-full mt-1.5 px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                             onChange={(e) => setImportForm(prev => ({ ...prev, amcProvider: e.target.value }))}
                           />
                         )}
@@ -6962,7 +6962,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div 
                   onClick={() => { setRepairStatusFilter('all'); document.getElementById('repair-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                  className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${repairStatusFilter === 'all' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}
+                  className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${repairStatusFilter === 'all' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}
                 >
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-zinc-500">Tổng</span>
@@ -6975,7 +6975,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 </div>
                 <div 
                   onClick={() => { setRepairStatusFilter('pending'); document.getElementById('repair-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                  className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${repairStatusFilter === 'pending' ? 'ring-2 ring-amber-500 border-transparent' : ''}`}
+                  className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${repairStatusFilter === 'pending' ? 'ring-2 ring-amber-500 border-transparent' : ''}`}
                 >
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-amber-600">Chờ tiếp nhận</span>
@@ -6988,7 +6988,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 </div>
                 <div 
                   onClick={() => { setRepairStatusFilter('in_progress'); document.getElementById('repair-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                  className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${repairStatusFilter === 'in_progress' ? 'ring-2 ring-sky-500 border-transparent' : ''}`}
+                  className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${repairStatusFilter === 'in_progress' ? 'ring-2 ring-sky-500 border-transparent' : ''}`}
                 >
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-sky-600">Đang sửa chữa</span>
@@ -7001,7 +7001,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 </div>
                 <div 
                   onClick={() => { setRepairStatusFilter('completed'); document.getElementById('repair-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                  className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${repairStatusFilter === 'completed' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}
+                  className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${repairStatusFilter === 'completed' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}
                 >
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-emerald-600">Hoàn thành</span>
@@ -7020,17 +7020,17 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <p className="text-[10px] text-zinc-400 font-bold mt-0.5">Tự động liên thông toàn viện & tiếp nhận yêu cầu từ người dùng</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex bg-zinc-100 p-1 rounded-lg">
+                  <div className="flex bg-zinc-100 p-1 rounded-none">
                     <button
                       onClick={() => setRepairViewMode('table')}
-                      className={`p-1.5 rounded-md transition-colors ${repairViewMode === 'table' ? 'bg-white shadow-sm text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
+                      className={`p-1.5 rounded-none transition-colors ${repairViewMode === 'table' ? 'bg-white shadow-sm text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
                       title="Xem dạng bảng"
                     >
                       <ClipboardList className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => setRepairViewMode('grid')}
-                      className={`p-1.5 rounded-md transition-colors ${repairViewMode === 'grid' ? 'bg-white shadow-sm text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
+                      className={`p-1.5 rounded-none transition-colors ${repairViewMode === 'grid' ? 'bg-white shadow-sm text-zinc-900' : 'text-zinc-500 hover:text-zinc-700'}`}
                       title="Xem dạng lưới"
                     >
                       <Boxes className="w-4 h-4" />
@@ -7038,7 +7038,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   </div>
                   <button
                     onClick={() => setShowRepairModal(true)}
-                    className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 uppercase transition-colors"
+                    className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-none text-xs font-bold flex items-center gap-1.5 uppercase transition-colors"
                   >
                     <Wrench className="w-3.5 h-3.5 animate-pulse" />
                     + Gửi yêu cầu sửa chữa
@@ -7049,7 +7049,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               {/* Repairs List */}
               <div id="repair-table" className="scroll-mt-24">
               {repairViewMode === 'table' ? (
-                <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm">
+                <div className="bg-white border border-zinc-200 rounded-none overflow-hidden shadow-sm">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
@@ -7069,7 +7069,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                             <td className="px-4 py-3">
                               <div className="font-extrabold text-zinc-900">{rep.deviceName}</div>
                               <div className="text-[10px] text-zinc-400 font-bold mt-0.5">{rep.deviceCode}</div>
-                              <div className="text-[10px] text-zinc-500 font-bold mt-1 bg-zinc-50 px-2 py-0.5 rounded-md inline-block border border-zinc-150">
+                              <div className="text-[10px] text-zinc-500 font-bold mt-1 bg-zinc-50 px-2 py-0.5 rounded-none inline-block border border-zinc-150">
                                 Khoa: <span className="text-zinc-800">{rep.requestDepartmentName}</span>
                               </div>
                             </td>
@@ -7104,7 +7104,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                             technicianName: ''
                                           });
                                         }}
-                                        className="p-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-lg transition-colors"
+                                        className="p-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-none transition-colors"
                                         title="Tiếp nhận sửa chữa"
                                       >
                                         <Wrench className="w-3.5 h-3.5" />
@@ -7119,7 +7119,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                             cost: 0
                                           });
                                         }}
-                                        className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-lg transition-colors"
+                                        className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-none transition-colors"
                                         title="Hoàn thành bàn giao"
                                       >
                                         <CheckCircle2 className="w-3.5 h-3.5" />
@@ -7182,7 +7182,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         </div>
                       </div>
 
-                      <div className="bg-zinc-50 p-3 rounded-lg text-xs border border-zinc-200/50">
+                      <div className="bg-zinc-50 p-3 rounded-none text-xs border border-zinc-200/50">
                         <span className="text-[10px] text-zinc-400 font-bold block">CHI TIẾT SỰ CỐ / HỎNG HÓC:</span>
                         <p className="font-medium text-zinc-700 mt-0.5">{rep.description}</p>
                       </div>
@@ -7286,7 +7286,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div 
                   onClick={() => { setMaintenanceStatusFilter('all'); document.getElementById('maintenance-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                  className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${maintenanceStatusFilter === 'all' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}
+                  className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${maintenanceStatusFilter === 'all' ? 'ring-2 ring-zinc-900 border-transparent' : ''}`}
                 >
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-zinc-500">Tổng</span>
@@ -7299,7 +7299,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 </div>
                 <div 
                   onClick={() => { setMaintenanceStatusFilter('scheduled'); document.getElementById('maintenance-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                  className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${maintenanceStatusFilter === 'scheduled' ? 'ring-2 ring-amber-500 border-transparent' : ''}`}
+                  className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${maintenanceStatusFilter === 'scheduled' ? 'ring-2 ring-amber-500 border-transparent' : ''}`}
                 >
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-amber-600">Đã lên lịch</span>
@@ -7312,7 +7312,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 </div>
                 <div 
                   onClick={() => { setMaintenanceStatusFilter('completed'); document.getElementById('maintenance-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                  className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${maintenanceStatusFilter === 'completed' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}
+                  className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${maintenanceStatusFilter === 'completed' ? 'ring-2 ring-emerald-500 border-transparent' : ''}`}
                 >
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-emerald-600">Hoàn thành</span>
@@ -7325,7 +7325,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 </div>
                 <div 
                   onClick={() => { setMaintenanceStatusFilter('overdue'); document.getElementById('maintenance-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                  className={`rounded-xl border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${maintenanceStatusFilter === 'overdue' ? 'ring-2 ring-rose-500 border-transparent' : ''}`}
+                  className={`rounded-none border border-zinc-200 bg-white p-4 shadow-sm flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-1 hover:shadow-md ${maintenanceStatusFilter === 'overdue' ? 'ring-2 ring-rose-500 border-transparent' : ''}`}
                 >
                   <div className="flex justify-between items-start">
                     <span className="text-[11px] font-extrabold text-rose-600">Quá hạn</span>
@@ -7342,7 +7342,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Nhật ký Bảo trì & Hiệu chuẩn Định kỳ</h3>
                 {canModify && (
                   <select 
-                    className="px-3 py-1.5 bg-zinc-900 text-white border border-zinc-950 rounded-lg text-xs font-bold focus:outline-none"
+                    className="px-3 py-1.5 bg-zinc-900 text-white border border-zinc-950 rounded-none text-xs font-bold focus:outline-none"
                     onChange={(e) => {
                       const dev = devices.find(d => d.id === e.target.value);
                       if (dev) {
@@ -7365,7 +7365,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               </div>
 
               {/* Maintenance list table */}
-              <div id="maintenance-table" className="bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden scroll-mt-24">
+              <div id="maintenance-table" className="bg-white rounded-none border border-zinc-200 shadow-sm overflow-hidden scroll-mt-24">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-zinc-50 border-b border-zinc-200 text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest">
@@ -7458,24 +7458,24 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Định mức & Công suất</h3>
                   <p className="text-[10px] text-zinc-400 font-bold mt-0.5">Quản lý định mức phân bổ và hiệu suất sử dụng thiết bị</p>
                 </div>
-                <div className="flex items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200">
+                <div className="flex items-center bg-zinc-100 p-0.5 rounded-none border border-zinc-200">
                   <button
                     onClick={() => setQuotaViewMode('utilization')}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-md flex items-center gap-1.5 transition-all cursor-pointer ${quotaViewMode === 'utilization' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-none flex items-center gap-1.5 transition-all cursor-pointer ${quotaViewMode === 'utilization' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
                   >
                     <BarChart3 className="w-3.5 h-3.5" />
                     <span>Công suất sử dụng</span>
                   </button>
                   <button
                     onClick={() => setQuotaViewMode('matrix')}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-md flex items-center gap-1.5 transition-all cursor-pointer ${quotaViewMode === 'matrix' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-none flex items-center gap-1.5 transition-all cursor-pointer ${quotaViewMode === 'matrix' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
                   >
                     <Grid className="w-3.5 h-3.5" />
                     <span>Định mức phân bổ</span>
                   </button>
                   <button
                     onClick={() => setQuotaViewMode('config')}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-md flex items-center gap-1.5 transition-all cursor-pointer ${quotaViewMode === 'config' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-none flex items-center gap-1.5 transition-all cursor-pointer ${quotaViewMode === 'config' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-950'}`}
                   >
                     <Settings className="w-3.5 h-3.5" />
                     <span>Cấu hình & Hiệu suất</span>
@@ -7483,13 +7483,13 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 </div>
               </div>
 
-              <div className="bg-tmmc-light/5 border border-blue-150 rounded-xl mb-4 overflow-hidden transition-all duration-300">
+              <div className="bg-tmmc-light/5 border border-blue-150 rounded-none mb-4 overflow-hidden transition-all duration-300">
                 <button
                   onClick={() => setShowGuide(!showGuide)}
                   className="w-full flex items-center justify-between p-3.5 text-left hover:bg-tmmc-light/10/80 transition-colors focus:outline-none cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="bg-tmmc-light/15/60 p-2 rounded-lg text-tmmc-light shrink-0">
+                    <div className="bg-tmmc-light/15/60 p-2 rounded-none text-tmmc-light shrink-0">
                       <Info className="w-4 h-4" />
                     </div>
                     <div>
@@ -7515,7 +7515,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               </div>
 
               {quotaViewMode === 'utilization' && (
-                <div className="bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden">
+                <div className="bg-white rounded-none border border-zinc-200 shadow-sm overflow-hidden">
                   <div className="overflow-x-auto scroll-mt-24">
                     <table className="w-full text-left border-collapse">
                       <thead>
@@ -7564,7 +7564,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               )}
 
               {quotaViewMode === 'matrix' && (
-                <div id="quota-table" className="bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden scroll-mt-24">
+                <div id="quota-table" className="bg-white rounded-none border border-zinc-200 shadow-sm overflow-hidden scroll-mt-24">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
@@ -7641,14 +7641,14 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
               {quotaViewMode === 'config' && (
                 <div className="space-y-6">
-                  <div className="p-4 bg-zinc-50 border border-zinc-200 rounded-xl space-y-2">
+                  <div className="p-4 bg-zinc-50 border border-zinc-200 rounded-none space-y-2">
                     <h4 className="text-xs font-black text-zinc-900 uppercase tracking-wider">Cấu hình vận hành & Hiệu suất hệ thống</h4>
                     <p className="text-[11px] text-zinc-500 leading-relaxed">
                       Tại đây, bạn có thể thiết lập Công suất thiết kế (lượt tối đa/ngày), Định mức BHYT (tiêu chuẩn thanh toán) và nhập số liệu Lượt vận hành thực tế hằng ngày cho từng loại thiết bị. Các số liệu này sẽ được dùng để tự động tính toán <strong>Hiệu suất sử dụng (%)</strong> hiển thị trên báo cáo "Công suất sử dụng". Nếu không thay đổi, dữ liệu của lần nhập sau cùng sẽ được tiếp tục áp dụng cho các ngày tiếp theo.
                     </p>
                   </div>
 
-                  <div className="bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden">
+                  <div className="bg-white rounded-none border border-zinc-200 shadow-sm overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse">
                         <thead>
@@ -7707,7 +7707,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                           capacityPerDay: u.capacityPerDay,
                                           shiCapacity: u.shiCapacity
                                         })}
-                                        className="px-2 py-1 text-[10px] font-semibold bg-zinc-50 hover:bg-zinc-100 text-zinc-600 rounded-md border border-zinc-200 transition-all cursor-pointer flex items-center gap-1 active:scale-95 animate-none"
+                                        className="px-2 py-1 text-[10px] font-semibold bg-zinc-50 hover:bg-zinc-100 text-zinc-600 rounded-none border border-zinc-200 transition-all cursor-pointer flex items-center gap-1 active:scale-95 animate-none"
                                         title="Sửa công suất thiết kế & Định mức BHYT"
                                       >
                                         <Settings className="w-3 h-3 text-zinc-500" />
@@ -7722,7 +7722,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                           utilizationPercent: hasCustomUtil ? Math.round(u.utilizationYTD * 100) : null,
                                           actualCasesPerDay: hasCustomUtil ? u.avgCasesPerDay : null
                                         })}
-                                        className="px-2 py-1 text-[10px] font-semibold bg-tmmc-light/10 hover:bg-tmmc-light/15 text-tmmc-dark rounded-md border border-tmmc-light/20 transition-all cursor-pointer flex items-center gap-1 active:scale-95 animate-none"
+                                        className="px-2 py-1 text-[10px] font-semibold bg-tmmc-light/10 hover:bg-tmmc-light/15 text-tmmc-dark rounded-none border border-tmmc-light/20 transition-all cursor-pointer flex items-center gap-1 active:scale-95 animate-none"
                                         title="Nhập lượt thực tế / Hiệu suất hằng ngày"
                                       >
                                         <Activity className="w-3 h-3 text-tmmc-light" />
@@ -7751,7 +7751,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                                               }
                                             }
                                           }}
-                                          className="px-1.5 py-1 text-[10px] font-bold bg-red-50 hover:bg-red-100 text-red-600 rounded-md transition-colors cursor-pointer flex items-center gap-0.5 border border-red-150 animate-none"
+                                          className="px-1.5 py-1 text-[10px] font-bold bg-red-50 hover:bg-red-100 text-red-600 rounded-none transition-colors cursor-pointer flex items-center gap-0.5 border border-red-150 animate-none"
                                           title="Đặt lại mặc định"
                                         >
                                           <Trash2 className="w-3 h-3" />
@@ -7786,7 +7786,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 
                 {/* Left panel: Simulator */}
                 <div className="space-y-6">
-                  <div className="bg-zinc-50 p-6 rounded-xl border border-zinc-200/60 text-center">
+                  <div className="bg-zinc-50 p-6 rounded-none border border-zinc-200/60 text-center">
                     <QrCode className="w-16 h-16 text-zinc-900 mx-auto mb-4" />
                     <h4 className="font-extrabold text-zinc-900 text-sm">Hệ thống cấp phát mã QR tự động</h4>
                     <p className="text-xs text-zinc-500 mt-1 max-w-sm mx-auto">Tất cả trang thiết bị y tế sau khi hoàn thành Đăng ký Sổ tài sản đều được tích hợp tự động một mã QR truy xuất để dán vào thân máy.</p>
@@ -7806,11 +7806,11 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 </div>
 
                 {/* Right panel: Scan outcome */}
-                <div className="border border-zinc-200 rounded-xl p-6 bg-white flex flex-col justify-center">
+                <div className="border border-zinc-200 rounded-none p-6 bg-white flex flex-col justify-center">
                   {scannedDevice ? (
                     <div className="space-y-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 bg-zinc-100 rounded-lg overflow-hidden border border-zinc-200">
+                        <div className="w-16 h-16 bg-zinc-100 rounded-none overflow-hidden border border-zinc-200">
                           {scannedDevice.imageUrl ? (
                             <img src={scannedDevice.imageUrl} alt={scannedDevice.name} className="w-full h-full object-cover" />
                           ) : (
@@ -7875,14 +7875,14 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <h3 className="font-extrabold text-2xl text-zinc-900 tracking-tight">Báo cáo</h3>
                 </div>
                 {/* Report Sub-Tabs Navigation */}
-                <div className="flex gap-1 bg-zinc-100 p-1 rounded-lg">
+                <div className="flex gap-1 bg-zinc-100 p-1 rounded-none">
                   <button
                     onClick={() => {
                       setReportSubTab('xuat_nhap_ton');
                       setSelectedReportMetric('tong_nhap_moi');
                       setReportDetailSearch('');
                     }}
-                    className={`px-4 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${
+                    className={`px-4 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
                       reportSubTab === 'xuat_nhap_ton' 
                         ? 'bg-white text-zinc-900 shadow-sm' 
                         : 'text-zinc-500 hover:text-zinc-800'
@@ -7896,7 +7896,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       setSelectedReportMetric('yeu_cau_sua_chua');
                       setReportDetailSearch('');
                     }}
-                    className={`px-4 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${
+                    className={`px-4 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
                       reportSubTab === 'bao_tri_sua_chua' 
                         ? 'bg-white text-zinc-900 shadow-sm' 
                         : 'text-zinc-500 hover:text-zinc-800'
@@ -7910,7 +7910,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       setSelectedReportMetric('dang_van_hanh');
                       setReportDetailSearch('');
                     }}
-                    className={`px-4 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${
+                    className={`px-4 py-1.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
                       reportSubTab === 'su_dung' 
                         ? 'bg-white text-zinc-900 shadow-sm' 
                         : 'text-zinc-500 hover:text-zinc-800'
@@ -7922,13 +7922,13 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               </div>
 
               {/* Bộ lọc báo cáo */}
-              <div className="bg-white rounded-xl border border-zinc-200 p-5 shadow-sm space-y-4">
+              <div className="bg-white rounded-none border border-zinc-200 p-5 shadow-sm space-y-4">
                 <div>
                   <h4 className="font-black text-sm text-zinc-800">Bộ lọc báo cáo</h4>
                   <p className="text-xs text-zinc-400 mt-0.5 font-semibold">Chọn khoảng thời gian để xem báo cáo.</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center gap-2.5 bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2 text-xs font-bold text-zinc-700 shadow-2xs">
+                  <div className="flex items-center gap-2.5 bg-zinc-50 border border-zinc-200 rounded-none px-4 py-2 text-xs font-bold text-zinc-700 shadow-2xs">
                     <Calendar className="w-4 h-4 text-zinc-500" />
                     <span>
                       {reportPeriod === 'full_year_2026' ? 'Thg 1 01, 2026 - Thg 12 31, 2026' :
@@ -7943,7 +7943,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <select 
                     value={reportPeriod} 
                     onChange={(e) => setReportPeriod(e.target.value)}
-                    className="bg-white border border-zinc-200 rounded-lg px-3 py-2 text-xs font-bold text-zinc-600 focus:outline-none focus:ring-1 focus:ring-zinc-950 cursor-pointer shadow-2xs"
+                    className="bg-white border border-zinc-200 rounded-none px-3 py-2 text-xs font-bold text-zinc-600 focus:outline-none focus:ring-1 focus:ring-zinc-950 cursor-pointer shadow-2xs"
                   >
                     <option value="full_year_2026">Cả năm 2026</option>
                     <option value="q1_2026">Quý 1, 2026</option>
@@ -7961,7 +7961,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div 
                       onClick={() => setSelectedReportMetric('tong_nhap_moi')}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'tong_nhap_moi'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -7979,7 +7979,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
                     <div 
                       onClick={() => setSelectedReportMetric('gia_tri_nhap_kho')}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'gia_tri_nhap_kho'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -7999,7 +7999,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
                     <div 
                       onClick={() => setSelectedReportMetric('da_ban_giao')}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'da_ban_giao'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8017,7 +8017,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
                     <div 
                       onClick={() => setSelectedReportMetric('ton_kho_tong')}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'ton_kho_tong'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8101,7 +8101,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('yeu_cau_sua_chua');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'yeu_cau_sua_chua'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8125,7 +8125,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('ty_le_hoan_thanh_sc');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'ty_le_hoan_thanh_sc'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8149,7 +8149,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('ke_hoach_bao_tri');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'ke_hoach_bao_tri'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8173,7 +8173,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('ty_le_hoan_thanh_bt');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'ty_le_hoan_thanh_bt'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8197,7 +8197,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('tong_chi_phi_sc');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'tong_chi_phi_sc'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8221,7 +8221,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('chi_phi_tb_sc');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'chi_phi_tb_sc'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8245,7 +8245,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('co_ghi_nhan_chi_phi');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'co_ghi_nhan_chi_phi'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8269,7 +8269,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('thieu_chi_phi');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'thieu_chi_phi'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8363,7 +8363,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('dang_van_hanh');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'dang_van_hanh'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8384,7 +8384,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('su_dung_nhieu_nhat');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'su_dung_nhieu_nhat'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8407,7 +8407,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('hao_hong_nhieu');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'hao_hong_nhieu'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8430,7 +8430,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         setSelectedReportMetric('chi_so_hao_mon');
                         setReportDetailSearch('');
                       }}
-                      className={`rounded-xl border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
+                      className={`rounded-none border p-4 shadow-sm flex flex-col justify-between transition-all cursor-pointer ${
                         selectedReportMetric === 'chi_so_hao_mon'
                           ? 'bg-[#E6F0F2]/30 border-[#2B6D7D] ring-1 ring-[#2B6D7D]/30 font-bold'
                           : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-md'
@@ -8522,7 +8522,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                         placeholder="Tìm trong bảng báo cáo..."
                         value={reportDetailSearch}
                         onChange={(e) => setReportDetailSearch(e.target.value)}
-                        className="w-full pl-9 pr-8 py-1.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all placeholder:text-zinc-400"
+                        className="w-full pl-9 pr-8 py-1.5 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all placeholder:text-zinc-400"
                       />
                       {reportDetailSearch && (
                         <button
@@ -8661,7 +8661,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
           {/* ======================= TAB 13: NHẬT KÝ HOẠT ĐỘNG ======================= */}
           {activeSubTab === 'logs' && (
             <Card title="Nhật ký kiểm toán hoạt động trang thiết bị y tế">
-              <div className="bg-white rounded-xl overflow-hidden border border-zinc-200">
+              <div className="bg-white rounded-none overflow-hidden border border-zinc-200">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
@@ -8728,7 +8728,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
         {selectedDevice && (
           <div className="space-y-6">
             <div className="flex gap-4">
-              <div className="w-24 h-24 bg-zinc-100 rounded-xl border border-zinc-200 overflow-hidden shrink-0">
+              <div className="w-24 h-24 bg-zinc-100 rounded-none border border-zinc-200 overflow-hidden shrink-0">
                 {selectedDevice.imageUrl ? (
                   <img src={selectedDevice.imageUrl} alt={selectedDevice.name} className="w-full h-full object-cover" />
                 ) : (
@@ -8747,7 +8747,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             </div>
 
             {/* Depreciation Table */}
-            <div className="bg-zinc-50 p-4 rounded-xl border border-zinc-200/50">
+            <div className="bg-zinc-50 p-4 rounded-none border border-zinc-200/50">
               <h4 className="text-xs font-extrabold text-zinc-900 uppercase tracking-wider mb-3">Thông số Kế hoạch Khấu hao tháng/năm</h4>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                 <div>
@@ -8772,7 +8772,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             {/* Simulated schedule of straight-line monthly depreciation */}
             <div className="space-y-2">
               <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Bảng kế hoạch hao mòn tuyến tính (12 tháng gần nhất)</span>
-              <div className="max-h-48 overflow-y-auto border border-zinc-200 rounded-lg divide-y divide-zinc-100 text-xs">
+              <div className="max-h-48 overflow-y-auto border border-zinc-200 rounded-none divide-y divide-zinc-100 text-xs">
                 {Array.from({ length: 12 }).map((_, idx) => {
                   const mAmount = Math.round((selectedDevice.cost - selectedDevice.salvageValue) / selectedDevice.usefulLifeMonths);
                   const mDate = format(addMonths(parseISO(selectedDevice.purchaseDate), idx), 'MM/yyyy');
@@ -8841,7 +8841,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                           placeholder="Nhập tên thiết bị y tế..."
                           value={editingDevice.name}
                           onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, name: e.target.value }) : null)}
-                          className="w-full px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-semibold focus:outline-none focus:border-zinc-950"
+                          className="w-full px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-semibold focus:outline-none focus:border-zinc-950"
                           required
                         />
                       )}
@@ -8856,7 +8856,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Danh mục phân loại TBYT</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.categoryId}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, categoryId: e.target.value, categoryName: deviceCategories.find(c => c.id === e.target.value)?.name || '' }) : null)}
                     >
@@ -8906,7 +8906,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Nhà cung cấp / Đơn vị phân phối</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.supplier || ''}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, supplier: e.target.value }) : null)}
                     >
@@ -8926,7 +8926,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <input
                         type="text"
                         placeholder="Nhập tên nhà cung cấp khác..."
-                        className="w-full mt-1.5 px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                        className="w-full mt-1.5 px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                         onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, supplier: e.target.value }) : null)}
                       />
                     )}
@@ -8934,7 +8934,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Dạng sở hữu</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.ownershipType}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, ownershipType: e.target.value }) : null)}
                     >
@@ -8947,7 +8947,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Mức độ quan trọng</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.criticalityLevel}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, criticalityLevel: e.target.value }) : null)}
                     >
@@ -8966,7 +8966,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Nơi lắp đặt tại bệnh viện (Khoa/Phòng)</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.installationLocation || ''}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, installationLocation: e.target.value }) : null)}
                     >
@@ -8985,7 +8985,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Bên cung cấp dịch vụ bảo trì</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.serviceProvider}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, serviceProvider: e.target.value }) : null)}
                     >
@@ -8997,7 +8997,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Tần suất bảo trì định kì</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.pmFrequency}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, pmFrequency: e.target.value }) : null)}
                     >
@@ -9052,7 +9052,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Tình trạng thiết bị hiện tại</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.equipmentCondition}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, equipmentCondition: e.target.value }) : null)}
                     >
@@ -9064,7 +9064,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Khuyến nghị thay thế</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.replacementRecommended}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, replacementRecommended: e.target.value }) : null)}
                     >
@@ -9116,7 +9116,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Hợp đồng AMC/CMC</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.amcCoverage}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, amcCoverage: e.target.value }) : null)}
                     >
@@ -9128,7 +9128,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Đơn vị cung cấp AMC/CMC</label>
                     <select 
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                      className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                       value={editingDevice.amcProvider || ''}
                       onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, amcProvider: e.target.value }) : null)}
                     >
@@ -9146,7 +9146,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       <input
                         type="text"
                         placeholder="Nhập tên đơn vị AMC/CMC khác..."
-                        className="w-full mt-1.5 px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                        className="w-full mt-1.5 px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                         onChange={(e) => setEditingDevice(prev => prev ? ({ ...prev, amcProvider: e.target.value }) : null)}
                       />
                     )}
@@ -9221,7 +9221,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             <div className="space-y-1.5">
               <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Khoa/Phòng tiếp nhận</label>
               <select 
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold"
                 value={actionTargetDept}
                 onChange={(e) => setActionTargetDept(e.target.value)}
               >
@@ -9256,7 +9256,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             <div className="space-y-1.5">
               <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Nhân sự tiếp nhận</label>
               <select 
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold"
                 value={actionTargetUser}
                 onChange={(e) => setActionTargetUser(e.target.value)}
               >
@@ -9290,7 +9290,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             <div className="space-y-1.5">
               <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Khoa/Phòng tiếp nhận mới</label>
               <select 
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold"
                 value={actionTargetDept}
                 onChange={(e) => setActionTargetDept(e.target.value)}
               >
@@ -9328,7 +9328,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
           <div className="space-y-1.5">
             <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Thiết bị cần luân chuyển</label>
             {devices.length === 0 ? (
-              <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800 space-y-2">
+              <div className="bg-amber-50 border border-amber-200 rounded-none p-3 text-xs text-amber-800 space-y-2">
                 <p className="font-bold">Chưa có thiết bị nào trong kho lâm sàng!</p>
                 <p className="text-[11px]">Vui lòng nhập kho hoặc đăng ký thiết bị mới trước khi thực hiện luân chuyển.</p>
                 <button
@@ -9344,7 +9344,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               </div>
             ) : (
               <select
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
                 value={newTransferDeviceId}
                 onChange={(e) => setNewTransferDeviceId(e.target.value)}
                 required
@@ -9366,7 +9366,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
           <div className="space-y-1.5">
             <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Kiểu luân chuyển</label>
             <select
-              className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
+              className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
               value={newTransferType}
               onChange={(e) => setNewTransferType(e.target.value as any)}
               required
@@ -9382,7 +9382,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             <input
               type="text"
               placeholder="Ví dụ: Bệnh viện phụ sản TPCT, A Liệt,..."
-              className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+              className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
               value={newTransferToDept}
               onChange={(e) => setNewTransferToDept(e.target.value)}
               required
@@ -9393,7 +9393,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Lý do luân chuyển</label>
             <input
               type="text"
-              className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+              className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
               value={newTransferReason}
               onChange={(e) => setNewTransferReason(e.target.value)}
               required
@@ -9406,7 +9406,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <input
                 type="text"
                 placeholder="Tên cá nhân liên hệ"
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                 value={newTransferContact}
                 onChange={(e) => setNewTransferContact(e.target.value)}
               />
@@ -9416,7 +9416,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Hạn hoàn trả (tùy chọn)</label>
               <input
                 type="date"
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-mono font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-mono font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
                 value={newTransferReturnDate}
                 onChange={(e) => setNewTransferReturnDate(e.target.value)}
               />
@@ -9458,7 +9458,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             <div className="space-y-1.5">
               <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Chọn Thiết bị báo hỏng</label>
               <select 
-                className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                 value={selectedRepairDeviceId}
                 onChange={(e) => setSelectedRepairDeviceId(e.target.value)}
                 required
@@ -9496,7 +9496,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Loại hình</label>
                 <select 
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold"
                   value={actionType}
                   onChange={(e) => setActionType(e.target.value)}
                 >
@@ -9539,7 +9539,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Chọn phân loại nhóm thiết bị</label>
                 <select
-                  className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
+                  className="w-full px-3 py-2 rounded-none border border-zinc-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-950"
                   value={selectedCategoryId}
                   onChange={(e) => setSelectedCategoryId(e.target.value)}
                 >
@@ -9559,11 +9559,11 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       placeholder="Ví dụ: Máy đo điện tim 3 kênh..."
                       value={newStandardName}
                       onChange={(e) => setNewStandardName(e.target.value)}
-                      className="flex-1 min-w-0 px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-semibold focus:outline-none focus:border-zinc-950"
+                      className="flex-1 min-w-0 px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-semibold focus:outline-none focus:border-zinc-950"
                     />
                     <button
                       type="submit"
-                      className="shrink-0 px-3 py-1.5 bg-zinc-950 hover:bg-zinc-850 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                      className="shrink-0 px-3 py-1.5 bg-zinc-950 hover:bg-zinc-850 text-white rounded-none text-xs font-bold transition-colors cursor-pointer"
                     >
                       Thêm
                     </button>
@@ -9573,13 +9573,13 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             </div>
 
             {selectedCategoryId === 'all' && (
-              <div className="bg-amber-50 border border-amber-200/50 rounded-lg p-2.5 text-[11px] font-bold text-amber-800 flex items-center gap-1.5">
+              <div className="bg-amber-50 border border-amber-200/50 rounded-none p-2.5 text-[11px] font-bold text-amber-800 flex items-center gap-1.5">
                 <Info className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>Vui lòng chọn một phân loại cụ thể để thêm mới tên thiết bị chuẩn.</span>
               </div>
             )}
 
-            <div className="border border-zinc-200 rounded-xl overflow-hidden bg-zinc-50">
+            <div className="border border-zinc-200 rounded-none overflow-hidden bg-zinc-50">
               <div className="bg-zinc-100/50 px-4 py-2 border-b border-zinc-200 flex justify-between items-center">
                 <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Danh sách tên mẫu</span>
                 <span className="text-[10px] font-bold text-zinc-400 bg-white border border-zinc-200 px-2 py-0.5 rounded-full">
@@ -9683,14 +9683,14 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <button 
                 type="button" 
                 onClick={() => setDeviceToDelete(null)}
-                className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold rounded-none transition-colors cursor-pointer"
               >
                 Hủy
               </button>
               <button 
                 type="button" 
                 onClick={executeDeleteDevice}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-none transition-colors cursor-pointer"
               >
                 Xác nhận xóa
               </button>
@@ -9717,14 +9717,14 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             <button 
               type="button" 
               onClick={() => setShowDeleteAllConfirm(false)}
-              className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold rounded-lg transition-colors cursor-pointer"
+              className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold rounded-none transition-colors cursor-pointer"
             >
               Hủy
             </button>
             <button 
               type="button" 
               onClick={executeDeleteAllDevices}
-              className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+              className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-none transition-colors cursor-pointer"
             >
               Xác nhận xóa tất cả
             </button>
@@ -9798,7 +9798,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 type="text"
                 value={editingTransfer.toDeptName}
                 onChange={(e) => setEditingTransfer(prev => prev ? ({ ...prev, toDeptName: e.target.value }) : null)}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                 required
               />
             </div>
@@ -9809,7 +9809,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 type="text"
                 value={editingTransfer.reason}
                 onChange={(e) => setEditingTransfer(prev => prev ? ({ ...prev, reason: e.target.value }) : null)}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                 required
               />
             </div>
@@ -9820,7 +9820,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 type="text"
                 value={editingTransfer.contactPerson || ''}
                 onChange={(e) => setEditingTransfer(prev => prev ? ({ ...prev, contactPerson: e.target.value }) : null)}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
               />
             </div>
 
@@ -9834,7 +9834,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   const formatted = val ? val.split('-').reverse().join('/') : '—';
                   setEditingTransfer(prev => prev ? ({ ...prev, returnDate: formatted }) : null);
                 }}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer"
               />
             </div>
             
@@ -9850,7 +9850,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
       {/* Xác nhận xóa phiếu luân chuyển */}
       <Modal isOpen={!!transferToDelete} onClose={() => setTransferToDelete(null)} title="Xác nhận xóa phiếu luân chuyển" maxWidth="max-w-md">
         <div className="p-4 space-y-4">
-          <div className="flex items-center gap-3 text-amber-600 bg-amber-50 p-3 rounded-lg border border-amber-200">
+          <div className="flex items-center gap-3 text-amber-600 bg-amber-50 p-3 rounded-none border border-amber-200">
             <AlertTriangle className="w-5 h-5 flex-shrink-0" />
             <p className="text-sm font-bold">Hành động này không thể hoàn tác.</p>
           </div>
@@ -9907,7 +9907,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
 
             <div>
               <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Chi tiết sự cố / hỏng hóc</label>
-              <div className="text-sm font-bold text-zinc-900 whitespace-pre-wrap bg-zinc-50 p-3 rounded-lg border border-zinc-200/50 mt-1">{viewingRepair.description}</div>
+              <div className="text-sm font-bold text-zinc-900 whitespace-pre-wrap bg-zinc-50 p-3 rounded-none border border-zinc-200/50 mt-1">{viewingRepair.description}</div>
             </div>
             
             <div className="grid grid-cols-2 gap-4">
@@ -9951,7 +9951,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                   type="text"
                   value={editingRepair.technicianName || ''}
                   onChange={(e) => setEditingRepair(prev => prev ? ({ ...prev, technicianName: e.target.value }) : null)}
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                   placeholder="Tên kỹ sư / Đơn vị"
                 />
               </div>
@@ -9965,7 +9965,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     const val = e.target.value;
                     setEditingRepair(prev => prev ? ({ ...prev, repairCost: val ? Number(val) : undefined }) : null);
                   }}
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                   placeholder="Chi phí (VND)"
                 />
               </div>
@@ -9982,7 +9982,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
       {/* Xác nhận xóa yêu cầu sửa chữa */}
       <Modal isOpen={!!repairToDelete} onClose={() => setRepairToDelete(null)} title="Xác nhận xóa phiếu sửa chữa" maxWidth="max-w-md">
         <div className="p-4 space-y-4">
-          <div className="flex items-center gap-3 text-amber-600 bg-amber-50 p-3 rounded-lg border border-amber-200">
+          <div className="flex items-center gap-3 text-amber-600 bg-amber-50 p-3 rounded-none border border-amber-200">
             <AlertTriangle className="w-5 h-5 flex-shrink-0" />
             <p className="text-sm font-bold">Hành động này không thể hoàn tác.</p>
           </div>
@@ -10059,7 +10059,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             {viewingMaintenance.notes && (
               <div>
                 <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Ghi chú thêm</label>
-                <div className="text-sm font-medium text-zinc-700 bg-zinc-50 p-3 rounded-lg border border-zinc-200/50 mt-1 whitespace-pre-wrap">{viewingMaintenance.notes}</div>
+                <div className="text-sm font-medium text-zinc-700 bg-zinc-50 p-3 rounded-none border border-zinc-200/50 mt-1 whitespace-pre-wrap">{viewingMaintenance.notes}</div>
               </div>
             )}
 
@@ -10078,7 +10078,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Hình thức bảo dưỡng</label>
                 <select 
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                   value={editingMaintenance.maintenanceType}
                   onChange={(e) => setEditingMaintenance(prev => prev ? ({ ...prev, maintenanceType: e.target.value as any }) : null)}
                   required
@@ -10091,7 +10091,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Trạng thái</label>
                 <select 
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                   value={editingMaintenance.status}
                   onChange={(e) => setEditingMaintenance(prev => prev ? ({ ...prev, status: e.target.value as any }) : null)}
                   required
@@ -10108,7 +10108,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Ngày dự kiến</label>
                 <input 
                   type="date"
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                   value={editingMaintenance.scheduledDate}
                   onChange={(e) => setEditingMaintenance(prev => prev ? ({ ...prev, scheduledDate: e.target.value }) : null)}
                   required
@@ -10118,7 +10118,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Ngày thực hiện</label>
                 <input 
                   type="date"
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                   value={editingMaintenance.performedDate || ''}
                   onChange={(e) => setEditingMaintenance(prev => prev ? ({ ...prev, performedDate: e.target.value }) : null)}
                 />
@@ -10130,7 +10130,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Người thực hiện</label>
                 <input 
                   type="text"
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                   value={editingMaintenance.performedBy || ''}
                   onChange={(e) => setEditingMaintenance(prev => prev ? ({ ...prev, performedBy: e.target.value }) : null)}
                   placeholder="Kỹ sư thực hiện"
@@ -10140,7 +10140,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Chi phí thực hiện (VND)</label>
                 <input 
                   type="number"
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                   value={editingMaintenance.cost !== undefined ? editingMaintenance.cost : ''}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -10155,7 +10155,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block">Kết quả nghiệm thu</label>
               <input 
                 type="text"
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                 value={editingMaintenance.result || ''}
                 onChange={(e) => setEditingMaintenance(prev => prev ? ({ ...prev, result: e.target.value }) : null)}
                 placeholder="VD: Đạt yêu cầu kỹ thuật lâm sàng"
@@ -10184,7 +10184,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
       {/* Xác nhận xóa bảo trì */}
       <Modal isOpen={!!maintenanceToDelete} onClose={() => setMaintenanceToDelete(null)} title="Xác nhận xóa phiếu bảo trì" maxWidth="max-w-md">
         <div className="p-4 space-y-4">
-          <div className="flex items-center gap-3 text-amber-600 bg-amber-50 p-3 rounded-lg border border-amber-200">
+          <div className="flex items-center gap-3 text-amber-600 bg-amber-50 p-3 rounded-none border border-amber-200">
             <AlertTriangle className="w-5 h-5 flex-shrink-0" />
             <p className="text-sm font-bold">Hành động này không thể hoàn tác.</p>
           </div>
@@ -10209,7 +10209,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
           maxWidth="max-w-md"
         >
           <div className="space-y-4 p-4">
-            <div className="p-3 bg-zinc-50 rounded-lg border border-zinc-200">
+            <div className="p-3 bg-zinc-50 rounded-none border border-zinc-200">
               <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">Khoa phòng</div>
               <div className="text-sm font-extrabold text-zinc-900 mt-0.5">{editingQuota.deptName}</div>
               <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider mt-2.5">Nhóm thiết bị</div>
@@ -10223,7 +10223,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <input
                 type="number"
                 min={0}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                 value={editingQuota.quotaLimit}
                 onChange={(e) => setEditingQuota({
                   ...editingQuota,
@@ -10272,7 +10272,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               </label>
               <input
                 type="text"
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                 value={acceptingRepair.technicianName}
                 onChange={(e) => setAcceptingRepair({
                   ...acceptingRepair,
@@ -10321,7 +10321,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <input
                 type="number"
                 min={0}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                 value={completingRepair.cost || ''}
                 onChange={(e) => setCompletingRepair({
                   ...completingRepair,
@@ -10365,7 +10365,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
               <input
                 type="number"
                 min={0}
-                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
+                className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all"
                 value={completingMaintenance.cost || ''}
                 onChange={(e) => setCompletingMaintenance({
                   ...completingMaintenance,
@@ -10399,7 +10399,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
           maxWidth="max-w-md"
         >
           <div className="space-y-4 p-4">
-            <div className="p-3 bg-zinc-50 rounded-lg border border-zinc-200">
+            <div className="p-3 bg-zinc-50 rounded-none border border-zinc-200">
               <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">Nhóm Thiết Bị</div>
               <div className="text-xs font-semibold text-zinc-500 mt-1">{editingCapacityItem.categoryName}</div>
               <div className="text-sm font-bold text-zinc-900 mt-0.5">
@@ -10415,7 +10415,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <input
                   type="number"
                   min={1}
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all animate-none"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all animate-none"
                   value={editingCapacityItem.capacityPerDay}
                   onChange={(e) => setEditingCapacityItem({
                     ...editingCapacityItem,
@@ -10432,7 +10432,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                 <input
                   type="number"
                   min={0}
-                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all animate-none"
+                  className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all animate-none"
                   value={editingCapacityItem.shiCapacity === null ? '' : editingCapacityItem.shiCapacity}
                   onChange={(e) => setEditingCapacityItem({
                     ...editingCapacityItem,
@@ -10494,13 +10494,13 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
           maxWidth="max-w-md"
         >
           <div className="space-y-4 p-4">
-            <div className="p-3 bg-zinc-50 rounded-lg border border-zinc-200">
+            <div className="p-3 bg-zinc-50 rounded-none border border-zinc-200">
               <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">TBYT vận hành</div>
               <div className="text-xs font-semibold text-zinc-500 mt-1">{editingUtilizationItem.categoryName}</div>
               <div className="text-sm font-bold text-zinc-900 mt-0.5">
                 {editingUtilizationItem.deviceName} {editingUtilizationItem.model ? `(${editingUtilizationItem.model})` : ''}
               </div>
-              <div className="text-[10px] font-bold text-tmmc-light uppercase tracking-widest mt-2 flex items-center gap-1.5 bg-tmmc-light/10/80 px-2 py-1 rounded-md border border-tmmc-light/20">
+              <div className="text-[10px] font-bold text-tmmc-light uppercase tracking-widest mt-2 flex items-center gap-1.5 bg-tmmc-light/10/80 px-2 py-1 rounded-none border border-tmmc-light/20">
                 <span>Công suất thiết kế của nhóm: {
                   (() => {
                     const matchedCap = utilizationData.find(u => u.id === editingUtilizationItem.id);
@@ -10511,7 +10511,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
             </div>
             
             <div className="space-y-4">
-              <div className="p-3.5 bg-amber-50/50 border border-amber-100 rounded-lg">
+              <div className="p-3.5 bg-amber-50/50 border border-amber-100 rounded-none">
                 <span className="text-[10px] font-bold text-amber-800 uppercase tracking-widest block mb-2">Phương thức nhập</span>
                 <div className="flex gap-4">
                   <label className="flex items-center gap-2 text-xs font-semibold text-zinc-700 cursor-pointer">
@@ -10536,7 +10536,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                     type="number"
                     min={0}
                     step="any"
-                    className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all animate-none"
+                    className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all animate-none"
                     value={editingUtilizationItem.actualCasesPerDay === null ? '' : editingUtilizationItem.actualCasesPerDay}
                     onChange={(e) => {
                       const cases = e.target.value === '' ? null : Math.max(0, parseFloat(e.target.value) || 0);
@@ -10563,7 +10563,7 @@ export const MedicalEquipmentManagement: React.FC<MedicalEquipmentManagementProp
                       type="number"
                       min={0}
                       max={550}
-                      className="w-full pl-3 pr-8 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all animate-none"
+                      className="w-full pl-3 pr-8 py-2 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none focus:ring-1 focus:ring-zinc-950 transition-all animate-none"
                       value={editingUtilizationItem.utilizationPercent === null ? '' : editingUtilizationItem.utilizationPercent}
                       onChange={(e) => {
                         const pct = e.target.value === '' ? null : Math.max(0, parseInt(e.target.value) || 0);

@@ -221,7 +221,7 @@ export const MailboxView: React.FC<MailboxViewProps> = ({
   return (
     <div className="space-y-3 text-xs">
       {/* Mailbox Header */}
-      <div className="flex items-center justify-between bg-white p-3 rounded-lg border border-zinc-200 shadow-2xs">
+      <div className="flex items-center justify-between bg-white p-3 rounded-none border border-zinc-200 shadow-2xs">
         <div className="flex items-center gap-3">
           <Mail className="w-5 h-5 text-rose-600" />
           <div>
@@ -253,7 +253,7 @@ export const MailboxView: React.FC<MailboxViewProps> = ({
       {/* Main Mail Grid */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
         {/* Left Folders Sidebar */}
-        <div className="bg-white p-3 rounded-lg border border-zinc-200 space-y-3">
+        <div className="bg-white p-3 rounded-none border border-zinc-200 space-y-3">
           <div className="flex items-center justify-between border-b pb-2">
             <span className="font-black text-xs text-zinc-800 uppercase">Thư mục</span>
             <span className="text-[10px] bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded font-extrabold">
@@ -301,7 +301,7 @@ export const MailboxView: React.FC<MailboxViewProps> = ({
         </div>
 
         {/* Right Mail List */}
-        <div className="md:col-span-3 bg-white rounded-lg border border-zinc-200 p-3 space-y-3">
+        <div className="md:col-span-3 bg-white rounded-none border border-zinc-200 p-3 space-y-3">
           {/* Search bar inside list */}
           <div className="flex items-center justify-between gap-2 border-b pb-2">
             <div className="relative flex-1">
@@ -387,7 +387,7 @@ export const MailboxView: React.FC<MailboxViewProps> = ({
       {/* ✍️ COMPOSE EMAIL MODAL */}
       {showComposeModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-2xl w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-none max-w-2xl w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b pb-3">
               <div className="flex items-center gap-2">
                 <Send className="w-5 h-5 text-rose-600" />
@@ -533,7 +533,7 @@ export const MailboxView: React.FC<MailboxViewProps> = ({
       {/* ⚙️ SMTP CONFIGURATION MODAL */}
       {showSmtpModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-xl w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-none max-w-xl w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b pb-3">
               <div className="flex items-center gap-2">
                 <Settings className="w-5 h-5 text-rose-600" />
@@ -674,7 +674,7 @@ export const MailboxView: React.FC<MailboxViewProps> = ({
       {/* 👁️ VIEW EMAIL DETAIL MODAL */}
       {viewingEmail && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-2xl w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-none max-w-2xl w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b pb-3">
               <div>
                 <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">

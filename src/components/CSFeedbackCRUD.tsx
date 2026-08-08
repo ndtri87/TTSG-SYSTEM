@@ -413,7 +413,7 @@ export const CSFeedbackCRUD: React.FC<CSFeedbackCRUDProps> = ({
     <div className="space-y-3 font-sans text-xs">
       {/* STATS HEADER CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-        <div className="bg-white p-3 rounded-lg border border-zinc-200 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-3 rounded-none border border-zinc-200 shadow-2xs flex items-center justify-between">
           <div>
             <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Tổng phiếu tiếp nhận</p>
             <p className="text-xl font-black text-zinc-900">{stats.total}</p>
@@ -423,7 +423,7 @@ export const CSFeedbackCRUD: React.FC<CSFeedbackCRUDProps> = ({
           </div>
         </div>
 
-        <div className="bg-white p-3 rounded-lg border border-emerald-200 bg-emerald-50/30 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-3 rounded-none border border-emerald-200 bg-emerald-50/30 shadow-2xs flex items-center justify-between">
           <div>
             <p className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Đã giải quyết</p>
             <p className="text-xl font-black text-emerald-900">{stats.resolved}</p>
@@ -433,7 +433,7 @@ export const CSFeedbackCRUD: React.FC<CSFeedbackCRUDProps> = ({
           </div>
         </div>
 
-        <div className="bg-white p-3 rounded-lg border border-amber-200 bg-amber-50/30 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-3 rounded-none border border-amber-200 bg-amber-50/30 shadow-2xs flex items-center justify-between">
           <div>
             <p className="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Chưa giải quyết (BV)</p>
             <p className="text-xl font-black text-amber-900">{stats.pendingHospital}</p>
@@ -443,7 +443,7 @@ export const CSFeedbackCRUD: React.FC<CSFeedbackCRUDProps> = ({
           </div>
         </div>
 
-        <div className="bg-white p-3 rounded-lg border border-blue-200 bg-blue-50/30 shadow-2xs flex items-center justify-between">
+        <div className="bg-white p-3 rounded-none border border-blue-200 bg-blue-50/30 shadow-2xs flex items-center justify-between">
           <div>
             <p className="text-[10px] font-bold text-blue-700 uppercase tracking-wider">Chờ KH phản hồi</p>
             <p className="text-xl font-black text-blue-900">{stats.pendingClient}</p>
@@ -453,7 +453,7 @@ export const CSFeedbackCRUD: React.FC<CSFeedbackCRUDProps> = ({
           </div>
         </div>
 
-        <div className="bg-white p-3 rounded-lg border border-rose-200 bg-rose-50/30 shadow-2xs flex items-center justify-between col-span-2 sm:col-span-1">
+        <div className="bg-white p-3 rounded-none border border-rose-200 bg-rose-50/30 shadow-2xs flex items-center justify-between col-span-2 sm:col-span-1">
           <div>
             <p className="text-[10px] font-bold text-rose-700 uppercase tracking-wider">Cần phản hồi ngay</p>
             <p className="text-xl font-black text-rose-900">{stats.urgent}</p>
@@ -465,7 +465,7 @@ export const CSFeedbackCRUD: React.FC<CSFeedbackCRUDProps> = ({
       </div>
 
       {/* FILTER & TOOLBAR BOARD */}
-      <div className="bg-white p-3 rounded-lg border border-zinc-200 shadow-xs space-y-2.5">
+      <div className="bg-white p-3 rounded-none border border-zinc-200 shadow-xs space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 bg-rose-600 inline-block rounded-xs"></span>
@@ -584,7 +584,7 @@ export const CSFeedbackCRUD: React.FC<CSFeedbackCRUDProps> = ({
       </div>
 
       {/* FULL DATA TABLE WITH ALL 17 SHEET COLUMNS */}
-      <div className="bg-white rounded-lg border border-zinc-200 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-none border border-zinc-200 shadow-xs overflow-hidden">
         <div className="p-2.5 bg-zinc-50 border-b border-zinc-200 flex items-center justify-between text-xs font-bold text-zinc-700">
           <span>Danh sách kết quả ({filteredList.length} / {feedbacks.length} phiếu)</span>
           {(filterPatientType !== 'all' || filterChannel !== 'all' || filterDepartment !== 'all' || filterPriority !== 'all' || filterStatus !== 'all' || filterCS !== 'all' || searchTerm) && (
@@ -784,7 +784,7 @@ export const CSFeedbackCRUD: React.FC<CSFeedbackCRUDProps> = ({
       {/* ➕ MODAL ADD / EDIT WITH ALL 17 FIELDS */}
       {showAddEditModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-lg max-w-3xl w-full p-5 shadow-2xl space-y-3 border border-zinc-200 max-h-[90vh] overflow-y-auto custom-scrollbar">
+          <div className="bg-white rounded-none max-w-3xl w-full p-5 shadow-2xl space-y-3 border border-zinc-200 max-h-[90vh] overflow-y-auto custom-scrollbar">
             <div className="flex items-center justify-between border-b pb-2">
               <h3 className="font-extrabold text-sm text-zinc-900 flex items-center gap-1.5 uppercase">
                 <Edit3 className="w-4 h-4 text-amber-600" />
@@ -1056,7 +1056,7 @@ export const CSFeedbackCRUD: React.FC<CSFeedbackCRUDProps> = ({
       {/* 👁️ DETAIL VIEW MODAL */}
       {showDetailModal && viewingItem && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-lg max-w-xl w-full p-5 shadow-2xl space-y-3 border border-zinc-200 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-none max-w-xl w-full p-5 shadow-2xl space-y-3 border border-zinc-200 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b pb-2">
               <div>
                 <span className="font-mono text-xs text-zinc-400 font-bold">Phiếu CSKH #{viewingItem.codeNumber || ''}</span>

@@ -553,7 +553,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
   }, [rooms, searchRoomQuery]);
 
   return (
-    <div className="flex bg-white rounded-3xl border border-zinc-200/60 shadow-xl overflow-hidden h-[calc(100vh-140px)] select-none">
+    <div className="flex bg-white rounded-none border border-zinc-200/60 shadow-xl overflow-hidden h-[calc(100vh-140px)] select-none">
       
       {/* LEFT CHAT SIDEBAR (CONTACTS & CHANNELS) */}
       <div className="w-80 border-r border-zinc-100 flex flex-col h-full bg-zinc-50/20">
@@ -607,7 +607,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                 placeholder="Tìm kiếm" 
                 value={searchRoomQuery}
                 onChange={(e) => setSearchRoomQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-1.5 bg-zinc-100 rounded-lg text-[13px] focus:outline-none focus:bg-white border border-transparent focus:border-[#0068FF] transition-all"
+                className="w-full pl-9 pr-4 py-1.5 bg-zinc-100 rounded-none text-[13px] focus:outline-none focus:bg-white border border-transparent focus:border-[#0068FF] transition-all"
               />
             </div>
           ) : (
@@ -618,7 +618,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                 placeholder="Tìm kiếm" 
                 value={searchContactQuery}
                 onChange={(e) => setSearchContactQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-1.5 bg-zinc-100 rounded-lg text-[13px] focus:outline-none focus:bg-white border border-transparent focus:border-[#0068FF] transition-all"
+                className="w-full pl-9 pr-4 py-1.5 bg-zinc-100 rounded-none text-[13px] focus:outline-none focus:bg-white border border-transparent focus:border-[#0068FF] transition-all"
               />
             </div>
           )}
@@ -815,7 +815,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                 </button>
                 <button className="p-2 rounded-full text-zinc-600 hover:bg-zinc-100 transition-all" title="Thông tin hội thoại">
                   <span className="w-6 h-6 flex items-center justify-center">
-                    <div className="w-5 h-4 border-[1.5px] border-current rounded-sm flex flex-col items-center justify-center gap-0.5">
+                    <div className="w-5 h-4 border-[1.5px] border-current rounded-none flex flex-col items-center justify-center gap-0.5">
                       <div className="w-2.5 h-[1.5px] bg-current rounded-full"></div>
                       <div className="w-2.5 h-[1.5px] bg-current rounded-full"></div>
                     </div>
@@ -857,7 +857,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                   <span className="truncate italic">"{pinnedMessages[pinnedMessages.length - 1].content}"</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-[9px] font-black uppercase text-amber-600 bg-amber-100 px-2 py-0.5 rounded-lg">Tổng {pinnedMessages.length} tin ghim</span>
+                  <span className="text-[9px] font-black uppercase text-amber-600 bg-amber-100 px-2 py-0.5 rounded-none">Tổng {pinnedMessages.length} tin ghim</span>
                 </div>
               </div>
             )}
@@ -878,7 +878,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                     >
                       {/* User profile picture */}
                       {!isMe && (
-                        <div className="w-9 h-9 rounded-xl flex-shrink-0 bg-zinc-200 text-zinc-700 overflow-hidden flex items-center justify-center font-bold text-xs select-none">
+                        <div className="w-9 h-9 rounded-none flex-shrink-0 bg-zinc-200 text-zinc-700 overflow-hidden flex items-center justify-center font-bold text-xs select-none">
                           {msg.senderPhotoURL ? (
                             <img src={msg.senderPhotoURL} alt="Sender" className="w-full h-full object-cover" />
                           ) : (
@@ -914,14 +914,14 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                             <div className="opacity-0 group-hover:opacity-100 flex items-center gap-1.5 transition-opacity text-zinc-400">
                               <button 
                                 onClick={() => handleTogglePin(msg)}
-                                className={`p-1 hover:bg-zinc-100 rounded-lg transition-transform hover:text-zinc-600 ${msg.isPinned ? 'text-amber-500 hover:text-amber-600' : ''}`}
+                                className={`p-1 hover:bg-zinc-100 rounded-none transition-transform hover:text-zinc-600 ${msg.isPinned ? 'text-amber-500 hover:text-amber-600' : ''}`}
                                 title="Ghim tin nhắn"
                               >
                                 <Pin className="w-3.5 h-3.5 rotate-45" />
                               </button>
                               <button 
                                 onClick={() => handleDeleteMessage(msg.id)}
-                                className="p-1 hover:bg-zinc-100 hover:text-rose-600 rounded-lg transition-transform"
+                                className="p-1 hover:bg-zinc-100 hover:text-rose-600 rounded-none transition-transform"
                                 title="Xóa tin nhắn"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -932,8 +932,8 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                           {/* Mess Bubble itself */}
                           <div className={`p-3 text-[15px] leading-relaxed relative max-w-[85%] sm:max-w-md lg:max-w-lg shadow-sm border ${
                             isMe 
-                              ? 'bg-[#E5EFFF] text-zinc-900 rounded-2xl rounded-tr-sm border-tmmc-light/20' 
-                              : 'bg-white text-zinc-900 rounded-2xl rounded-tl-sm border-zinc-200'
+                              ? 'bg-[#E5EFFF] text-zinc-900 rounded-none rounded-tr-none border-tmmc-light/20' 
+                              : 'bg-white text-zinc-900 rounded-none rounded-tl-none border-zinc-200'
                           } ${msg.isPinned ? 'border-amber-300 shadow-sm bg-amber-50/20' : ''}`}>
                             
                             {/* Pinned label indicators */}
@@ -946,16 +946,16 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
 
                             {/* Message is image */}
                             {msg.type === 'image' && msg.fileUrl && (
-                              <div className="space-y-1.5 max-w-sm overflow-hidden rounded-xl border border-zinc-200 shadow-md">
-                                <img src={msg.fileUrl} alt="Attachments" className="max-h-60 w-auto object-cover rounded-xl" />
+                              <div className="space-y-1.5 max-w-sm overflow-hidden rounded-none border border-zinc-200 shadow-md">
+                                <img src={msg.fileUrl} alt="Attachments" className="max-h-60 w-auto object-cover rounded-none" />
                                 {msg.content && <p className="p-1 bg-white/70 text-zinc-800">{msg.content}</p>}
                               </div>
                             )}
 
                             {/* Message is document files */}
                             {msg.type === 'file' && msg.fileUrl && (
-                              <div className="flex items-center gap-3 bg-zinc-900/10 dark:bg-white/10 p-2.5 rounded-xl border border-zinc-200 max-w-sm">
-                                <div className="p-2 bg-tmmc-dark/20 text-tmmc-light rounded-xl">
+                              <div className="flex items-center gap-3 bg-zinc-900/10 dark:bg-white/10 p-2.5 rounded-none border border-zinc-200 max-w-sm">
+                                <div className="p-2 bg-tmmc-dark/20 text-tmmc-light rounded-none">
                                   <FileText className="w-5 h-5" />
                                 </div>
                                 <div className="flex-1 min-w-0 pr-2">
@@ -965,7 +965,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                                 <a 
                                   href={msg.fileUrl} 
                                   download={msg.fileName}
-                                  className="p-1.5 bg-zinc-200 hover:bg-zinc-300 hover:text-black rounded-lg text-zinc-600"
+                                  className="p-1.5 bg-zinc-200 hover:bg-zinc-300 hover:text-black rounded-none text-zinc-600"
                                   title="Tải tệp tin"
                                 >
                                   <Download className="w-3.5 h-3.5" />
@@ -1013,7 +1013,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                             <div className="opacity-0 group-hover:opacity-100 flex items-center gap-1.5 transition-opacity text-zinc-400">
                               <button 
                                 onClick={() => handleTogglePin(msg)}
-                                className={`p-1 hover:bg-zinc-100 rounded-lg transition-transform hover:text-zinc-600 ${msg.isPinned ? 'text-amber-500 hover:text-amber-600' : ''}`}
+                                className={`p-1 hover:bg-zinc-100 rounded-none transition-transform hover:text-zinc-600 ${msg.isPinned ? 'text-amber-500 hover:text-amber-600' : ''}`}
                                 title="Ghim tin nhắn"
                               >
                                 <Pin className="w-3.5 h-3.5 rotate-45" />
@@ -1040,7 +1040,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                               {canDeleteChat && (
                                 <button 
                                   onClick={() => handleDeleteMessage(msg.id)}
-                                  className="p-1 hover:bg-zinc-100 hover:text-rose-600 rounded-lg transition-transform"
+                                  className="p-1 hover:bg-zinc-100 hover:text-rose-600 rounded-none transition-transform"
                                   title="Xóa tin nhắn (Quyền Admin)"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1055,7 +1055,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                 })
               ) : (
                 <div className="h-full flex flex-col items-center justify-center text-center text-zinc-400 p-8 py-20 space-y-3">
-                  <div className="w-16 h-16 bg-zinc-50 rounded-3xl flex items-center justify-center border border-zinc-100 shadow-inner">
+                  <div className="w-16 h-16 bg-zinc-50 rounded-none flex items-center justify-center border border-zinc-100 shadow-inner">
                     <MessageSquare className="w-8 h-8 text-zinc-300" />
                   </div>
                   <div>
@@ -1073,12 +1073,12 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
               
               {/* CURRENT LOADED ATTACHMENT DETAILS */}
               {attachedFile && (
-                <div className="mb-3 p-3 bg-zinc-50 border border-zinc-200 rounded-2xl flex items-center justify-between mx-14">
+                <div className="mb-3 p-3 bg-zinc-50 border border-zinc-200 rounded-none flex items-center justify-between mx-14">
                   <div className="flex items-center gap-2.5 truncate">
                     {attachedFile.type.startsWith('image/') ? (
-                      <img src={attachedFile.url} alt="Attachment Thumbnail" className="w-10 h-10 object-cover rounded-lg border border-zinc-200" />
+                      <img src={attachedFile.url} alt="Attachment Thumbnail" className="w-10 h-10 object-cover rounded-none border border-zinc-200" />
                     ) : (
-                      <div className="p-2 bg-tmmc-light/10 text-tmmc-light rounded-lg">
+                      <div className="p-2 bg-tmmc-light/10 text-tmmc-light rounded-none">
                         <FileText className="w-5 h-5" />
                       </div>
                     )}
@@ -1102,7 +1102,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                   <button 
                     type="button"
                     onClick={() => imageInputRef.current?.click()}
-                    className="p-2 text-zinc-600 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-lg transition-all"
+                    className="p-2 text-zinc-600 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-none transition-all"
                     title="Đính kèm Hình ảnh"
                   >
                     <ImageIcon className="w-[20px] h-[20px]" />
@@ -1110,7 +1110,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                   <button 
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="p-2 text-zinc-600 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-lg transition-all"
+                    className="p-2 text-zinc-600 hover:text-tmmc-light hover:bg-tmmc-light/10 rounded-none transition-all"
                     title="Đính kèm Tài liệu"
                   >
                     <Paperclip className="w-[20px] h-[20px]" />
@@ -1160,7 +1160,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                       </button>
                       
                       {showEmojiPicker && (
-                        <div className="absolute bottom-12 right-0 bg-white border border-zinc-200/80 rounded-2xl p-3 shadow-xl z-50 flex flex-wrap gap-2 w-56 animate-in fade-in slide-in-from-bottom-3 duration-150">
+                        <div className="absolute bottom-12 right-0 bg-white border border-zinc-200/80 rounded-none p-3 shadow-xl z-50 flex flex-wrap gap-2 w-56 animate-in fade-in slide-in-from-bottom-3 duration-150">
                           {emojis.map((em) => (
                             <button 
                               key={em}
@@ -1181,7 +1181,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                     <button 
                       type="submit" 
                       disabled={!newMessage.trim() && !attachedFile}
-                      className="text-[#0068FF] disabled:text-zinc-300 p-2 uppercase text-sm font-semibold tracking-wide hover:bg-tmmc-light/10 rounded-lg transition-colors"
+                      className="text-[#0068FF] disabled:text-zinc-300 p-2 uppercase text-sm font-semibold tracking-wide hover:bg-tmmc-light/10 rounded-none transition-colors"
                     >
                       Gửi
                     </button>
@@ -1209,7 +1209,7 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-[2rem] p-8 max-w-md w-full shadow-2xl border border-zinc-100"
+              className="bg-white rounded-none p-8 max-w-md w-full shadow-2xl border border-zinc-100"
             >
               <div className="flex items-center justify-between border-b border-zinc-100 pb-4 mb-6">
                 <div>
@@ -1243,9 +1243,9 @@ export const ChatManagement: React.FC<ChatManagementProps> = ({
                 {/* Users checklist selector */}
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Mời thành viên join tham gia ({selectedMembersForChannel.length})</label>
-                  <div className="border border-zinc-200 rounded-2xl p-3 max-h-40 overflow-y-auto space-y-2 bg-zinc-50/50">
+                  <div className="border border-zinc-200 rounded-none p-3 max-h-40 overflow-y-auto space-y-2 bg-zinc-50/50">
                     {users.filter(u => u.uid !== currentUser?.uid).map((user) => (
-                      <label key={user.uid} className="flex items-center gap-3 cursor-pointer p-1 rounded-lg hover:bg-white select-none">
+                      <label key={user.uid} className="flex items-center gap-3 cursor-pointer p-1 rounded-none hover:bg-white select-none">
                         <input 
                           type="checkbox" 
                           checked={selectedMembersForChannel.includes(user.uid)}

@@ -1166,7 +1166,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
       <div className="flex-1 overflow-y-auto p-3 md:p-4 bg-zinc-100 custom-scrollbar space-y-3">
           {/* COMMON FILTER & SEARCH TOOLBAR FOR LIST MODULES */}
           {activeModule !== 'home' && activeModule !== 'calendar' && activeModule !== 'catalogs' && activeModule !== 'permissions' && activeModule !== 'data_management' && (
-            <div className="bg-white p-2.5 rounded-lg border border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="bg-white p-2.5 rounded-none border border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 flex-1 max-w-lg">
                 <select className="px-2 py-1 bg-zinc-50 border border-zinc-200 rounded font-semibold text-zinc-700 outline-none">
                   <option value="all">Tất cả</option>
@@ -1231,7 +1231,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
 
           {/* 2. 🏢 TÀI KHOẢN (ACCOUNTS) */}
           {activeModule === 'accounts' && (
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs overflow-x-auto">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 font-semibold text-[11px]">
@@ -1286,7 +1286,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
 
           {/* 3. 👥 SỔ LIÊN LẠC (CONTACTS) */}
           {activeModule === 'contacts' && (
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs overflow-x-auto">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 font-semibold text-[11px]">
@@ -1337,7 +1337,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
 
           {/* 4. 🎯 TRƯỜNG NHÓM (LEADS) */}
           {activeModule === 'leads' && (
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs overflow-x-auto">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 font-semibold text-[11px]">
@@ -1435,7 +1435,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
 
           {/* 8. 📅 TASK (MEETINGS) */}
           {activeModule === 'meetings' && (
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs overflow-x-auto">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 font-semibold text-[11px]">
@@ -1497,7 +1497,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
 
           {/* 9. 📞 CUỘC GỌI (CALLS) */}
           {activeModule === 'calls' && (
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs overflow-x-auto">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 font-semibold text-[11px]">
@@ -1554,7 +1554,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
 
           {/* 10. 📝 NHIỆM VỤ (TASKS) */}
           {activeModule === 'tasks' && (
-            <div className="bg-white rounded-lg border border-zinc-200 shadow-2xs overflow-x-auto">
+            <div className="bg-white rounded-none border border-zinc-200 shadow-2xs overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 font-semibold text-[11px]">
@@ -1640,7 +1640,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
               {kbList
                 .filter((kb) => kb.title.toLowerCase().includes(searchTerm.toLowerCase()) || (kb.category && kb.category.toLowerCase().includes(searchTerm.toLowerCase())))
                 .map((kb) => (
-                <div key={kb.id} className="bg-white p-4 rounded-lg border border-zinc-200 shadow-2xs space-y-2 text-xs">
+                <div key={kb.id} className="bg-white p-4 rounded-none border border-zinc-200 shadow-2xs space-y-2 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 font-bold text-[10px]">
                       {kb.category}
@@ -1686,7 +1686,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
       {/* ➕ CASE ADD/EDIT MODAL */}
       {showAddEditModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-xl w-full p-5 shadow-xl space-y-4">
+          <div className="bg-white rounded-none max-w-xl w-full p-5 shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b pb-2">
               <h3 className="font-extrabold text-xs text-zinc-900 uppercase">
                 {editingItem ? 'Sửa Trường hợp' : 'Tạo Trường hợp Mới'}
@@ -1747,7 +1747,7 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
       {/* 👁️ DETAIL CASE MODAL */}
       {showDetailModal && viewingItem && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-lg w-full p-5 shadow-xl space-y-4">
+          <div className="bg-white rounded-none max-w-lg w-full p-5 shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <div>
                 <span className="font-mono text-xs text-zinc-400">Phiếu #{viewingItem.codeNumber}</span>
@@ -1759,12 +1759,12 @@ export const CRMManagement: React.FC<CRMManagementProps> = ({ currentUser, depar
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 bg-zinc-50 rounded-xl space-y-1">
+              <div className="p-3 bg-zinc-50 rounded-none space-y-1">
                 <span className="font-bold text-zinc-500 uppercase text-[10px]">Nội dung phản ánh:</span>
                 <p className="font-medium text-zinc-800 whitespace-pre-wrap">{viewingItem.content}</p>
               </div>
 
-              <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100 space-y-1">
+              <div className="p-3 bg-emerald-50 rounded-none border border-emerald-100 space-y-1">
                 <span className="font-bold text-emerald-800 uppercase text-[10px]">Kết quả xử lý CSKH:</span>
                 <p className="font-medium text-emerald-900 whitespace-pre-wrap">
                   {viewingItem.resolutionDetail || 'Chưa cập nhật chi tiết xử lý.'}

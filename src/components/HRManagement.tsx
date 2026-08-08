@@ -1765,14 +1765,14 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                   <input 
                     type="text" 
                     placeholder="Tìm theo họ tên hoặc mã nhân viên..." 
-                    className="pl-10 pr-4 py-2 bg-white border border-zinc-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-950 w-full"
+                    className="pl-10 pr-4 py-2 bg-white border border-zinc-200 rounded-none text-xs font-medium focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-950 w-full"
                     value={employeeSearchQuery}
                     onChange={(e) => setEmployeeSearchQuery(e.target.value)}
                   />
                 </div>
                 
                 <select 
-                  className="px-3 py-2 bg-white border border-zinc-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-1 focus:ring-zinc-900"
+                  className="px-3 py-2 bg-white border border-zinc-200 rounded-none text-xs font-medium focus:outline-none focus:ring-1 focus:ring-zinc-900"
                   value={departmentFilter}
                   onChange={(e) => setDepartmentFilter(e.target.value)}
                 >
@@ -1829,7 +1829,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                 <p className="text-zinc-400 text-xs mt-1">Bấm nút "Thêm nhân viên" để bắt đầu nhập dữ liệu.</p>
               </Card>
             ) : (
-              <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-sm">
+              <div className="bg-white border border-zinc-200/80 rounded-none shadow-sm">
                 <div className="overflow-x-auto visible-scrollbar-x pb-2">
                   <table className="w-full min-w-[1250px] text-left border-collapse">
                     <thead>
@@ -1890,7 +1890,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                                 <button
                                   onClick={() => handleDownloadPdf(latestPayroll.record, true)}
                                   disabled={isGeneratingPdfId === latestPayroll.record.id}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-950 text-white font-bold text-[10px] hover:bg-zinc-800 transition-all shadow-sm"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-none bg-zinc-900 border border-zinc-950 text-white font-bold text-[10px] hover:bg-zinc-800 transition-all shadow-sm"
                                   title={`Tải xuống phiếu lương chính thức Tháng ${latestPayroll.month}/${latestPayroll.year}`}
                                 >
                                   {isGeneratingPdfId === latestPayroll.record.id ? (
@@ -1909,7 +1909,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                                 {canEditEmployees && (
                                   <button 
                                     onClick={() => openEditEmployeeModal(emp)}
-                                    className="p-1.5 text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition-all"
+                                    className="p-1.5 text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-none transition-all"
                                     title="Chỉnh sửa thông tin"
                                   >
                                     <Edit className="w-3.5 h-3.5" />
@@ -1918,7 +1918,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                                 {canDeleteEmployees && (
                                   <button 
                                     onClick={() => setDeletingEmployeeId(emp.id)}
-                                    className="p-1.5 text-zinc-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"
+                                    className="p-1.5 text-zinc-400 hover:text-rose-600 hover:bg-rose-50 rounded-none transition-all"
                                     title="Xóa nhân sự"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -1945,13 +1945,13 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
           <div className="space-y-6">
             
             {/* Options Bar */}
-            <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm">
+            <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center bg-white border border-zinc-200 rounded-none p-5 shadow-sm">
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex flex-col gap-1">
                   <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Tháng làm việc</label>
                   <div className="flex items-center gap-2">
                     <select 
-                      className="px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-bold focus:outline-none"
+                      className="px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none"
                       value={selectedMonth}
                       onChange={(e) => setSelectedMonth(Number(e.target.value))}
                     >
@@ -1960,7 +1960,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                       ))}
                     </select>
                     <select 
-                      className="px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-bold focus:outline-none"
+                      className="px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-none text-xs font-bold focus:outline-none"
                       value={selectedYear}
                       onChange={(e) => setSelectedYear(Number(e.target.value))}
                     >
@@ -2073,7 +2073,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                 </div>
 
                 {/* Log terminal */}
-                <div className="bg-zinc-900 rounded-xl p-4 text-[10px] font-mono text-zinc-300 h-48 overflow-y-auto space-y-1 scrollbar-thin scrollbar-thumb-zinc-800">
+                <div className="bg-zinc-900 rounded-none p-4 text-[10px] font-mono text-zinc-300 h-48 overflow-y-auto space-y-1 scrollbar-thin scrollbar-thumb-zinc-800">
                   {bulkSendLogs.map((log, index) => (
                     <p key={index} className={cn(
                       log.includes('✓') || log.includes('THÀNH CÔNG') ? 'text-emerald-400' :
@@ -2107,16 +2107,16 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
               /* Excel Drop / Instruction Zone */
               <div 
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-zinc-200 hover:border-zinc-400 bg-white hover:bg-zinc-50/50 rounded-2xl p-16 text-center flex flex-col items-center justify-center cursor-pointer transition-all space-y-4"
+                className="border-2 border-dashed border-zinc-200 hover:border-zinc-400 bg-white hover:bg-zinc-50/50 rounded-none p-16 text-center flex flex-col items-center justify-center cursor-pointer transition-all space-y-4"
               >
-                <div className="p-4 bg-emerald-50 rounded-2xl">
+                <div className="p-4 bg-emerald-50 rounded-none">
                   <FileSpreadsheet className="w-12 h-12 text-emerald-600" />
                 </div>
                 <div className="space-y-1">
                   <p className="text-zinc-800 font-bold text-sm">Tải Lên Bảng Lương Excel Tháng {selectedMonth}/{selectedYear}</p>
                   <p className="text-zinc-400 text-xs">Click để duyệt file hoặc kéo thả file Excel vào đây</p>
                 </div>
-                <div className="text-[10px] text-zinc-400 max-w-md bg-zinc-50 p-4 rounded-xl border border-zinc-200/50 text-left space-y-1 font-mono">
+                <div className="text-[10px] text-zinc-400 max-w-md bg-zinc-50 p-4 rounded-none border border-zinc-200/50 text-left space-y-1 font-mono">
                   <p className="font-bold text-zinc-600 uppercase tracking-wider text-[9px] mb-1">Các cột bắt buộc định danh:</p>
                   <p>• Mã nhân viên, Họ và tên, Email (để gửi mail)</p>
                   <p>• CCCD (để làm mật khẩu mã hóa PDF mặc định)</p>
@@ -2145,7 +2145,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                     <input 
                       type="text"
                       placeholder="Tìm nhân viên trong bảng lương..."
-                      className="pl-10 pr-4 py-2 bg-white border border-zinc-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-950 w-full"
+                      className="pl-10 pr-4 py-2 bg-white border border-zinc-200 rounded-none text-xs font-medium focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-950 w-full"
                       value={payrollSearchQuery}
                       onChange={(e) => setPayrollSearchQuery(e.target.value)}
                     />
@@ -2153,7 +2153,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
 
                   <div className="relative w-full sm:max-w-xs">
                     <select
-                      className="px-3 py-2 bg-white border border-zinc-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-950 w-full appearance-none"
+                      className="px-3 py-2 bg-white border border-zinc-200 rounded-none text-xs font-medium focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-950 w-full appearance-none"
                       value={payrollDeptFilter}
                       onChange={(e) => setPayrollDeptFilter(e.target.value)}
                     >
@@ -2175,7 +2175,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                   ) : null}
                 </div>
 
-                <div className="bg-white border border-zinc-200/80 rounded-2xl shadow-sm">
+                <div className="bg-white border border-zinc-200/80 rounded-none shadow-sm">
                   <div className="p-4 border-b border-zinc-200 flex items-center justify-between bg-zinc-50/30">
                     <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Chi tiết chi trả lương tháng {selectedMonth}/{selectedYear}</span>
                     <span className="text-[10px] font-semibold text-zinc-500">Mẹo: Nhấn nút xem chi tiết ở thao tác để kiểm tra đầy đủ 30 cột dữ liệu đã phân tích.</span>
@@ -2263,7 +2263,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                                       setDetailedRecordToView(rec);
                                       setIsDetailModalOpen(true);
                                     }}
-                                    className="p-1.5 text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 rounded-lg transition-all"
+                                    className="p-1.5 text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 rounded-none transition-all"
                                     title="Xem chi tiết 38 cột"
                                   >
                                     <Eye className="w-3.5 h-3.5" />
@@ -2272,7 +2272,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                                   <button 
                                     onClick={() => handleDownloadPdf(rec, true)}
                                     disabled={isGeneratingPdfId === rec.id}
-                                    className="p-1.5 text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 rounded-lg transition-all"
+                                    className="p-1.5 text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 rounded-none transition-all"
                                     title="Tải PDF mật mã"
                                   >
                                     {isGeneratingPdfId === rec.id ? (
@@ -2285,7 +2285,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                                   <button 
                                     onClick={() => handleSendSingleEmail(rec, true)}
                                     disabled={isGeneratingPdfId === rec.id}
-                                    className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition-all"
+                                    className="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-none transition-all"
                                     title="Gửi email mật mã"
                                   >
                                     {isGeneratingPdfId === rec.id ? (
@@ -2311,7 +2311,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
         {/* ======================= TAB 3: SMTP CONFIGURATION ======================= */}
         {activeSubTab === 'smtp' && (
           <div className="max-w-3xl mx-auto w-full">
-            <Card className="p-8 border-zinc-200/80 bg-white shadow-sm rounded-2xl">
+            <Card className="p-8 border-zinc-200/80 bg-white shadow-sm rounded-none">
               <div className="flex items-center gap-3 border-b border-zinc-100 pb-4 mb-6">
                 <SettingsIcon className="w-6 h-6 text-zinc-800" />
                 <div>
@@ -2404,7 +2404,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                     <p className="text-zinc-400 text-[11px] font-semibold mb-4">
                       Bạn có thể tự cấu hình Tiêu đề và Nội dung email gửi cho nhân viên. Hãy sử dụng các thẻ động bên dưới để hệ thống tự điền thông tin:
                     </p>
-                    <div className="flex flex-wrap gap-1.5 mb-4 p-3 bg-zinc-50 border border-zinc-200/50 rounded-xl">
+                    <div className="flex flex-wrap gap-1.5 mb-4 p-3 bg-zinc-50 border border-zinc-200/50 rounded-none">
                       <span className="px-2 py-1 bg-white border border-zinc-200 rounded text-[10px] font-mono text-zinc-600 font-bold" title="Họ và tên nhân viên">{"{name}"}</span>
                       <span className="px-2 py-1 bg-white border border-zinc-200 rounded text-[10px] font-mono text-zinc-600 font-bold" title="Mã nhân viên">{"{employeeId}"}</span>
                       <span className="px-2 py-1 bg-white border border-zinc-200 rounded text-[10px] font-mono text-zinc-600 font-bold" title="Tháng thanh toán">{"{month}"}</span>
@@ -2428,7 +2428,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                     <div>
                       <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block mb-1">Mẫu Nội dung Email (Email Body Template)</label>
                       <textarea 
-                        className="w-full h-48 px-3 py-2 text-xs font-semibold bg-white border border-zinc-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-950 font-sans"
+                        className="w-full h-48 px-3 py-2 text-xs font-semibold bg-white border border-zinc-200 rounded-none focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-950 font-sans"
                         placeholder={`Xin chào {name},\n\nPhòng Nhân sự và Hành chính Bệnh viện Đa khoa Tâm Trí Sài Gòn gửi bạn phiếu lương chi tiết tháng {month}/{year}.\n\n* Lưu ý quan trọng về bảo mật:\n- File đính kèm PDF đã được MÃ HÓA bằng mật khẩu cá nhân của bạn để bảo vệ thông tin thu nhập.\n- Mật khẩu mở file PDF của bạn là SỐ CCCD của bạn (Ví dụ: {pdfPassword}).\n- Vui lòng KHÔNG chia sẻ mật khẩu hoặc nội dung phiếu lương này cho người khác.\n\nTrân trọng,\nPhòng Nhân sự & Hành chính\nBệnh viện Đa khoa Tâm Trí Sài Gòn`}
                         value={smtpConfig.emailBodyTemplate || ''}
                         onChange={(e) => setSmtpConfig(prev => ({ ...prev, emailBodyTemplate: e.target.value }))}
@@ -2438,7 +2438,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                 </div>
 
                 {/* Info block */}
-                <div className="bg-zinc-50 border border-zinc-200/60 rounded-xl p-4 flex gap-3 text-xs text-zinc-600">
+                <div className="bg-zinc-50 border border-zinc-200/60 rounded-none p-4 flex gap-3 text-xs text-zinc-600">
                   <AlertTriangle className="w-5 h-5 text-zinc-400 shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <p className="font-bold text-zinc-800">Cơ chế tự động phòng vệ thông minh:</p>
@@ -2490,7 +2490,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
 
         {/* ======================= TAB 4: SIMULATED MAILBOX ======================= */}
         {activeSubTab === 'mailbox' && (
-          <div className="bg-white border border-zinc-200/80 rounded-2xl overflow-hidden shadow-sm flex flex-col md:flex-row h-[600px]">
+          <div className="bg-white border border-zinc-200/80 rounded-none overflow-hidden shadow-sm flex flex-col md:flex-row h-[600px]">
             
             {/* Email List Panel */}
             <div className="w-full md:w-80 border-r border-zinc-200 flex flex-col shrink-0 h-1/2 md:h-full">
@@ -2506,7 +2506,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                   <Button
                     onClick={() => setIsDeleteAllEmailsConfirmOpen(true)}
                     variant="ghost"
-                    className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 p-2 h-8 rounded-lg shrink-0 flex items-center gap-1 text-[10px] font-bold"
+                    className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 p-2 h-8 rounded-none shrink-0 flex items-center gap-1 text-[10px] font-bold"
                     title="Xóa toàn bộ thư"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -2523,7 +2523,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                   placeholder="Tìm kiếm thư mô phỏng..."
                   value={mailboxSearchQuery}
                   onChange={(e) => setMailboxSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-8 py-1.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs outline-none focus:border-zinc-300 focus:bg-white transition-all font-semibold"
+                  className="w-full pl-9 pr-8 py-1.5 bg-zinc-50 border border-zinc-200 rounded-none text-xs outline-none focus:border-zinc-300 focus:bg-white transition-all font-semibold"
                 />
                 {mailboxSearchQuery && (
                   <button
@@ -2626,7 +2626,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                   <div className="flex-1 p-6 overflow-y-auto space-y-6 scrollbar-thin">
                     
                     {/* Message Body */}
-                    <div className="bg-white border border-zinc-200/80 rounded-2xl p-6 shadow-sm text-xs text-zinc-700 whitespace-pre-line leading-relaxed">
+                    <div className="bg-white border border-zinc-200/80 rounded-none p-6 shadow-sm text-xs text-zinc-700 whitespace-pre-line leading-relaxed">
                       {selectedEmail.body}
                     </div>
 
@@ -2634,10 +2634,10 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
                     <div className="space-y-2">
                       <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Tệp đính kèm bảo mật (1 File)</p>
                       
-                      <div className="bg-white border-2 border-dashed border-zinc-200 hover:border-zinc-300 rounded-2xl p-4 transition-all">
+                      <div className="bg-white border-2 border-dashed border-zinc-200 hover:border-zinc-300 rounded-none p-4 transition-all">
                         <div className="flex items-center justify-between flex-wrap gap-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-rose-50 border border-rose-100 rounded-xl flex items-center justify-center text-rose-500 shrink-0">
+                            <div className="w-10 h-10 bg-rose-50 border border-rose-100 rounded-none flex items-center justify-center text-rose-500 shrink-0">
                               <Lock className="w-5 h-5" />
                             </div>
                             <div>
@@ -2731,7 +2731,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
               <div>
                 <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block mb-1">Khoa phòng / Bộ phận</label>
                 <select 
-                  className="w-full px-3 py-2 bg-white border border-zinc-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-900"
+                  className="w-full px-3 py-2 bg-white border border-zinc-200 rounded-none text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-zinc-900"
                   value={employeeForm.departmentId}
                   onChange={(e) => setEmployeeForm(prev => ({ ...prev, departmentId: e.target.value }))}
                 >
@@ -2901,7 +2901,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
           className="max-w-md"
         >
           <div className="space-y-4 pt-2">
-            <div className="w-12 h-12 bg-rose-50 border border-rose-100 rounded-2xl flex items-center justify-center text-rose-500 mx-auto">
+            <div className="w-12 h-12 bg-rose-50 border border-rose-100 rounded-none flex items-center justify-center text-rose-500 mx-auto">
               <Send className="w-6 h-6" />
             </div>
             
@@ -2910,7 +2910,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
               <p className="text-xs text-zinc-500 leading-relaxed">
                 Bạn đã chọn <span className="font-bold text-zinc-800">{selectedEmployeesForBulk.length} / {employees.length}</span> nhân sự để chi trả lương và gửi báo cáo bảo mật tháng này.
               </p>
-              <p className="text-[11px] text-zinc-400 bg-zinc-50 rounded-xl p-3 text-left border border-zinc-200/50 leading-relaxed">
+              <p className="text-[11px] text-zinc-400 bg-zinc-50 rounded-none p-3 text-left border border-zinc-200/50 leading-relaxed">
                 ✓ Hệ thống sẽ tạo phiếu lương định dạng **PDF mật mã cá nhân** tương ứng cho từng người.<br />
                 ✓ Đính kèm PDF được mã hóa bằng **Mật khẩu riêng tư** của mỗi nhân viên.<br />
                 ✓ Gửi email trực tiếp tới từng hòm thư cá nhân an toàn.
@@ -2955,7 +2955,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
               <div className="space-y-6 pt-2">
                 
                 {/* Print Layout Mock */}
-                <div className="border border-zinc-200 rounded-2xl p-6 md:p-8 bg-white text-xs text-zinc-800 space-y-5 relative overflow-hidden font-sans">
+                <div className="border border-zinc-200 rounded-none p-6 md:p-8 bg-white text-xs text-zinc-800 space-y-5 relative overflow-hidden font-sans">
                   
                   {/* Header info */}
                   <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
@@ -3161,7 +3161,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
           className="max-w-sm"
         >
           <div className="space-y-4 pt-2">
-            <div className="w-12 h-12 bg-zinc-50 border border-zinc-200 rounded-2xl flex items-center justify-center text-zinc-700 mx-auto">
+            <div className="w-12 h-12 bg-zinc-50 border border-zinc-200 rounded-none flex items-center justify-center text-zinc-700 mx-auto">
               <Lock className="w-6 h-6" />
             </div>
 
@@ -3223,7 +3223,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
         >
           <div className="space-y-6 pt-2">
             <div className="flex items-center gap-4 border-b border-zinc-100 pb-4">
-              <div className="p-3 bg-emerald-50 text-emerald-600 rounded-2xl">
+              <div className="p-3 bg-emerald-50 text-emerald-600 rounded-none">
                 <FileSpreadsheet className="w-6 h-6" />
               </div>
               <div>
@@ -3236,7 +3236,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
               {/* Personnel metadata */}
               <div>
                 <span className="text-[10px] font-black text-zinc-400 uppercase tracking-wider block mb-2">Thông Tin Hành Chánh</span>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-zinc-50 border border-zinc-200/50 p-4 rounded-xl text-xs font-semibold">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-zinc-50 border border-zinc-200/50 p-4 rounded-none text-xs font-semibold">
                   <div>
                     <span className="text-[10px] text-zinc-400 block mb-0.5">Khoa/Phòng:</span>
                     <span className="text-zinc-800">{detailedRecordToView.departmentName}</span>
@@ -3330,7 +3330,7 @@ export const HRManagement: React.FC<HRManagementProps> = ({ currentUser, departm
             </div>
 
             {/* Total Highlight bar */}
-            <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex justify-between items-center">
+            <div className="bg-emerald-50 border border-emerald-100 rounded-none p-4 flex justify-between items-center">
               <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider">Thực nhận (D = B - C)</span>
               <span className="text-lg font-black text-emerald-700 font-mono">{formatCurrency(detailedRecordToView.total_D)}</span>
             </div>

@@ -898,14 +898,14 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
         {/* Left-Side Settings Navigation Tab Menu & Mini Profile Card */}
         <div className="lg:col-span-1 space-y-6">
           {/* Main Sub-Tab selection navigation */}
-          <div className="bg-zinc-100 p-1.5 rounded-2xl border border-zinc-200/50 shadow-inner space-y-1">
+          <div className="bg-zinc-100 p-1.5 rounded-none border border-zinc-200/50 shadow-inner space-y-1">
             <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest px-3 pt-3 pb-2 select-none">
               Danh mục cài đặt
             </p>
             <button
               onClick={() => setActiveSubTab('profile')}
               className={cn(
-                "w-full flex items-center gap-3 px-3 py-3 rounded-xl text-xs font-black transition-all text-left",
+                "w-full flex items-center gap-3 px-3 py-3 rounded-none text-xs font-black transition-all text-left",
                 activeSubTab === 'profile'
                   ? "bg-white text-zinc-950 shadow-sm"
                   : "text-zinc-500 hover:text-zinc-950 hover:bg-white/40"
@@ -919,7 +919,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
               <button
                 onClick={() => setActiveSubTab('admin')}
                 className={cn(
-                  "w-full flex items-center gap-3 px-3 py-3 rounded-xl text-xs font-black transition-all text-left",
+                  "w-full flex items-center gap-3 px-3 py-3 rounded-none text-xs font-black transition-all text-left",
                   activeSubTab === 'admin'
                     ? "bg-white text-zinc-950 shadow-sm"
                     : "text-zinc-500 hover:text-zinc-950 hover:bg-white/40"
@@ -936,7 +936,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
             <button
               onClick={() => setActiveSubTab('permissions')}
               className={cn(
-                "w-full flex items-center gap-3 px-3 py-3 rounded-xl text-xs font-black transition-all text-left",
+                "w-full flex items-center gap-3 px-3 py-3 rounded-none text-xs font-black transition-all text-left",
                 activeSubTab === 'permissions'
                   ? "bg-white text-zinc-950 shadow-sm"
                   : "text-zinc-500 hover:text-zinc-950 hover:bg-white/40"
@@ -951,7 +951,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
           </div>
 
           {/* Micro Card displaying current profile status card */}
-          <div className="bg-zinc-50 rounded-3xl border border-zinc-150 p-6 flex flex-col items-center text-center shadow-xs">
+          <div className="bg-zinc-50 rounded-none border border-zinc-150 p-6 flex flex-col items-center text-center shadow-xs">
             <div className="relative mb-4 group cursor-pointer">
               <div className="w-20 h-20 rounded-full bg-white p-1 shadow-md relative overflow-hidden flex items-center justify-center">
                 {photoURL ? (
@@ -1001,7 +1001,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
               <Button 
                 onClick={handleLogoutClick}
                 variant="outline" 
-                className="w-full h-10 rounded-2xl text-red-500 border-red-150 bg-white hover:bg-red-50 font-black gap-1.5 text-[10px] uppercase shadow-xs transition-colors"
+                className="w-full h-10 rounded-none text-red-500 border-red-150 bg-white hover:bg-red-50 font-black gap-1.5 text-[10px] uppercase shadow-xs transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" /> Đăng xuất tài khoản
               </Button>
@@ -1014,7 +1014,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
           {activeSubTab === 'profile' && (
             <div className="space-y-6">
               {/* Account profile card details */}
-              <div className="bg-white border border-zinc-150 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="bg-white border border-zinc-150 rounded-none p-6 sm:p-8 space-y-6 shadow-sm">
                 <div className="space-y-1">
                   <h3 className="text-base font-black text-zinc-900 tracking-tight flex items-center gap-1.5">
                     <UserIcon className="w-4 h-4 text-zinc-800" /> Cập nhật Hồ sơ cá nhân
@@ -1030,7 +1030,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                         value={displayName}
                         onChange={(e) => setDisplayName(e.target.value)}
                         placeholder="Nhập họ & tên..."
-                        className="font-bold h-11 rounded-2xl border-zinc-200"
+                        className="font-bold h-11 rounded-none border-zinc-200"
                       />
                     </div>
                     <div className="space-y-1.5 md:col-span-1">
@@ -1038,7 +1038,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                         label="Mã định danh hệ thống (UID)" 
                         value={profile.uid}
                         disabled
-                        className="bg-zinc-50 font-mono text-zinc-400 text-[11px] select-all cursor-not-allowed h-11 rounded-2xl"
+                        className="bg-zinc-50 font-mono text-zinc-400 text-[11px] select-all cursor-not-allowed h-11 rounded-none"
                       />
                     </div>
                   </div>
@@ -1058,7 +1058,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
               </div>
 
               {/* Change Password Card */}
-              <div className="bg-white border border-zinc-150 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="bg-white border border-zinc-150 rounded-none p-6 sm:p-8 space-y-6 shadow-sm">
                 <div className="space-y-1">
                   <h3 className="text-base font-black text-zinc-900 tracking-tight flex items-center gap-2">
                     <KeyRound className="w-4 h-4 text-[#009EE0]" /> Thay đổi mật khẩu tài khoản
@@ -1077,7 +1077,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                         value={oldPassword}
                         onChange={(e) => setOldPassword(e.target.value)}
                         placeholder="Nhập mật khẩu hiện tại..."
-                        className="w-full h-11 px-4 pr-10 rounded-2xl border border-zinc-200 text-xs font-bold focus:outline-none focus:border-[#009EE0] bg-zinc-50/50"
+                        className="w-full h-11 px-4 pr-10 rounded-none border border-zinc-200 text-xs font-bold focus:outline-none focus:border-[#009EE0] bg-zinc-50/50"
                       />
                       <button 
                         type="button" 
@@ -1098,7 +1098,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
                           placeholder="Mật khẩu mới (≥ 6 ký tự)..."
-                          className="w-full h-11 px-4 pr-10 rounded-2xl border border-zinc-200 text-xs font-bold focus:outline-none focus:border-[#009EE0] bg-zinc-50/50"
+                          className="w-full h-11 px-4 pr-10 rounded-none border border-zinc-200 text-xs font-bold focus:outline-none focus:border-[#009EE0] bg-zinc-50/50"
                         />
                         <button 
                           type="button" 
@@ -1118,7 +1118,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                           value={confirmPassword}
                           onChange={(e) => setConfirmPassword(e.target.value)}
                           placeholder="Nhập lại mật khẩu mới..."
-                          className="w-full h-11 px-4 pr-10 rounded-2xl border border-zinc-200 text-xs font-bold focus:outline-none focus:border-[#009EE0] bg-zinc-50/50"
+                          className="w-full h-11 px-4 pr-10 rounded-none border border-zinc-200 text-xs font-bold focus:outline-none focus:border-[#009EE0] bg-zinc-50/50"
                         />
                         <button 
                           type="button" 
@@ -1148,7 +1148,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
               </div>
 
               {/* Session Management Card */}
-              <div className="bg-white border border-zinc-150 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="bg-white border border-zinc-150 rounded-none p-6 sm:p-8 space-y-6 shadow-sm">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="space-y-1">
                     <h3 className="text-base font-black text-zinc-900 tracking-tight flex items-center gap-2">
@@ -1164,21 +1164,21 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl border border-zinc-100 bg-zinc-50/50 space-y-1">
+                  <div className="p-4 rounded-none border border-zinc-100 bg-zinc-50/50 space-y-1">
                     <p className="text-[10px] font-bold text-zinc-400 uppercase">Mã phiên (Session ID)</p>
                     <p className="text-xs font-mono font-bold text-zinc-800 truncate" title={sessionInfo?.sessionId || 'SESS-LOCAL'}>
                       {sessionInfo?.sessionId || 'SESS-LOCAL-TOKEN'}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-zinc-100 bg-zinc-50/50 space-y-1">
+                  <div className="p-4 rounded-none border border-zinc-100 bg-zinc-50/50 space-y-1">
                     <p className="text-[10px] font-bold text-zinc-400 uppercase">Đăng nhập lúc</p>
                     <p className="text-xs font-bold text-zinc-800">
                       {sessionInfo?.loginAt ? `${new Date(sessionInfo.loginAt).toLocaleTimeString('vi-VN')} - ${new Date(sessionInfo.loginAt).toLocaleDateString('vi-VN')}` : 'Vừa xong'}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-zinc-100 bg-zinc-50/50 space-y-1">
+                  <div className="p-4 rounded-none border border-zinc-100 bg-zinc-50/50 space-y-1">
                     <p className="text-[10px] font-bold text-zinc-400 uppercase">Hoạt động gần nhất</p>
                     <p className="text-xs font-bold text-emerald-600">
                       {sessionInfo?.lastActive ? new Date(sessionInfo.lastActive).toLocaleTimeString('vi-VN') : 'Vừa xong'}
@@ -1193,7 +1193,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                   <Button 
                     onClick={handleLogoutClick}
                     variant="outline"
-                    className="h-9 px-4 rounded-xl text-rose-600 border-rose-200 hover:bg-rose-50 text-[11px] font-bold gap-1.5"
+                    className="h-9 px-4 rounded-none text-rose-600 border-rose-200 hover:bg-rose-50 text-[11px] font-bold gap-1.5"
                   >
                     <LogOut className="w-3.5 h-3.5" /> Đăng xuất thiết bị này
                   </Button>
@@ -1201,7 +1201,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
               </div>
 
               {/* Security info tips banner */}
-              <div className="bg-tmmc-light/5 rounded-3xl border border-tmmc-light/20 p-5 flex gap-3 text-indigo-900 leading-normal">
+              <div className="bg-tmmc-light/5 rounded-none border border-tmmc-light/20 p-5 flex gap-3 text-indigo-900 leading-normal">
                 <AlertCircle className="w-5 h-5 text-tmmc-light shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p className="font-extrabold text-xs">Bảo mật tài khoản của bạn</p>
@@ -1216,7 +1216,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
           {activeSubTab === 'admin' && isITStaffOrOwner && (
             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
               {/* Group 1: Wipe & Destructive controls */}
-              <div className="bg-white border border-zinc-150 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="bg-white border border-zinc-150 rounded-none p-6 sm:p-8 space-y-6 shadow-sm">
                 <div className="pb-4 border-b border-zinc-100 flex items-center justify-between">
                   <div className="space-y-1">
                     <h3 className="text-base font-black text-rose-600 tracking-tight flex items-center gap-1.5">
@@ -1230,7 +1230,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {/* Clear Departments */}
-                  <div className="p-5 rounded-2xl border border-zinc-150 bg-zinc-50/20 flex flex-col justify-between gap-4">
+                  <div className="p-5 rounded-none border border-zinc-150 bg-zinc-50/20 flex flex-col justify-between gap-4">
                     <div className="space-y-1">
                       <h4 className="text-xs font-bold text-zinc-900 flex items-center gap-1.5">
                         <Building2 className="w-4 h-4 text-rose-500" /> Khoa phòng
@@ -1243,14 +1243,14 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                       onClick={() => setShowClearDeptsConfirm(true)}
                       disabled={isCleaning}
                       variant="outline"
-                      className="w-full h-10 px-4 rounded-xl text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 border-zinc-200 transition-all text-red-600"
+                      className="w-full h-10 px-4 rounded-none text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 border-zinc-200 transition-all text-red-600"
                     >
                       XÓA KHOA PHÒNG
                     </Button>
                   </div>
 
                   {/* Clear Tasks */}
-                  <div className="p-5 rounded-2xl border border-zinc-150 bg-zinc-50/20 flex flex-col justify-between gap-4">
+                  <div className="p-5 rounded-none border border-zinc-150 bg-zinc-50/20 flex flex-col justify-between gap-4">
                     <div className="space-y-1">
                       <h4 className="text-xs font-bold text-zinc-900 flex items-center gap-1.5">
                         <Boxes className="w-4 h-4 text-rose-500" /> Sự vụ / Biểu sự cố
@@ -1263,14 +1263,14 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                       onClick={() => setShowClearTasksConfirm(true)}
                       disabled={isCleaning}
                       variant="outline"
-                      className="w-full h-10 px-4 rounded-xl text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 border-zinc-200 transition-all text-red-600"
+                      className="w-full h-10 px-4 rounded-none text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 border-zinc-200 transition-all text-red-600"
                     >
                       XÓA SỰ VỤ
                     </Button>
                   </div>
 
                   {/* Clear Assets */}
-                  <div className="p-5 rounded-2xl border border-zinc-150 bg-zinc-50/20 flex flex-col justify-between gap-4">
+                  <div className="p-5 rounded-none border border-zinc-150 bg-zinc-50/20 flex flex-col justify-between gap-4">
                     <div className="space-y-1">
                       <h4 className="text-xs font-bold text-zinc-900 flex items-center gap-1.5">
                         <FileSpreadsheet className="w-4 h-4 text-rose-500" /> Tài sản
@@ -1283,14 +1283,14 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                       onClick={() => setShowClearAssetsConfirm(true)}
                       disabled={isCleaning}
                       variant="outline"
-                      className="w-full h-10 px-4 rounded-xl text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 border-zinc-200 transition-all text-red-600"
+                      className="w-full h-10 px-4 rounded-none text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 border-zinc-200 transition-all text-red-600"
                     >
                       XÓA TÀI SẢN
                     </Button>
                   </div>
 
                   {/* Clear Purchasing */}
-                  <div className="p-5 rounded-2xl border border-zinc-150 bg-zinc-50/20 flex flex-col justify-between gap-4">
+                  <div className="p-5 rounded-none border border-zinc-150 bg-zinc-50/20 flex flex-col justify-between gap-4">
                     <div className="space-y-1">
                       <h4 className="text-xs font-bold text-zinc-900 flex items-center gap-1.5">
                         <ShoppingCart className="w-4 h-4 text-rose-500" /> Yêu cầu Mua sắm
@@ -1303,7 +1303,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                       onClick={() => setShowClearPurchasingConfirm(true)}
                       disabled={isCleaning}
                       variant="outline"
-                      className="w-full h-10 px-4 rounded-xl text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 border-zinc-200 transition-all text-red-600"
+                      className="w-full h-10 px-4 rounded-none text-[10px] font-black hover:bg-rose-50 hover:text-rose-600 border-zinc-200 transition-all text-red-600"
                     >
                       XÓA MUA SẮM (PR/PO)
                     </Button>
@@ -1311,7 +1311,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                 </div>
 
                 {/* Reset everything danger alert area */}
-                <div className="bg-red-50/80 rounded-2xl border border-red-150 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-red-900 leading-normal">
+                <div className="bg-red-50/80 rounded-none border border-red-150 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-red-900 leading-normal">
                   <div className="flex gap-3">
                     <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                     <div className="space-y-1">
@@ -1324,7 +1324,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                   <Button
                     onClick={() => setShowClearEverythingConfirm(true)}
                     disabled={isCleaning}
-                    className="h-10 px-5 text-[10px] font-black rounded-xl bg-red-600 hover:bg-red-700 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap self-start sm:self-center"
+                    className="h-10 px-5 text-[10px] font-black rounded-none bg-red-600 hover:bg-red-700 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap self-start sm:self-center"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> XÓA SẠCH DATABASE
                   </Button>
@@ -1332,7 +1332,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
               </div>
 
               {/* Group 2: CSV/Excel Imports */}
-              <div className="bg-white border border-zinc-150 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="bg-white border border-zinc-150 rounded-none p-6 sm:p-8 space-y-6 shadow-sm">
                 <div className="pb-4 border-b border-zinc-100">
                   <h3 className="text-base font-black text-emerald-600 tracking-tight flex items-center gap-1.5">
                     <FileSpreadsheet className="w-5 h-5 text-emerald-600" /> 2. Nhóm chức năng: Nhập dữ liệu từ Excel (CSV)
@@ -1346,7 +1346,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
               </div>
 
               {/* Group 3: Demo Data Seeding */}
-              <div className="bg-white border border-zinc-150 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="bg-white border border-zinc-150 rounded-none p-6 sm:p-8 space-y-6 shadow-sm">
                 <div className="pb-4 border-b border-zinc-100">
                   <h3 className="text-base font-black text-tmmc-light tracking-tight flex items-center gap-1.5">
                     <PlusCircle className="w-5 h-5 text-tmmc-light" /> 3. Nhóm chức năng: Thiết lập &amp; Nạp dữ liệu mẫu nhanh
@@ -1357,7 +1357,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-5 rounded-2xl border border-indigo-150 bg-tmmc-light/10/10 flex flex-col justify-between gap-4">
+                  <div className="p-5 rounded-none border border-indigo-150 bg-tmmc-light/10/10 flex flex-col justify-between gap-4">
                     <div className="space-y-1">
                       <h4 className="text-xs font-bold text-zinc-900 flex items-center gap-1.5">
                         <ShoppingCart className="w-4 h-4 text-tmmc-light" /> Nạp Dữ liệu Mẫu Mua sắm (PR/PO)
@@ -1369,7 +1369,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                     <Button 
                       onClick={handleSeedPurchasingDemoData}
                       disabled={isCleaning}
-                      className="w-full h-11 px-4 rounded-xl text-xs bg-tmmc-dark hover:bg-tmmc-dark text-white font-black transition-all flex items-center justify-center gap-1.5"
+                      className="w-full h-11 px-4 rounded-none text-xs bg-tmmc-dark hover:bg-tmmc-dark text-white font-black transition-all flex items-center justify-center gap-1.5"
                     >
                       <PlusCircle className="w-4 h-4" /> NẠP DỮ LIỆU MẪU MUA SẮM (PR/PO)
                     </Button>
@@ -1382,7 +1382,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
           {activeSubTab === 'permissions' && (
             <div className="space-y-6">
               {/* Cây Phân quyền Hệ thống */}
-              <div className="bg-white border border-zinc-150 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="bg-white border border-zinc-150 rounded-none p-6 sm:p-8 space-y-6 shadow-sm">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-100">
                   <div className="space-y-1">
                     <h3 className="text-base font-black text-zinc-900 tracking-tight flex items-center gap-1.5">
@@ -1395,7 +1395,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                 </div>
 
                 {!isTri && (
-                  <div className="bg-amber-50/75 rounded-2xl border border-amber-200 p-4 flex gap-3 text-amber-800 text-xs font-bold items-start leading-normal">
+                  <div className="bg-amber-50/75 rounded-none border border-amber-200 p-4 flex gap-3 text-amber-800 text-xs font-bold items-start leading-normal">
                     <Lock className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-extrabold text-xs">Chế độ Xem Phân Quyền (Chỉ Xem)</p>
@@ -1407,14 +1407,14 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                 )}
 
                 {/* Thanh 1: Thiết lập vai trò */}
-                <div className="flex flex-col md:flex-row md:items-center justify-start gap-4 bg-zinc-50 p-5 rounded-2xl border border-zinc-150/70">
+                <div className="flex flex-col md:flex-row md:items-center justify-start gap-4 bg-zinc-50 p-5 rounded-none border border-zinc-150/70">
                   <div className="flex-1 space-y-1.5">
                     <label className="text-[9px] font-black text-zinc-400 uppercase tracking-widest block">Nhóm vai trò điều chỉnh</label>
                     <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
                       <select 
                         value={selectedRole}
                         onChange={(e) => setSelectedRole(e.target.value)}
-                        className="flex-1 h-11 text-xs font-black text-zinc-900 bg-white border border-zinc-200 rounded-xl px-3 cursor-pointer hover:border-zinc-350 transition-all focus:ring-0 outline-none shadow-xs min-w-[200px]"
+                        className="flex-1 h-11 text-xs font-black text-zinc-900 bg-white border border-zinc-200 rounded-none px-3 cursor-pointer hover:border-zinc-350 transition-all focus:ring-0 outline-none shadow-xs min-w-[200px]"
                       >
                         {dynamicRoles.map(role => (
                           <option key={role.id} value={role.id}>{role.name}</option>
@@ -1427,7 +1427,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                           <button
                             type="button"
                             onClick={() => setIsAddRoleModalOpen(true)}
-                            className="h-11 px-3 bg-white border border-zinc-200 rounded-xl hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-200 text-zinc-700 transition-all flex items-center justify-center gap-1.5 shadow-xs text-xs font-bold whitespace-nowrap select-none"
+                            className="h-11 px-3 bg-white border border-zinc-200 rounded-none hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-200 text-zinc-700 transition-all flex items-center justify-center gap-1.5 shadow-xs text-xs font-bold whitespace-nowrap select-none"
                             title="Thêm nhóm vai trò mới"
                           >
                             <Plus className="w-4 h-4 text-emerald-500 shrink-0" /> Thêm Nhóm
@@ -1440,7 +1440,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                               setEditRoleNameVal(localPermissions[selectedRole]?.name || DEFAULT_ROLE_PERMISSIONS[selectedRole]?.name || selectedRole);
                               setIsEditRoleModalOpen(true);
                             }}
-                            className="h-11 px-3 bg-white border border-zinc-200 rounded-xl hover:bg-amber-50 hover:text-amber-600 hover:border-amber-200 text-zinc-700 transition-all flex items-center justify-center gap-1.5 shadow-xs text-xs font-bold whitespace-nowrap select-none"
+                            className="h-11 px-3 bg-white border border-zinc-200 rounded-none hover:bg-amber-50 hover:text-amber-600 hover:border-amber-200 text-zinc-700 transition-all flex items-center justify-center gap-1.5 shadow-xs text-xs font-bold whitespace-nowrap select-none"
                             title="Đổi tên nhóm vai trò hiện tại"
                           >
                             <Pencil className="w-4 h-4 text-amber-500 shrink-0" /> Sửa Tên
@@ -1451,7 +1451,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                             type="button"
                             disabled={['owner', 'it_staff', 'leader', 'member', 'view_only'].includes(selectedRole)}
                             onClick={() => setIsDeleteRoleConfirmOpen(true)}
-                            className="h-11 px-3 bg-white border border-zinc-200 rounded-xl hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-zinc-700 disabled:hover:border-zinc-200 transition-all flex items-center justify-center gap-1.5 shadow-xs text-xs font-bold whitespace-nowrap select-none"
+                            className="h-11 px-3 bg-white border border-zinc-200 rounded-none hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-zinc-700 disabled:hover:border-zinc-200 transition-all flex items-center justify-center gap-1.5 shadow-xs text-xs font-bold whitespace-nowrap select-none"
                             title={['owner', 'it_staff', 'leader', 'member', 'view_only'].includes(selectedRole) ? "Không thể xóa nhóm vai trò mặc định của hệ thống" : "Xóa nhóm vai trò hiện tại"}
                           >
                             <Trash2 className="w-4 h-4 text-rose-500 shrink-0" /> Xóa
@@ -1463,7 +1463,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                 </div>
 
                 {/* Thanh 2: Tìm kiếm quyền & Mở rộng/Thu gọn */}
-                <div className="flex flex-col sm:flex-row gap-3 bg-zinc-50/50 p-4 rounded-2xl border border-zinc-150/70 items-center">
+                <div className="flex flex-col sm:flex-row gap-3 bg-zinc-50/50 p-4 rounded-none border border-zinc-150/70 items-center">
                   <div className="relative flex-1 w-full">
                     <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
                     <input 
@@ -1471,7 +1471,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                       placeholder="Tìm nhanh phân hệ, chức năng hoặc quyền hành động (ví dụ: PR, PO, khoa, vật tư, hấp sấy...)"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full h-11 pl-9 pr-3 text-xs font-medium text-zinc-900 bg-white border border-zinc-200 rounded-xl hover:border-zinc-350 focus:border-zinc-400 outline-none transition-all shadow-xs"
+                      className="w-full h-11 pl-9 pr-3 text-xs font-medium text-zinc-900 bg-white border border-zinc-200 rounded-none hover:border-zinc-350 focus:border-zinc-400 outline-none transition-all shadow-xs"
                     />
                   </div>
 
@@ -1485,13 +1485,13 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                         });
                         setExpandedNodes(next);
                       }}
-                      className="h-11 px-4 flex-1 sm:flex-none text-xs font-extrabold text-zinc-700 bg-white border border-zinc-200 rounded-xl hover:bg-zinc-50 hover:text-zinc-900 active:bg-zinc-100 transition-all shadow-xs flex items-center justify-center gap-1.5 select-none whitespace-nowrap"
+                      className="h-11 px-4 flex-1 sm:flex-none text-xs font-extrabold text-zinc-700 bg-white border border-zinc-200 rounded-none hover:bg-zinc-50 hover:text-zinc-900 active:bg-zinc-100 transition-all shadow-xs flex items-center justify-center gap-1.5 select-none whitespace-nowrap"
                     >
                       Mở rộng hết
                     </button>
                     <button 
                       onClick={() => setExpandedNodes({})}
-                      className="h-11 px-4 flex-1 sm:flex-none text-xs font-extrabold text-zinc-700 bg-white border border-zinc-200 rounded-xl hover:bg-zinc-50 hover:text-zinc-900 active:bg-zinc-100 transition-all shadow-xs flex items-center justify-center gap-1.5 select-none whitespace-nowrap"
+                      className="h-11 px-4 flex-1 sm:flex-none text-xs font-extrabold text-zinc-700 bg-white border border-zinc-200 rounded-none hover:bg-zinc-50 hover:text-zinc-900 active:bg-zinc-100 transition-all shadow-xs flex items-center justify-center gap-1.5 select-none whitespace-nowrap"
                     >
                       Thu gọn hết
                     </button>
@@ -1559,7 +1559,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                               onClick();
                             }}
                             className={cn(
-                              "w-5 h-5 rounded-md border flex items-center justify-center cursor-pointer transition-all shrink-0 select-none",
+                              "w-5 h-5 rounded-none border flex items-center justify-center cursor-pointer transition-all shrink-0 select-none",
                               state === 'all' 
                                 ? "bg-tmmc-dark border-tmmc-dark text-white shadow-xs hover:bg-tmmc-dark/90" 
                                 : state === 'partially'
@@ -1601,7 +1601,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                         const moduleCheckState = getCheckState(moduleNode.id);
 
                         return (
-                          <div key={moduleNode.id} className="border border-zinc-150 rounded-2xl bg-white overflow-hidden shadow-xs">
+                          <div key={moduleNode.id} className="border border-zinc-150 rounded-none bg-white overflow-hidden shadow-xs">
                             {/* CẤP 0: PHÂN HỆ LỚN (Module) */}
                             <div 
                               onClick={() => {
@@ -1619,7 +1619,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                                   <div className="flex flex-wrap items-center gap-2">
                                     <span className="text-xs font-black text-zinc-900 tracking-tight leading-tight">{moduleNode.title}</span>
                                     {moduleNode.screen && (
-                                      <span className="text-[9px] bg-tmmc-light/10 text-tmmc-dark border border-tmmc-light/20 px-2 py-0.5 rounded-md font-bold shrink-0">
+                                      <span className="text-[9px] bg-tmmc-light/10 text-tmmc-dark border border-tmmc-light/20 px-2 py-0.5 rounded-none font-bold shrink-0">
                                         {moduleNode.screen}
                                       </span>
                                     )}
@@ -1649,7 +1649,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                                         onClick={() => {
                                           setExpandedNodes(prev => ({ ...prev, [groupNode.id]: !prev[groupNode.id] }));
                                         }}
-                                        className="flex items-center justify-between p-2 rounded-xl hover:bg-zinc-50/50 cursor-pointer select-none transition-all"
+                                        className="flex items-center justify-between p-2 rounded-none hover:bg-zinc-50/50 cursor-pointer select-none transition-all"
                                       >
                                         <div className="flex items-center gap-2.5 min-w-0">
                                           {isGroupExpanded ? (
@@ -1722,7 +1722,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
                                                 key={actionNode.id}
                                                 onClick={() => handleToggleNode(actionNode.id)}
                                                 className={cn(
-                                                  "p-3 rounded-xl border transition-all flex items-start gap-2.5 cursor-pointer select-none",
+                                                  "p-3 rounded-none border transition-all flex items-start gap-2.5 cursor-pointer select-none",
                                                   activeBg
                                                 )}
                                               >
@@ -1868,7 +1868,7 @@ export const Settings: React.FC<SettingsProps> = ({ profile, departments = [] })
             <select
               value={inheritFromRoleId}
               onChange={e => setInheritFromRoleId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition-all text-xs font-medium cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-none border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition-all text-xs font-medium cursor-pointer"
               disabled={isSubmittingRole}
             >
               {dynamicRoles.map(r => (

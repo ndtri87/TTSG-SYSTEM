@@ -1770,9 +1770,9 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
         
         <div 
           onClick={() => { setActiveSubTab('master'); setMasterSubMode('sets'); setStatusFilter('all'); }}
-          className="bg-white border border-zinc-200/80 p-5 rounded-2xl shadow-sm flex items-center gap-4 cursor-pointer hover:border-tmmc-light hover:shadow-md transition-all"
+          className="bg-white border border-zinc-200/80 p-5 rounded-none shadow-sm flex items-center gap-4 cursor-pointer hover:border-tmmc-light hover:shadow-md transition-all"
         >
-          <div className="w-12 h-12 rounded-xl bg-tmmc-light/10 text-tmmc-light flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-none bg-tmmc-light/10 text-tmmc-light flex items-center justify-center font-bold">
             <Boxes className="w-6 h-6" />
           </div>
           <div>
@@ -1783,9 +1783,9 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
         <div 
           onClick={() => { setActiveSubTab('master'); setMasterSubMode('sets'); setStatusFilter('sterile'); }}
-          className="bg-white border border-zinc-200/80 p-5 rounded-2xl shadow-sm flex items-center gap-4 cursor-pointer hover:border-emerald-500 hover:shadow-md transition-all"
+          className="bg-white border border-zinc-200/80 p-5 rounded-none shadow-sm flex items-center gap-4 cursor-pointer hover:border-emerald-500 hover:shadow-md transition-all"
         >
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-none bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
@@ -1796,9 +1796,9 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
         <div 
           onClick={() => { setActiveSubTab('master'); setMasterSubMode('sets'); setStatusFilter('allocated'); }}
-          className="bg-white border border-zinc-200/80 p-5 rounded-2xl shadow-sm flex items-center gap-4 cursor-pointer hover:border-tmmc-light hover:shadow-md transition-all"
+          className="bg-white border border-zinc-200/80 p-5 rounded-none shadow-sm flex items-center gap-4 cursor-pointer hover:border-tmmc-light hover:shadow-md transition-all"
         >
-          <div className="w-12 h-12 rounded-xl bg-tmmc-light/10 text-tmmc-light flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-none bg-tmmc-light/10 text-tmmc-light flex items-center justify-center font-bold">
             <Clock className="w-6 h-6" />
           </div>
           <div>
@@ -1809,9 +1809,9 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
         <div 
           onClick={() => { setActiveSubTab('master'); setMasterSubMode('sets'); setStatusFilter('soiled'); }}
-          className="bg-white border border-zinc-200/80 p-5 rounded-2xl shadow-sm flex items-center gap-4 cursor-pointer hover:border-amber-500 hover:shadow-md transition-all"
+          className="bg-white border border-zinc-200/80 p-5 rounded-none shadow-sm flex items-center gap-4 cursor-pointer hover:border-amber-500 hover:shadow-md transition-all"
         >
-          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-none bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div>
@@ -1822,9 +1822,9 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
         <div 
           onClick={() => { setActiveSubTab('master'); setMasterSubMode('sets'); setStatusFilter('reprocessing'); }}
-          className="bg-white border border-zinc-200/80 p-5 rounded-2xl shadow-sm flex items-center gap-4 cursor-pointer hover:border-purple-500 hover:shadow-md transition-all"
+          className="bg-white border border-zinc-200/80 p-5 rounded-none shadow-sm flex items-center gap-4 cursor-pointer hover:border-purple-500 hover:shadow-md transition-all"
         >
-          <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-none bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
             <RefreshCw className="w-6 h-6" />
           </div>
           <div>
@@ -1839,7 +1839,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         
         {/* CHART 1: CHU KỲ HẤP TIỆT TRÙNG */}
-        <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm flex flex-col h-[260px]">
+        <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm flex flex-col h-[260px]">
           <div className="flex items-center gap-2 mb-6">
             <BarChart3 className="w-4 h-4 text-zinc-500" />
             <h3 className="text-xs font-black text-zinc-700 uppercase tracking-wider">Số chu kỳ hấp tiệt trùng (6 tháng)</h3>
@@ -1863,7 +1863,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
         </div>
 
         {/* CHART 2: PHÂN BỔ DỤNG CỤ TẠI CÁC KHOA */}
-        <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm flex flex-col h-[260px]">
+        <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm flex flex-col h-[260px]">
           <div className="flex items-center gap-2 mb-6">
             <ClipboardList className="w-4 h-4 text-zinc-500" />
             <h3 className="text-xs font-black text-zinc-700 uppercase tracking-wider">Phân bổ dụng cụ tại các khoa</h3>
@@ -1944,7 +1944,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               <div className="lg:col-span-2 space-y-6">
                 
                 {/* 1A. MANUAL QUICK STATUS UPDATER (NO QR SCANNING CONCEPT) */}
-                <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-4">
+                <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-4">
                   <div className="flex items-center gap-3">
                     <RefreshCw className="w-5 h-5 text-tmmc-light" />
                     <h3 className="font-black text-zinc-900 tracking-tight text-sm uppercase">Cập nhật nhanh trạng thái bộ dụng cụ</h3>
@@ -1967,7 +1967,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             setScannedResult(null);
                           }
                         }}
-                        className="w-full h-11 border border-zinc-200 rounded-xl px-3 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white cursor-pointer"
+                        className="w-full h-11 border border-zinc-200 rounded-none px-3 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white cursor-pointer"
                       >
                         <option value="">-- Click chọn bộ dụng cụ để xử lý --</option>
                         {sets.map(s => {
@@ -1996,7 +1996,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             setScanCodeInput('');
                             setScannedResult(null);
                           }} 
-                          className="h-11 w-full text-xs font-bold border border-zinc-200 hover:bg-zinc-50 text-zinc-600 bg-white rounded-xl cursor-pointer transition-colors"
+                          className="h-11 w-full text-xs font-bold border border-zinc-200 hover:bg-zinc-50 text-zinc-600 bg-white rounded-none cursor-pointer transition-colors"
                         >
                           Hủy chọn
                         </button>
@@ -2006,7 +2006,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                   {/* Selected result detail card with elegant simple buttons */}
                   {scannedResult && (
-                    <div className="bg-zinc-50 border border-zinc-200/60 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in">
+                    <div className="bg-zinc-50 border border-zinc-200/60 rounded-none p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <Badge variant="default" className="text-[9px] font-mono font-bold bg-zinc-200 text-zinc-800">{scannedResult.setCode}</Badge>
@@ -2037,7 +2037,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           <button 
                             type="button"
                             onClick={() => openActionModal(scannedResult, 'allocated')} 
-                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-zinc-50 rounded-lg text-zinc-700 transition-colors bg-white cursor-pointer"
+                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-zinc-50 rounded-none text-zinc-700 transition-colors bg-white cursor-pointer"
                           >
                             Bàn giao cho khoa
                           </button>
@@ -2046,7 +2046,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           <button 
                             type="button"
                             onClick={() => openActionModal(scannedResult, 'in_use')} 
-                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-zinc-50 rounded-lg text-zinc-700 transition-colors bg-white cursor-pointer"
+                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-zinc-50 rounded-none text-zinc-700 transition-colors bg-white cursor-pointer"
                           >
                             Khai báo ca mổ
                           </button>
@@ -2055,7 +2055,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           <button 
                             type="button"
                             onClick={() => openActionModal(scannedResult, 'soiled')} 
-                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-rose-50 rounded-lg text-rose-600 transition-colors bg-white cursor-pointer"
+                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-rose-50 rounded-none text-rose-600 transition-colors bg-white cursor-pointer"
                           >
                             Thu gom hộp bẩn
                           </button>
@@ -2064,7 +2064,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           <button 
                             type="button"
                             onClick={() => openActionModal(scannedResult, 'reprocessing')} 
-                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-zinc-50 rounded-lg text-zinc-700 transition-colors bg-white cursor-pointer"
+                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-zinc-50 rounded-none text-zinc-700 transition-colors bg-white cursor-pointer"
                           >
                             Chuyển khử khuẩn / rửa sạch
                           </button>
@@ -2076,7 +2076,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                               setActiveSubTab('batches');
                               setNewBatchForm(prev => ({ ...prev, selectedSetIds: [scannedResult.id || ''] }));
                             }} 
-                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-zinc-50 rounded-lg text-tmmc-light transition-colors bg-white cursor-pointer"
+                            className="text-[11px] font-bold h-8 px-3 border border-zinc-200 hover:bg-zinc-50 rounded-none text-tmmc-light transition-colors bg-white cursor-pointer"
                           >
                             Đưa vào mẻ hấp
                           </button>
@@ -2087,7 +2087,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 </div>
 
                 {/* 1B. INFECTION SAFETY METRICS & ACTION LIST */}
-                <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-4">
+                <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-4">
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
                     <div className="flex items-center gap-3">
                       <AlertTriangle className="w-5 h-5 text-rose-500" />
@@ -2125,7 +2125,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                       if (!isHighWear && !isExpired && !isNearExp) return null;
 
                       return (
-                        <div key={set.id} className="p-4 bg-zinc-50 border border-zinc-200 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div key={set.id} className="p-4 bg-zinc-50 border border-zinc-200 rounded-none flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
                               <span className="font-extrabold text-xs text-zinc-800">{set.name}</span>
@@ -2187,7 +2187,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               {/* RIGHT COLUMN: RECENT STERILIZATION BATCHES (MẺ HẤP GẦN ĐÂY) */}
               <div className="space-y-6">
                 
-                <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-4">
+                <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-4">
                   <div className="flex items-center gap-3">
                     <Database className="w-5 h-5 text-tmmc-light" />
                     <h3 className="font-black text-zinc-900 tracking-tight text-sm uppercase">Nhật Ký Mẻ Hấp Tiệt Trùng</h3>
@@ -2237,7 +2237,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               ============================================================================ */}
           {activeSubTab === 'workflow' && (
             <div className="space-y-6">
-              <div className="bg-tmmc-light/10 border border-tmmc-light/10 p-5 rounded-2xl flex items-start gap-4">
+              <div className="bg-tmmc-light/10 border border-tmmc-light/10 p-5 rounded-none flex items-start gap-4">
                 <RefreshCw className="w-6 h-6 text-tmmc-light shrink-0 mt-0.5 animate-spin-slow" />
                 <div className="space-y-1">
                   <h4 className="font-black text-indigo-950 text-xs uppercase tracking-wider">MÔ PHỎNG VÒNG TUẦN HOÀN DỤNG CỤ CSSD</h4>
@@ -2252,7 +2252,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
                 
                 {/* LANE 1: STERILE (KHO VÔ TRÙNG SẴN SÀNG) */}
-                <div className="bg-white border border-zinc-200/80 rounded-3xl p-5 shadow-sm space-y-4 flex flex-col h-[700px]">
+                <div className="bg-white border border-zinc-200/80 rounded-none p-5 shadow-sm space-y-4 flex flex-col h-[700px]">
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-3 shrink-0">
                     <div className="flex items-center gap-2">
                       <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
@@ -2265,7 +2265,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                   <div className="flex-1 overflow-y-auto space-y-3 pr-1 custom-scrollbar">
                     {sets.filter(s => s.status === 'sterile').map(set => (
-                      <div key={set.id} className="p-4 bg-zinc-50 hover:bg-zinc-100/50 border border-zinc-200 rounded-2xl space-y-3 transition-colors">
+                      <div key={set.id} className="p-4 bg-zinc-50 hover:bg-zinc-100/50 border border-zinc-200 rounded-none space-y-3 transition-colors">
                         <div>
                           <span className="text-[10px] font-mono font-black text-zinc-400 block">{set.setCode}</span>
                           <span className="font-extrabold text-xs text-zinc-900 block leading-tight">{set.name}</span>
@@ -2280,7 +2280,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                         <button 
                           type="button"
                           onClick={() => openActionModal(set, 'allocated')}
-                          className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-zinc-50 text-zinc-700 bg-white rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                          className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-zinc-50 text-zinc-700 bg-white rounded-none flex items-center justify-center gap-1 cursor-pointer transition-colors"
                         >
                           Bàn giao khoa phòng
                           <ArrowRight className="w-3.5 h-3.5 text-zinc-400" />
@@ -2297,7 +2297,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 </div>
 
                 {/* LANE 2: ALLOCATED & IN USE (BÀN GIAO VÀ SỬ DỤNG) */}
-                <div className="bg-white border border-zinc-200/80 rounded-3xl p-5 shadow-sm space-y-4 flex flex-col h-[700px]">
+                <div className="bg-white border border-zinc-200/80 rounded-none p-5 shadow-sm space-y-4 flex flex-col h-[700px]">
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-3 shrink-0">
                     <div className="flex items-center gap-2">
                       <div className="w-2.5 h-2.5 rounded-full bg-tmmc-dark" />
@@ -2311,7 +2311,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   <div className="flex-1 overflow-y-auto space-y-3 pr-1 custom-scrollbar">
                     {sets.filter(s => s.status === 'allocated' || s.status === 'in_use').map(set => (
                       <div key={set.id} className={cn(
-                        "p-4 border rounded-2xl space-y-3 transition-colors",
+                        "p-4 border rounded-none space-y-3 transition-colors",
                         set.status === 'in_use' ? 'bg-tmmc-light/5 border-tmmc-light/20' : 'bg-zinc-50 border-zinc-200'
                       )}>
                         <div>
@@ -2326,7 +2326,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                         </div>
 
                         {set.status === 'in_use' && (
-                          <div className="bg-white p-2.5 rounded-xl border border-indigo-50 text-[10px] text-zinc-500 space-y-0.5">
+                          <div className="bg-white p-2.5 rounded-none border border-indigo-50 text-[10px] text-zinc-500 space-y-0.5">
                             <p>BN: <span className="font-bold text-zinc-800">{set.lastPatientName}</span></p>
                             <p>Mã ca: <span className="font-bold text-zinc-800">{set.lastSurgeryId}</span></p>
                           </div>
@@ -2337,7 +2337,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             <button 
                               type="button"
                               onClick={() => openActionModal(set, 'in_use')}
-                              className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-zinc-50 text-zinc-700 bg-white rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                              className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-zinc-50 text-zinc-700 bg-white rounded-none flex items-center justify-center gap-1 cursor-pointer transition-colors"
                             >
                               Khai báo ca mổ
                             </button>
@@ -2345,7 +2345,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           <button 
                             type="button"
                             onClick={() => openActionModal(set, 'soiled')}
-                            className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-rose-50 text-rose-600 bg-white rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                            className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-rose-50 text-rose-600 bg-white rounded-none flex items-center justify-center gap-1 cursor-pointer transition-colors"
                           >
                             Thu gom hộp bẩn
                             <ArrowRight className="w-3.5 h-3.5 text-rose-300" />
@@ -2363,7 +2363,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 </div>
 
                 {/* LANE 3: SOILED (KHU BẨN) */}
-                <div className="bg-white border border-zinc-200/80 rounded-3xl p-5 shadow-sm space-y-4 flex flex-col h-[700px]">
+                <div className="bg-white border border-zinc-200/80 rounded-none p-5 shadow-sm space-y-4 flex flex-col h-[700px]">
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-3 shrink-0">
                     <div className="flex items-center gap-2">
                       <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
@@ -2376,21 +2376,21 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                   <div className="flex-1 overflow-y-auto space-y-3 pr-1 custom-scrollbar">
                     {sets.filter(s => s.status === 'soiled').map(set => (
-                      <div key={set.id} className="p-4 bg-zinc-50 border border-zinc-200 rounded-2xl space-y-3">
+                      <div key={set.id} className="p-4 bg-zinc-50 border border-zinc-200 rounded-none space-y-3">
                         <div>
                           <span className="text-[10px] font-mono font-black text-zinc-400 block">{set.setCode}</span>
                           <span className="font-extrabold text-xs text-zinc-900 block leading-tight">{set.name}</span>
                           <span className="text-[10px] text-zinc-500 mt-0.5 block">{set.surgeryType}</span>
                         </div>
 
-                        <div className="text-[10px] text-zinc-500 leading-relaxed bg-amber-50/50 p-2 rounded-xl border border-amber-100/30">
+                        <div className="text-[10px] text-zinc-500 leading-relaxed bg-amber-50/50 p-2 rounded-none border border-amber-100/30">
                           Chờ đếm, phân loại và chuyển bồn sục siêu âm.
                         </div>
 
                         <button 
                           type="button"
                           onClick={() => openActionModal(set, 'reprocessing')}
-                          className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-zinc-50 text-zinc-700 bg-white rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                          className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-zinc-50 text-zinc-700 bg-white rounded-none flex items-center justify-center gap-1 cursor-pointer transition-colors"
                         >
                           Chuyển khử khuẩn / rửa sạch
                           <ArrowRight className="w-3.5 h-3.5 text-zinc-400" />
@@ -2407,7 +2407,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 </div>
 
                 {/* LANE 4: REPROCESSING & STERILIZE (RỬA & CHỜ TIỆT KHUẨN) */}
-                <div className="bg-white border border-zinc-200/80 rounded-3xl p-5 shadow-sm space-y-4 flex flex-col h-[700px]">
+                <div className="bg-white border border-zinc-200/80 rounded-none p-5 shadow-sm space-y-4 flex flex-col h-[700px]">
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-3 shrink-0">
                     <div className="flex items-center gap-2">
                       <div className="w-2.5 h-2.5 rounded-full bg-purple-500" />
@@ -2420,14 +2420,14 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                   <div className="flex-1 overflow-y-auto space-y-3 pr-1 custom-scrollbar">
                     {sets.filter(s => s.status === 'reprocessing').map(set => (
-                      <div key={set.id} className="p-4 bg-zinc-50 border border-zinc-200 rounded-2xl space-y-3">
+                      <div key={set.id} className="p-4 bg-zinc-50 border border-zinc-200 rounded-none space-y-3">
                         <div>
                           <span className="text-[10px] font-mono font-black text-zinc-400 block">{set.setCode}</span>
                           <span className="font-extrabold text-xs text-zinc-900 block leading-tight">{set.name}</span>
                           <span className="text-[10px] text-zinc-500 mt-0.5 block">{set.manufacturer}</span>
                         </div>
 
-                        <div className="text-[10px] text-zinc-500 bg-purple-50/50 border border-purple-100 p-2.5 rounded-xl">
+                        <div className="text-[10px] text-zinc-500 bg-purple-50/50 border border-purple-100 p-2.5 rounded-none">
                           Thiết bị đã sạch, sấy khô và đóng gói chỉ thị nhiệt độ. Sẵn sàng tiệt khuẩn mẻ hấp mới.
                         </div>
 
@@ -2437,7 +2437,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             setActiveSubTab('batches');
                             setNewBatchForm(prev => ({ ...prev, selectedSetIds: [set.id || ''] }));
                           }}
-                          className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-tmmc-light/10 text-tmmc-light bg-white rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                          className="w-full text-[10px] h-8 font-bold border border-zinc-200 hover:bg-tmmc-light/10 text-tmmc-light bg-white rounded-none flex items-center justify-center gap-1 cursor-pointer transition-colors"
                         >
                           Đưa vào mẻ hấp
                         </button>
@@ -2464,7 +2464,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
                 
                 {/* LEFT SIDE: CREATE BATCH FORM */}
-                <div className="xl:col-span-1 bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-6">
+                <div className="xl:col-span-1 bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-6">
                   <div>
                     <h4 className="font-black text-zinc-900 text-xs uppercase tracking-wider mb-1">Thiết Lập Mẻ Hấp Mới</h4>
                     <p className="text-[11px] text-zinc-400">Nhập đầy đủ thông số lò hấp và chọn dụng cụ tiệt khuẩn.</p>
@@ -2494,7 +2494,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             cycleParameters: params
                           }));
                         }}
-                        className="w-full h-11 border border-zinc-200 rounded-xl px-3 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white cursor-pointer"
+                        className="w-full h-11 border border-zinc-200 rounded-none px-3 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white cursor-pointer"
                       >
                         <option value="Máy hấp Autoclave S1 (Hơi nước)">Máy hấp Autoclave S1 (Hơi nước)</option>
                         <option value="Máy hấp Autoclave S2 (Hơi nước)">Máy hấp Autoclave S2 (Hơi nước)</option>
@@ -2506,7 +2506,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="text-[10px] font-bold text-zinc-400 block mb-1.5 uppercase tracking-wider">Phương Pháp</label>
-                        <div className="h-11 border border-zinc-100 bg-zinc-50/50 rounded-xl px-3 flex items-center text-xs font-bold text-zinc-700">
+                        <div className="h-11 border border-zinc-100 bg-zinc-50/50 rounded-none px-3 flex items-center text-xs font-bold text-zinc-700">
                           {newBatchForm.sterilizationMethod}
                         </div>
                       </div>
@@ -2516,7 +2516,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           type="text"
                           value={newBatchForm.cycleParameters}
                           onChange={e => setNewBatchForm(prev => ({ ...prev, cycleParameters: e.target.value }))}
-                          className="w-full h-11 border border-zinc-200 rounded-xl px-3 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-light"
+                          className="w-full h-11 border border-zinc-200 rounded-none px-3 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-light"
                         />
                       </div>
                     </div>
@@ -2525,12 +2525,12 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="text-[10px] font-bold text-zinc-400 block mb-1.5 uppercase tracking-wider">Chỉ Thị Hóa Học</label>
-                        <div className="flex rounded-xl overflow-hidden border border-zinc-200 p-0.5 bg-zinc-50">
+                        <div className="flex rounded-none overflow-hidden border border-zinc-200 p-0.5 bg-zinc-50">
                           <button
                             type="button"
                             onClick={() => setNewBatchForm(prev => ({ ...prev, chemicalIndicator: 'Đạt' }))}
                             className={cn(
-                              "flex-1 py-2 text-[10px] font-bold rounded-lg cursor-pointer border-none",
+                              "flex-1 py-2 text-[10px] font-bold rounded-none cursor-pointer border-none",
                               newBatchForm.chemicalIndicator === 'Đạt' 
                                 ? "bg-white text-emerald-600 shadow-xs" 
                                 : "text-zinc-400 bg-transparent"
@@ -2542,7 +2542,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             type="button"
                             onClick={() => setNewBatchForm(prev => ({ ...prev, chemicalIndicator: 'Không đạt' }))}
                             className={cn(
-                              "flex-1 py-2 text-[10px] font-bold rounded-lg cursor-pointer border-none",
+                              "flex-1 py-2 text-[10px] font-bold rounded-none cursor-pointer border-none",
                               newBatchForm.chemicalIndicator === 'Không đạt' 
                                 ? "bg-white text-rose-600 shadow-xs" 
                                 : "text-zinc-400 bg-transparent"
@@ -2555,12 +2555,12 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                       <div>
                         <label className="text-[10px] font-bold text-zinc-400 block mb-1.5 uppercase tracking-wider">Chỉ Thị Sinh Học</label>
-                        <div className="flex rounded-xl overflow-hidden border border-zinc-200 p-0.5 bg-zinc-50">
+                        <div className="flex rounded-none overflow-hidden border border-zinc-200 p-0.5 bg-zinc-50">
                           <button
                             type="button"
                             onClick={() => setNewBatchForm(prev => ({ ...prev, biologicalIndicator: 'Đạt' }))}
                             className={cn(
-                              "flex-1 py-2 text-[10px] font-bold rounded-lg cursor-pointer border-none",
+                              "flex-1 py-2 text-[10px] font-bold rounded-none cursor-pointer border-none",
                               newBatchForm.biologicalIndicator === 'Đạt' 
                                 ? "bg-white text-emerald-600 shadow-xs" 
                                 : "text-zinc-400 bg-transparent"
@@ -2572,7 +2572,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             type="button"
                             onClick={() => setNewBatchForm(prev => ({ ...prev, biologicalIndicator: 'Không đạt' }))}
                             className={cn(
-                              "flex-1 py-2 text-[10px] font-bold rounded-lg cursor-pointer border-none",
+                              "flex-1 py-2 text-[10px] font-bold rounded-none cursor-pointer border-none",
                               newBatchForm.biologicalIndicator === 'Không đạt' 
                                 ? "bg-white text-rose-600 shadow-xs" 
                                 : "text-zinc-400 bg-transparent"
@@ -2609,12 +2609,12 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           placeholder="Tìm bộ dụng cụ..."
                           value={batchSearchQuery}
                           onChange={e => setBatchSearchQuery(e.target.value)}
-                          className="w-full h-9 border border-zinc-200 rounded-xl pl-8 pr-3 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-light"
+                          className="w-full h-9 border border-zinc-200 rounded-none pl-8 pr-3 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-tmmc-light"
                         />
                       </div>
 
                       {/* Sets list container */}
-                      <div className="border border-zinc-200 rounded-2xl max-h-52 overflow-y-auto p-2 space-y-1 bg-zinc-50/50 custom-scrollbar">
+                      <div className="border border-zinc-200 rounded-none max-h-52 overflow-y-auto p-2 space-y-1 bg-zinc-50/50 custom-scrollbar">
                         {sets
                           .filter(s => {
                             const matchQuery = s.name.toLowerCase().includes(batchSearchQuery.toLowerCase()) || s.setCode.toLowerCase().includes(batchSearchQuery.toLowerCase());
@@ -2637,7 +2637,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                   });
                                 }}
                                 className={cn(
-                                  "p-2.5 rounded-xl border text-xs flex items-center justify-between cursor-pointer transition-colors",
+                                  "p-2.5 rounded-none border text-xs flex items-center justify-between cursor-pointer transition-colors",
                                   isSelected 
                                     ? "bg-zinc-100 border-zinc-300 text-zinc-900 font-extrabold" 
                                     : "bg-white border-zinc-150 text-zinc-700 hover:bg-zinc-50"
@@ -2686,7 +2686,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                     <button
                       type="submit"
-                      className="w-full h-11 bg-zinc-950 hover:bg-zinc-900 text-white font-extrabold text-xs tracking-wider uppercase rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer border-none shadow-sm mt-2"
+                      className="w-full h-11 bg-zinc-950 hover:bg-zinc-900 text-white font-extrabold text-xs tracking-wider uppercase rounded-none flex items-center justify-center gap-1.5 transition-colors cursor-pointer border-none shadow-sm mt-2"
                     >
                       <RefreshCw className="w-3.5 h-3.5 text-zinc-400" />
                       XÁC NHẬN CHẠY MẺ HẤP
@@ -2695,7 +2695,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 </div>
 
                 {/* RIGHT SIDE: BATCHES LIST */}
-                <div className="xl:col-span-2 bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm flex flex-col h-[650px]">
+                <div className="xl:col-span-2 bg-white border border-zinc-200 rounded-none p-6 shadow-sm flex flex-col h-[650px]">
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-4 shrink-0">
                     <div>
                       <h4 className="font-black text-zinc-900 text-xs uppercase tracking-wider mb-1">Nhật Ký Các Mẻ Hấp Đã Vận Hành</h4>
@@ -2708,7 +2708,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                   <div className="flex-1 overflow-y-auto space-y-4 pr-1 mt-4 custom-scrollbar">
                     {batches.map(b => (
-                      <div key={b.id || b.batchCode} className="border border-zinc-200 hover:border-zinc-300 rounded-2xl bg-zinc-50/10 p-5 space-y-4 transition-colors">
+                      <div key={b.id || b.batchCode} className="border border-zinc-200 hover:border-zinc-300 rounded-none bg-zinc-50/10 p-5 space-y-4 transition-colors">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-100 pb-3">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
@@ -2727,7 +2727,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                           <div className="flex flex-wrap items-center gap-2">
                             <span className={cn(
-                              "text-[9px] font-black uppercase px-2 py-1 rounded-lg border",
+                              "text-[9px] font-black uppercase px-2 py-1 rounded-none border",
                               b.chemicalIndicator === 'Đạt' 
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-100" 
                                 : "bg-rose-50 text-rose-700 border-rose-100"
@@ -2735,7 +2735,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                               Chỉ thị hóa học: {b.chemicalIndicator}
                             </span>
                             <span className={cn(
-                              "text-[9px] font-black uppercase px-2 py-1 rounded-lg border",
+                              "text-[9px] font-black uppercase px-2 py-1 rounded-none border",
                               b.biologicalIndicator === 'Đạt' 
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-100" 
                                 : "bg-rose-50 text-rose-700 border-rose-100"
@@ -2752,7 +2752,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             {b.setIds?.map(setId => {
                               const setObj = sets.find(s => s.id === setId);
                               return (
-                                <div key={setId} className="bg-white border border-zinc-200 p-2 rounded-xl flex items-center gap-1.5 text-xs font-semibold text-zinc-700">
+                                <div key={setId} className="bg-white border border-zinc-200 p-2 rounded-none flex items-center gap-1.5 text-xs font-semibold text-zinc-700">
                                   <Badge variant="default" className="text-[8px] py-0 font-mono bg-zinc-100 text-zinc-700 border-none">{setObj?.setCode || 'SET-CODE'}</Badge>
                                   <span>{setObj?.name || 'Bộ dụng cụ'}</span>
                                 </div>
@@ -2769,7 +2769,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                 setSelectedBatchForView(b);
                                 setIsViewBatchModalOpen(true);
                               }}
-                              className="h-8 px-2.5 border border-zinc-200 hover:bg-zinc-50 text-[11px] font-bold rounded-lg text-zinc-600 bg-white cursor-pointer transition-colors flex items-center gap-1"
+                              className="h-8 px-2.5 border border-zinc-200 hover:bg-zinc-50 text-[11px] font-bold rounded-none text-zinc-600 bg-white cursor-pointer transition-colors flex items-center gap-1"
                               title="Xem chi tiết mẻ hấp"
                             >
                               <Eye className="w-3.5 h-3.5 text-zinc-400" />
@@ -2779,7 +2779,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             <button
                               type="button"
                               onClick={() => openEditBatchModal(b)}
-                              className="h-8 px-2.5 border border-zinc-200 hover:bg-zinc-50 text-[11px] font-bold rounded-lg text-zinc-600 bg-white cursor-pointer transition-colors flex items-center gap-1"
+                              className="h-8 px-2.5 border border-zinc-200 hover:bg-zinc-50 text-[11px] font-bold rounded-none text-zinc-600 bg-white cursor-pointer transition-colors flex items-center gap-1"
                               title="Sửa thông tin mẻ hấp"
                             >
                               <Edit3 className="w-3.5 h-3.5 text-zinc-400" />
@@ -2789,7 +2789,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             <button
                               type="button"
                               onClick={() => handleDeleteBatch(b.id || '', b.batchCode)}
-                              className="h-8 px-2.5 border border-red-100 hover:bg-red-50 text-[11px] font-bold rounded-lg text-red-600 bg-white cursor-pointer transition-colors flex items-center gap-1"
+                              className="h-8 px-2.5 border border-red-100 hover:bg-red-50 text-[11px] font-bold rounded-none text-red-600 bg-white cursor-pointer transition-colors flex items-center gap-1"
                               title="Xóa mẻ hấp"
                             >
                               <Trash2 className="w-3.5 h-3.5 text-red-400" />
@@ -2802,7 +2802,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             onClick={() => {
                               showToast(`Đã mô phỏng in nhãn vô khuẩn & chỉ thị cho mẻ ${b.batchCode}`, "success");
                             }}
-                            className="h-8 px-3 border border-zinc-200 hover:bg-zinc-50 text-[11px] font-bold rounded-lg text-zinc-700 bg-white cursor-pointer transition-colors flex items-center gap-1"
+                            className="h-8 px-3 border border-zinc-200 hover:bg-zinc-50 text-[11px] font-bold rounded-none text-zinc-700 bg-white cursor-pointer transition-colors flex items-center gap-1"
                           >
                             <Printer className="w-3.5 h-3.5 text-zinc-400" />
                             In nhãn chỉ thị mẻ hấp
@@ -2833,12 +2833,12 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
             <div className="space-y-6">
               
               {/* SUB-TABS SELECTOR FOR MASTER DATA */}
-              <div className="flex border border-zinc-200 p-1 rounded-2xl max-w-lg bg-zinc-50 shadow-xs">
+              <div className="flex border border-zinc-200 p-1 rounded-none max-w-lg bg-zinc-50 shadow-xs">
                 <button
                   type="button"
                   onClick={() => setMasterSubMode('sets')}
                   className={cn(
-                    "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer border-none",
+                    "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-none transition-all flex items-center justify-center gap-2 cursor-pointer border-none",
                     masterSubMode === 'sets'
                       ? "bg-white text-zinc-900 shadow-sm border border-zinc-200/40"
                       : "text-zinc-400 hover:text-zinc-600 bg-transparent"
@@ -2851,7 +2851,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   type="button"
                   onClick={() => setMasterSubMode('instruments')}
                   className={cn(
-                    "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer border-none",
+                    "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-none transition-all flex items-center justify-center gap-2 cursor-pointer border-none",
                     masterSubMode === 'instruments'
                       ? "bg-white text-zinc-900 shadow-sm border border-zinc-200/40"
                       : "text-zinc-400 hover:text-zinc-600 bg-transparent"
@@ -2863,7 +2863,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               </div>
 
               {masterSubMode === 'sets' ? (
-                <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-sm space-y-4">
+                <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-sm space-y-4">
                   {/* FILTERS TOOLBAR FOR SETS */}
                   <div className="flex flex-col md:flex-row gap-3 justify-between items-center">
                     <div className="flex flex-1 flex-col md:flex-row flex-wrap gap-2 items-center w-full">
@@ -2904,12 +2904,12 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                     <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
                       {/* VIEW MODE TOGGLER */}
-                      <div className="flex border border-zinc-200 p-1 rounded-xl bg-zinc-50 shrink-0 shadow-2xs">
+                      <div className="flex border border-zinc-200 p-1 rounded-none bg-zinc-50 shrink-0 shadow-2xs">
                         <button
                           type="button"
                           onClick={() => setSetsViewMode('list')}
                           className={cn(
-                            "p-1.5 rounded-lg transition-all cursor-pointer border-none flex items-center justify-center",
+                            "p-1.5 rounded-none transition-all cursor-pointer border-none flex items-center justify-center",
                             setsViewMode === 'list' 
                               ? "bg-white text-zinc-900 shadow-2xs border border-zinc-200/40" 
                               : "text-zinc-400 hover:text-zinc-600 bg-transparent"
@@ -2922,7 +2922,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           type="button"
                           onClick={() => setSetsViewMode('grid')}
                           className={cn(
-                            "p-1.5 rounded-lg transition-all cursor-pointer border-none flex items-center justify-center",
+                            "p-1.5 rounded-none transition-all cursor-pointer border-none flex items-center justify-center",
                             setsViewMode === 'grid' 
                               ? "bg-white text-zinc-900 shadow-2xs border border-zinc-200/40" 
                               : "text-zinc-400 hover:text-zinc-600 bg-transparent"
@@ -2986,7 +2986,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           }
 
                           return (
-                            <div key={set.id} className="border border-zinc-200 rounded-2xl bg-white hover:border-zinc-300 hover:shadow-xs transition-all flex flex-col justify-between overflow-hidden">
+                            <div key={set.id} className="border border-zinc-200 rounded-none bg-white hover:border-zinc-300 hover:shadow-xs transition-all flex flex-col justify-between overflow-hidden">
                               <div className="p-5 space-y-4 flex-1">
                                 {/* HEADER */}
                                 <div className="flex items-start justify-between gap-2">
@@ -3003,7 +3003,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                       {set.name}
                                     </h4>
                                   </div>
-                                  <span className={cn("text-[9px] font-black border px-1.5 py-0.5 rounded-lg uppercase tracking-wider shrink-0", statusColor)}>
+                                  <span className={cn("text-[9px] font-black border px-1.5 py-0.5 rounded-none uppercase tracking-wider shrink-0", statusColor)}>
                                     {statusLabel}
                                   </span>
                                 </div>
@@ -3045,7 +3045,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                     const setId = set.id || '';
                                     setExpandedSetIds(prev => ({ ...prev, [setId]: !prev[setId] }));
                                   }}
-                                  className="h-8 px-2 border border-zinc-200 hover:bg-white text-[10px] font-black uppercase rounded-lg flex items-center justify-center gap-1 text-zinc-700 transition-all cursor-pointer bg-white shadow-2xs"
+                                  className="h-8 px-2 border border-zinc-200 hover:bg-white text-[10px] font-black uppercase rounded-none flex items-center justify-center gap-1 text-zinc-700 transition-all cursor-pointer bg-white shadow-2xs"
                                 >
                                   <ChevronDown className={cn("w-3.5 h-3.5 transition-transform text-zinc-500", isExpanded && "rotate-180")} />
                                   {isExpanded ? "Ẩn danh sách" : `Xem dụng cụ (${itemsCount})`}
@@ -3054,7 +3054,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                 <button 
                                   type="button"
                                   onClick={() => handleStartEditSet(set)}
-                                  className="h-8 px-2 border border-zinc-200 hover:bg-white text-[10px] font-black uppercase rounded-lg flex items-center justify-center gap-1 text-zinc-700 transition-all cursor-pointer bg-white shadow-2xs"
+                                  className="h-8 px-2 border border-zinc-200 hover:bg-white text-[10px] font-black uppercase rounded-none flex items-center justify-center gap-1 text-zinc-700 transition-all cursor-pointer bg-white shadow-2xs"
                                 >
                                   <Edit3 className="w-3 h-3 text-zinc-500" />
                                   Sửa bộ
@@ -3067,7 +3067,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                     setActiveSubTab('traceability');
                                     setTraceType('forward');
                                   }}
-                                  className="h-8 px-2 border border-zinc-200 hover:bg-white text-[10px] font-black uppercase rounded-lg flex items-center justify-center gap-1 text-zinc-700 transition-all cursor-pointer bg-white shadow-2xs col-span-2"
+                                  className="h-8 px-2 border border-zinc-200 hover:bg-white text-[10px] font-black uppercase rounded-none flex items-center justify-center gap-1 text-zinc-700 transition-all cursor-pointer bg-white shadow-2xs col-span-2"
                                 >
                                   <History className="w-3 h-3 text-zinc-500" />
                                   Lịch sử di chuyển & Truy vết
@@ -3078,7 +3078,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                   onClick={() => {
                                     showToast(`Đã ra lệnh in mã QR cho bộ ${set.name}`, "success");
                                   }}
-                                  className="h-8 border border-zinc-200 hover:bg-white rounded-lg flex items-center justify-center text-zinc-600 transition-all cursor-pointer bg-white shadow-2xs"
+                                  className="h-8 border border-zinc-200 hover:bg-white rounded-none flex items-center justify-center text-zinc-600 transition-all cursor-pointer bg-white shadow-2xs"
                                   title="In mã QR dán vỏ hộp"
                                 >
                                   <Printer className="w-3.5 h-3.5 mr-1" />
@@ -3088,7 +3088,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                 <button 
                                   type="button"
                                   onClick={() => handleDeleteSet(set.id || '', set.name)}
-                                  className="h-8 border border-zinc-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-rose-600 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white shadow-2xs"
+                                  className="h-8 border border-zinc-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-rose-600 rounded-none flex items-center justify-center transition-all cursor-pointer bg-white shadow-2xs"
                                   title="Xóa bộ dụng cụ"
                                 >
                                   <Trash2 className="w-3.5 h-3.5 mr-1" />
@@ -3113,7 +3113,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                         setAuditQuantities(initialAudit);
                                         setIsAuditSetModalOpen(true);
                                       }}
-                                      className="bg-zinc-950 hover:bg-zinc-800 text-white font-extrabold text-[9px] py-1 px-2.5 rounded-md transition-colors uppercase tracking-wider cursor-pointer border-none"
+                                      className="bg-zinc-950 hover:bg-zinc-800 text-white font-extrabold text-[9px] py-1 px-2.5 rounded-none transition-colors uppercase tracking-wider cursor-pointer border-none"
                                     >
                                       <CheckSquare className="w-3 h-3 inline mr-1" />
                                       Kiểm kê thực tế
@@ -3131,17 +3131,17 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                       const missingCount = it.quantity - actualQty;
 
                                       return (
-                                        <div key={idx} className="p-2 border border-zinc-150 bg-white rounded-lg space-y-1 shadow-2xs">
+                                        <div key={idx} className="p-2 border border-zinc-150 bg-white rounded-none space-y-1 shadow-2xs">
                                           <div className="flex justify-between items-start gap-2">
                                             <span className="font-extrabold text-[11px] text-zinc-800 leading-tight truncate block" title={it.name}>
                                               {it.name}
                                             </span>
                                             {isDeficient ? (
-                                              <span className="text-[9px] font-extrabold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-md uppercase">
+                                              <span className="text-[9px] font-extrabold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-none uppercase">
                                                 Thiếu {missingCount}
                                               </span>
                                             ) : (
-                                              <span className="text-[9px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md uppercase">
+                                              <span className="text-[9px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-none uppercase">
                                                 Đủ
                                               </span>
                                             )}
@@ -3160,7 +3160,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                                 <button
                                                   type="button"
                                                   onClick={() => handleReplenishSetItem(set, it.name, it.quantity, actualQty)}
-                                                  className="bg-tmmc-dark hover:bg-tmmc-dark text-white font-black text-[9px] py-1 px-2 rounded-md transition-colors uppercase tracking-wider cursor-pointer border-none"
+                                                  className="bg-tmmc-dark hover:bg-tmmc-dark text-white font-black text-[9px] py-1 px-2 rounded-none transition-colors uppercase tracking-wider cursor-pointer border-none"
                                                 >
                                                   BỔ SUNG 1 CÁI
                                                 </button>
@@ -3176,7 +3176,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                                     });
                                                     setIsNewPurchaseModalOpen(true);
                                                   }}
-                                                  className="bg-rose-500 hover:bg-rose-600 text-white font-black text-[9px] py-1 px-2 rounded-md transition-colors uppercase tracking-wider cursor-pointer border-none"
+                                                  className="bg-rose-500 hover:bg-rose-600 text-white font-black text-[9px] py-1 px-2 rounded-none transition-colors uppercase tracking-wider cursor-pointer border-none"
                                                 >
                                                   MUA KHẨN CẤP
                                                 </button>
@@ -3202,7 +3202,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   ) : (
                     <div className="space-y-4">
                       {filteredSets.map(set => (
-                      <div key={set.id} className="border border-zinc-200 rounded-2xl overflow-hidden hover:border-zinc-300 transition-colors bg-zinc-50/20">
+                      <div key={set.id} className="border border-zinc-200 rounded-none overflow-hidden hover:border-zinc-300 transition-colors bg-zinc-50/20">
                         <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white">
                           
                           <div className="space-y-1">
@@ -3259,7 +3259,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                 const setId = set.id || '';
                                 setExpandedSetIds(prev => ({ ...prev, [setId]: !prev[setId] }));
                               }}
-                              className="h-10 px-3 border border-zinc-200 hover:bg-zinc-50 text-xs font-bold rounded-xl flex items-center gap-1.5 text-zinc-700 transition-colors cursor-pointer bg-white"
+                              className="h-10 px-3 border border-zinc-200 hover:bg-zinc-50 text-xs font-bold rounded-none flex items-center gap-1.5 text-zinc-700 transition-colors cursor-pointer bg-white"
                               title="Xem/Ẩn danh sách dụng cụ"
                             >
                               <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", expandedSetIds[set.id || ''] && "rotate-180")} />
@@ -3269,7 +3269,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             <button 
                               type="button"
                               onClick={() => handleStartEditSet(set)}
-                              className="h-10 px-3 border border-zinc-200 hover:bg-zinc-50 text-xs font-bold rounded-xl flex items-center gap-1.5 text-zinc-700 transition-colors cursor-pointer bg-white"
+                              className="h-10 px-3 border border-zinc-200 hover:bg-zinc-50 text-xs font-bold rounded-none flex items-center gap-1.5 text-zinc-700 transition-colors cursor-pointer bg-white"
                               title="Sửa thông tin bộ dụng cụ"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
@@ -3283,7 +3283,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                 setActiveSubTab('traceability');
                                 setTraceType('forward');
                               }}
-                              className="h-10 px-3 border border-zinc-200 hover:bg-zinc-50 text-xs font-bold rounded-xl flex items-center gap-1.5 text-zinc-700 transition-colors cursor-pointer bg-white"
+                              className="h-10 px-3 border border-zinc-200 hover:bg-zinc-50 text-xs font-bold rounded-none flex items-center gap-1.5 text-zinc-700 transition-colors cursor-pointer bg-white"
                             >
                               <History className="w-3.5 h-3.5" />
                               Lịch sử
@@ -3294,7 +3294,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                               onClick={() => {
                                 showToast(`Đã ra lệnh in mã QR cho bộ ${set.name}`, "success");
                               }}
-                              className="h-10 w-10 border border-zinc-200 hover:bg-zinc-50 rounded-xl flex items-center justify-center text-zinc-600 transition-colors cursor-pointer bg-white"
+                              className="h-10 w-10 border border-zinc-200 hover:bg-zinc-50 rounded-none flex items-center justify-center text-zinc-600 transition-colors cursor-pointer bg-white"
                               title="In mã QR dán vỏ hộp"
                             >
                               <Printer className="w-4 h-4" />
@@ -3303,7 +3303,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             <button 
                               type="button"
                               onClick={() => handleDeleteSet(set.id || '', set.name)}
-                              className="h-10 w-10 border border-zinc-200 hover:bg-rose-50 text-rose-600 hover:text-rose-700 rounded-xl flex items-center justify-center transition-colors cursor-pointer bg-white"
+                              className="h-10 w-10 border border-zinc-200 hover:bg-rose-50 text-rose-600 hover:text-rose-700 rounded-none flex items-center justify-center transition-colors cursor-pointer bg-white"
                               title="Xóa bộ dụng cụ"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -3332,7 +3332,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                   setAuditQuantities(initialAudit);
                                   setIsAuditSetModalOpen(true);
                                 }}
-                                className="bg-zinc-900 hover:bg-zinc-800 text-white font-black text-[10px] h-8 px-3 rounded-lg flex items-center gap-1 transition-colors uppercase tracking-wider cursor-pointer border-none"
+                                className="bg-zinc-900 hover:bg-zinc-800 text-white font-black text-[10px] h-8 px-3 rounded-none flex items-center gap-1 transition-colors uppercase tracking-wider cursor-pointer border-none"
                               >
                                 <CheckSquare className="w-3.5 h-3.5" />
                                 KIỂM KÊ VẬT TƯ THỰC TẾ
@@ -3352,7 +3352,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                   <div 
                                     key={idx} 
                                     className={cn(
-                                      "bg-white border rounded-xl p-3 flex flex-col justify-between gap-3 shadow-xs transition-all",
+                                      "bg-white border rounded-none p-3 flex flex-col justify-between gap-3 shadow-xs transition-all",
                                       isDeficient 
                                         ? "border-amber-300 bg-amber-50/10 hover:bg-amber-50/20" 
                                         : "border-zinc-200/80 hover:border-zinc-300"
@@ -3368,11 +3368,11 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                         </span>
                                       </div>
                                       {isDeficient ? (
-                                        <span className="text-[9px] font-extrabold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded-md uppercase tracking-wider shrink-0 animate-pulse">
+                                        <span className="text-[9px] font-extrabold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded-none uppercase tracking-wider shrink-0 animate-pulse">
                                           Thiếu {missingCount}
                                         </span>
                                       ) : (
-                                        <span className="text-[9px] font-extrabold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-md uppercase tracking-wider shrink-0">
+                                        <span className="text-[9px] font-extrabold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-none uppercase tracking-wider shrink-0">
                                           Đầy Đủ
                                         </span>
                                       )}
@@ -3392,7 +3392,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                           <button
                                             type="button"
                                             onClick={() => handleReplenishSetItem(set, it.name, it.quantity, actualQty)}
-                                            className="bg-tmmc-dark hover:bg-tmmc-dark text-white font-black text-[9px] py-1 px-2 rounded-md transition-colors uppercase tracking-wider cursor-pointer border-none"
+                                            className="bg-tmmc-dark hover:bg-tmmc-dark text-white font-black text-[9px] py-1 px-2 rounded-none transition-colors uppercase tracking-wider cursor-pointer border-none"
                                           >
                                             BỔ SUNG 1 CÁI
                                           </button>
@@ -3408,7 +3408,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                               });
                                               setIsNewPurchaseModalOpen(true);
                                             }}
-                                            className="bg-rose-500 hover:bg-rose-600 text-white font-black text-[9px] py-1 px-2 rounded-md transition-colors uppercase tracking-wider cursor-pointer border-none"
+                                            className="bg-rose-500 hover:bg-rose-600 text-white font-black text-[9px] py-1 px-2 rounded-none transition-colors uppercase tracking-wider cursor-pointer border-none"
                                           >
                                             MUA MỚI KHẨN CẤP
                                           </button>
@@ -3437,10 +3437,10 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 <div className="space-y-6">
                   {/* METRICS DASHBOARD FOR SINGLE INSTRUMENTS */}
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs">
+                    <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] text-zinc-400 font-extrabold uppercase tracking-wider">Danh mục</span>
-                        <div className="w-7 h-7 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-600">
+                        <div className="w-7 h-7 rounded-none bg-zinc-100 flex items-center justify-center text-zinc-600">
                           <Package className="w-4 h-4" />
                         </div>
                       </div>
@@ -3450,10 +3450,10 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                       </div>
                     </div>
 
-                    <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs">
+                    <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] text-zinc-400 font-extrabold uppercase tracking-wider">Tồn kho khả dụng</span>
-                        <div className="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+                        <div className="w-7 h-7 rounded-none bg-emerald-50 flex items-center justify-center text-emerald-600">
                           <CheckCircle className="w-4 h-4" />
                         </div>
                       </div>
@@ -3465,10 +3465,10 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                       </div>
                     </div>
 
-                    <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs">
+                    <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] text-zinc-400 font-extrabold uppercase tracking-wider">Tổng nhập kho</span>
-                        <div className="w-7 h-7 rounded-lg bg-tmmc-light/10 flex items-center justify-center text-tmmc-light">
+                        <div className="w-7 h-7 rounded-none bg-tmmc-light/10 flex items-center justify-center text-tmmc-light">
                           <ArrowUpRight className="w-4 h-4" />
                         </div>
                       </div>
@@ -3480,10 +3480,10 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                       </div>
                     </div>
 
-                    <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs">
+                    <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] text-zinc-400 font-extrabold uppercase tracking-wider">Thanh lý / Hao hụt</span>
-                        <div className="w-7 h-7 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600">
+                        <div className="w-7 h-7 rounded-none bg-rose-50 flex items-center justify-center text-rose-600">
                           <Trash2 className="w-4 h-4" />
                         </div>
                       </div>
@@ -3496,7 +3496,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                     </div>
                   </div>
 
-                  <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-sm space-y-4">
+                  <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-sm space-y-4">
                     {/* FILTERS TOOLBAR FOR MASTER INSTRUMENTS */}
                     <div className="flex flex-col md:flex-row gap-3 justify-between items-center">
                       <div className="relative w-full md:w-96 shrink-0">
@@ -3511,12 +3511,12 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                       <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
                         {/* VIEW MODE TOGGLER */}
-                        <div className="flex border border-zinc-200 p-1 rounded-xl bg-zinc-50 shrink-0 shadow-2xs">
+                        <div className="flex border border-zinc-200 p-1 rounded-none bg-zinc-50 shrink-0 shadow-2xs">
                           <button
                             type="button"
                             onClick={() => setInstrumentsViewMode('list')}
                             className={cn(
-                              "p-1.5 rounded-lg transition-all cursor-pointer border-none flex items-center justify-center",
+                              "p-1.5 rounded-none transition-all cursor-pointer border-none flex items-center justify-center",
                               instrumentsViewMode === 'list' 
                                 ? "bg-white text-zinc-900 shadow-2xs border border-zinc-200/40" 
                                 : "text-zinc-400 hover:text-zinc-600 bg-transparent"
@@ -3529,7 +3529,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             type="button"
                             onClick={() => setInstrumentsViewMode('grid')}
                             className={cn(
-                              "p-1.5 rounded-lg transition-all cursor-pointer border-none flex items-center justify-center",
+                              "p-1.5 rounded-none transition-all cursor-pointer border-none flex items-center justify-center",
                               instrumentsViewMode === 'grid' 
                                 ? "bg-white text-zinc-900 shadow-2xs border border-zinc-200/40" 
                                 : "text-zinc-400 hover:text-zinc-600 bg-transparent"
@@ -3550,7 +3550,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             });
                             setIsNewInstrumentModalOpen(true);
                           }}
-                          className="bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-xs h-9 px-4 rounded-xl flex items-center gap-1.5 transition-colors shrink-0 flex-1 md:flex-none justify-center cursor-pointer border-none"
+                          className="bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-xs h-9 px-4 rounded-none flex items-center gap-1.5 transition-colors shrink-0 flex-1 md:flex-none justify-center cursor-pointer border-none"
                         >
                           <Plus className="w-4 h-4" />
                           THÊM MỚI DỤNG CỤ
@@ -3560,7 +3560,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                     {/* MASTER INSTRUMENTS LIST */}
                     {instrumentsViewMode === 'list' ? (
-                      <div className="border border-zinc-200 rounded-2xl overflow-hidden bg-white shadow-2xs">
+                      <div className="border border-zinc-200 rounded-none overflow-hidden bg-white shadow-2xs">
                         <div className="overflow-x-auto">
                           <table className="w-full text-left border-collapse">
                             <thead>
@@ -3636,7 +3636,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                             });
                                             setIsTxModalOpen(true);
                                           }}
-                                          className="h-7 px-2 border border-zinc-200 bg-white hover:bg-zinc-50 text-[10px] text-zinc-700 font-black rounded-md flex items-center justify-center gap-1 cursor-pointer transition-all uppercase"
+                                          className="h-7 px-2 border border-zinc-200 bg-white hover:bg-zinc-50 text-[10px] text-zinc-700 font-black rounded-none flex items-center justify-center gap-1 cursor-pointer transition-all uppercase"
                                           title="Nhập/Xuất kho"
                                         >
                                           <ArrowLeftRight className="w-3 h-3 text-zinc-400" />
@@ -3648,7 +3648,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                             setEditingInstrument(inst);
                                             setIsEditInstrumentModalOpen(true);
                                           }}
-                                          className="h-7 px-2 border border-zinc-200 bg-white hover:bg-zinc-50 text-[10px] text-zinc-700 font-black rounded-md flex items-center justify-center gap-1 cursor-pointer transition-all uppercase"
+                                          className="h-7 px-2 border border-zinc-200 bg-white hover:bg-zinc-50 text-[10px] text-zinc-700 font-black rounded-none flex items-center justify-center gap-1 cursor-pointer transition-all uppercase"
                                           title="Cấu hình"
                                         >
                                           <Sliders className="w-3 h-3 text-zinc-400" />
@@ -3657,7 +3657,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                         <button
                                           type="button"
                                           onClick={() => handleDeleteMasterInstrument(inst.id, inst.name)}
-                                          className="h-7 px-2 border border-zinc-200 bg-rose-50 hover:bg-rose-100 text-[10px] text-rose-600 font-black rounded-md flex items-center justify-center gap-1 cursor-pointer transition-all uppercase"
+                                          className="h-7 px-2 border border-zinc-200 bg-rose-50 hover:bg-rose-100 text-[10px] text-rose-600 font-black rounded-none flex items-center justify-center gap-1 cursor-pointer transition-all uppercase"
                                           title="Xóa"
                                         >
                                           <Trash2 className="w-3 h-3 text-rose-500" />
@@ -3689,20 +3689,20 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           const isMaxWear = wearPercentage >= 100;
 
                           return (
-                            <div key={inst.id} className="border border-zinc-200 rounded-2xl p-5 hover:border-zinc-300 hover:shadow-xs transition-all bg-white flex flex-col justify-between gap-4">
+                            <div key={inst.id} className="border border-zinc-200 rounded-none p-5 hover:border-zinc-300 hover:shadow-xs transition-all bg-white flex flex-col justify-between gap-4">
                               <div className="space-y-2">
                                 <div className="flex justify-between items-start gap-2">
                                   <div className="min-w-0">
                                     <h5 className="text-xs font-black text-zinc-950 line-clamp-1 leading-snug" title={inst.name}>{inst.name}</h5>
                                     <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mt-0.5">{inst.category || 'Dụng cụ phẫu thuật'}</span>
                                   </div>
-                                  <span className="text-[10px] font-extrabold text-zinc-600 bg-zinc-100 px-2 py-0.5 rounded-md uppercase shrink-0">
+                                  <span className="text-[10px] font-extrabold text-zinc-600 bg-zinc-100 px-2 py-0.5 rounded-none uppercase shrink-0">
                                     {inst.unit}
                                   </span>
                                 </div>
 
                                 {/* Price and Stock Stats */}
-                                <div className="grid grid-cols-2 gap-2 bg-zinc-50/50 p-2.5 rounded-xl border border-zinc-100 text-[11px] font-semibold">
+                                <div className="grid grid-cols-2 gap-2 bg-zinc-50/50 p-2.5 rounded-none border border-zinc-100 text-[11px] font-semibold">
                                   <div>
                                     <span className="text-zinc-400 block text-[9px] uppercase tracking-wide font-bold">ĐƠN GIÁ KHẤU HAO</span>
                                     <span className="text-zinc-800 font-extrabold">{(inst.unitPrice || 280000).toLocaleString('vi-VN')} đ</span>
@@ -3755,7 +3755,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                     });
                                     setIsTxModalOpen(true);
                                   }}
-                                  className="bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-black text-[10px] py-2 rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer border-none uppercase tracking-wider"
+                                  className="bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-black text-[10px] py-2 rounded-none transition-colors flex items-center justify-center gap-1 cursor-pointer border-none uppercase tracking-wider"
                                   title="Nhập hoặc xuất kho dụng cụ đơn lẻ"
                                 >
                                   <ArrowLeftRight className="w-3.5 h-3.5" />
@@ -3768,7 +3768,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                     setEditingInstrument(inst);
                                     setIsEditInstrumentModalOpen(true);
                                   }}
-                                  className="bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-black text-[10px] py-2 rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer border-none uppercase tracking-wider"
+                                  className="bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-black text-[10px] py-2 rounded-none transition-colors flex items-center justify-center gap-1 cursor-pointer border-none uppercase tracking-wider"
                                   title="Sửa thông số định mức"
                                 >
                                   <Sliders className="w-3.5 h-3.5" />
@@ -3778,7 +3778,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteMasterInstrument(inst.id, inst.name)}
-                                  className="bg-rose-50 hover:bg-rose-100 text-rose-600 font-black text-[10px] py-2 rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer border-none uppercase tracking-wider"
+                                  className="bg-rose-50 hover:bg-rose-100 text-rose-600 font-black text-[10px] py-2 rounded-none transition-colors flex items-center justify-center gap-1 cursor-pointer border-none uppercase tracking-wider"
                                   title="Xóa dụng cụ khỏi danh mục"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -3813,12 +3813,12 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
             <div className="space-y-6">
               
               {/* SUB-TABS SELECTOR STYLED EXACTLY LIKE MASTER DATA */}
-              <div className="flex border border-zinc-200 p-1 rounded-2xl max-w-lg bg-zinc-50 shadow-xs">
+              <div className="flex border border-zinc-200 p-1 rounded-none max-w-lg bg-zinc-50 shadow-xs">
                 <button
                   type="button"
                   onClick={() => setTraceType('forward')}
                   className={cn(
-                    "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer border-none",
+                    "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-none transition-all flex items-center justify-center gap-2 cursor-pointer border-none",
                     traceType === 'forward'
                       ? "bg-white text-zinc-900 shadow-sm border border-zinc-200/40"
                       : "text-zinc-400 hover:text-zinc-600 bg-transparent"
@@ -3831,7 +3831,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   type="button"
                   onClick={() => setTraceType('backward')}
                   className={cn(
-                    "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer border-none",
+                    "flex-1 py-3 text-xs font-black uppercase tracking-wider rounded-none transition-all flex items-center justify-center gap-2 cursor-pointer border-none",
                     traceType === 'backward'
                       ? "bg-white text-zinc-900 shadow-sm border border-zinc-200/40"
                       : "text-zinc-400 hover:text-zinc-600 bg-transparent"
@@ -3847,7 +3847,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   
                   {/* SELECT SET PANEL (LEFT) */}
-                  <div className="lg:col-span-1 bg-white border border-zinc-200 rounded-3xl p-5 shadow-sm space-y-4 flex flex-col h-[650px]">
+                  <div className="lg:col-span-1 bg-white border border-zinc-200 rounded-none p-5 shadow-sm space-y-4 flex flex-col h-[650px]">
                     <div className="space-y-1">
                       <span className="text-xs text-zinc-400 block font-bold uppercase tracking-wider">Danh sách bộ dụng cụ ({sets.length})</span>
                       <p className="text-[10px] text-zinc-500 font-medium">Chọn bộ dụng cụ để xem định vị và lịch sử dịch chuyển</p>
@@ -3898,7 +3898,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                               key={s.id}
                               onClick={() => setTraceSetId(s.id || '')}
                               className={cn(
-                                "w-full text-left p-3.5 border rounded-2xl transition-all block cursor-pointer",
+                                "w-full text-left p-3.5 border rounded-none transition-all block cursor-pointer",
                                 isSelected 
                                   ? "bg-tmmc-light/10 border-tmmc-light/20 text-blue-950 shadow-xs" 
                                   : "bg-zinc-50 border-zinc-200 hover:bg-zinc-100/50"
@@ -3908,7 +3908,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                 <span className={cn("text-[9px] font-bold font-mono", isSelected ? "text-tmmc-light font-extrabold" : "text-zinc-400")}>
                                   {s.setCode}
                                 </span>
-                                <span className={cn("text-[10px] font-black border px-1.5 py-0.5 rounded-lg", statusColor)}>
+                                <span className={cn("text-[10px] font-black border px-1.5 py-0.5 rounded-none", statusColor)}>
                                   {statusLabel}
                                 </span>
                               </div>
@@ -3969,7 +3969,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           <div className="space-y-6">
                             
                             {/* CURRENT LOCATION MAP CARD */}
-                            <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-4">
+                            <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-4">
                               <div className="flex items-center gap-2 border-b border-zinc-100 pb-3">
                                 <MapPin className="w-5 h-5 text-tmmc-light" />
                                 <h3 className="text-sm font-black text-zinc-900 uppercase tracking-tight">VỊ TRÍ HIỆN TẠI TRÊN HỆ THỐNG</h3>
@@ -3990,12 +3990,12 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                     
                                     {s.status === 'sterile' || s.status === 'reprocessing' ? (
                                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                                        <div className="bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-xl text-xs font-black text-zinc-800 flex items-center gap-1.5 shadow-2xs">
+                                        <div className="bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-none text-xs font-black text-zinc-800 flex items-center gap-1.5 shadow-2xs">
                                           <Hospital className="w-3.5 h-3.5 text-tmmc-light" />
                                           <span>TRUNG TÂM KIỂM SOÁT NHIỄM KHUẨN (CSSD)</span>
                                         </div>
                                         <span className="text-zinc-400 font-bold">→</span>
-                                        <div className="bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-xl text-xs font-black text-emerald-800 flex items-center gap-1.5 shadow-2xs">
+                                        <div className="bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-none text-xs font-black text-emerald-800 flex items-center gap-1.5 shadow-2xs">
                                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                                           <span>{s.status === 'sterile' ? 'KHO LƯU TRỮ VÔ TRÙNG' : 'KHU TÁI CHẾ (Reprocessing)'}</span>
                                         </div>
@@ -4006,7 +4006,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                           <React.Fragment key={node.id}>
                                             {idx > 0 && <span className="text-zinc-400 font-bold">→</span>}
                                             <div className={cn(
-                                              "px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 border shadow-2xs",
+                                              "px-3 py-1.5 rounded-none text-xs font-black flex items-center gap-1.5 border shadow-2xs",
                                               node.type === 'building' && "bg-tmmc-light/10 text-tmmc-dark border-tmmc-light/20",
                                               node.type === 'floor' && "bg-amber-50 text-amber-800 border-amber-100",
                                               node.type === 'unit' && "bg-tmmc-light/10 text-tmmc-dark border-tmmc-light/20"
@@ -4020,7 +4020,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                         ))}
                                       </div>
                                     ) : (
-                                      <div className="text-zinc-400 font-bold text-xs bg-zinc-50 border border-dashed border-zinc-200 p-3 rounded-2xl flex items-center gap-1.5">
+                                      <div className="text-zinc-400 font-bold text-xs bg-zinc-50 border border-dashed border-zinc-200 p-3 rounded-none flex items-center gap-1.5">
                                         <Info className="w-4 h-4 text-zinc-400" />
                                         <span>Không có liên kết cây khoa phòng. Bộ dụng cụ thuộc phân ban tổng hợp.</span>
                                       </div>
@@ -4051,7 +4051,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                   </div>
 
                                   {s.sterileExpiryAt && (
-                                    <div className="bg-tmmc-light/5 border border-tmmc-light/20 p-3 rounded-2xl space-y-1">
+                                    <div className="bg-tmmc-light/5 border border-tmmc-light/20 p-3 rounded-none space-y-1">
                                       <span className="text-[9px] text-tmmc-light font-black uppercase tracking-wider block">Hạn vô trùng</span>
                                       <p className="text-xs font-extrabold text-indigo-950 font-mono">
                                         {format(s.sterileExpiryAt instanceof Date ? s.sterileExpiryAt : (s.sterileExpiryAt as any).toDate ? (s.sterileExpiryAt as any).toDate() : new Date(s.sterileExpiryAt), 'dd/MM/yyyy')}
@@ -4064,7 +4064,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             </div>
 
                             {/* CHRONOLOGICAL TIMELINE OF LOGS */}
-                            <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-6">
+                            <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-6">
                               <div className="flex items-center gap-2 border-b border-zinc-100 pb-3">
                                 <History className="w-5 h-5 text-zinc-500" />
                                 <h3 className="text-sm font-black text-zinc-900 uppercase tracking-tight">NHẬT KÝ SỰ KIỆN & LỊCH SỬ DI CHUYỂN</h3>
@@ -4098,12 +4098,12 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                         stepDot
                                       )} />
                                       
-                                      <div className={cn("border rounded-2xl p-4 space-y-2 transition-all", stepBg)}>
+                                      <div className={cn("border rounded-none p-4 space-y-2 transition-all", stepBg)}>
                                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-zinc-200/50 pb-2">
                                           <div className="flex items-center gap-2">
                                             <span className="font-extrabold text-xs uppercase tracking-wider">{log.actionLabel}</span>
                                             {log.batchId && (
-                                              <span className="text-[9px] bg-tmmc-light/15/60 text-tmmc-dark border border-tmmc-light/20/40 px-2 py-0.5 rounded-md font-mono font-bold uppercase">
+                                              <span className="text-[9px] bg-tmmc-light/15/60 text-tmmc-dark border border-tmmc-light/20/40 px-2 py-0.5 rounded-none font-mono font-bold uppercase">
                                                 {log.batchId}
                                               </span>
                                             )}
@@ -4125,7 +4125,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                 })}
 
                                 {traceTimeline.length === 0 && (
-                                  <div className="py-12 text-center text-zinc-400 font-bold text-xs bg-zinc-50/50 border border-dashed border-zinc-200 rounded-3xl">
+                                  <div className="py-12 text-center text-zinc-400 font-bold text-xs bg-zinc-50/50 border border-dashed border-zinc-200 rounded-none">
                                     Chưa ghi nhận hoạt động nào cho bộ dụng cụ này. Hãy thực hiện bàn giao hoặc tiệt khuẩn đầu tiên.
                                   </div>
                                 )}
@@ -4136,7 +4136,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                         );
                       })()
                     ) : (
-                      <div className="py-24 text-center text-zinc-400 font-bold text-xs bg-white border border-dashed border-zinc-200 rounded-3xl">
+                      <div className="py-24 text-center text-zinc-400 font-bold text-xs bg-white border border-dashed border-zinc-200 rounded-none">
                         <Search className="w-8 h-8 text-zinc-300 mx-auto mb-2" />
                         Vui lòng chọn một bộ dụng cụ ở danh sách bên trái để xem định vị và lịch sử truy vết chi tiết.
                       </div>
@@ -4147,7 +4147,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 </div>
               ) : (
                 // 2. BACKWARD PATIENT TRACING
-                <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-6">
+                <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-6">
                   <div className="space-y-2 max-w-xl">
                     <span className="text-xs text-zinc-400 block font-bold uppercase tracking-wider">Tìm kiếm hồ sơ bệnh nhân hoặc ca mổ</span>
                     <div className="flex gap-3">
@@ -4166,7 +4166,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   {/* Backward Results List */}
                   <div className="space-y-4">
                     {traceBackwardResults.map(log => (
-                      <div key={log.id} className="bg-rose-50/20 border border-rose-100 rounded-3xl p-6 space-y-4">
+                      <div key={log.id} className="bg-rose-50/20 border border-rose-100 rounded-none p-6 space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rose-100 pb-3">
                           <div className="space-y-1">
                             <span className="text-[10px] font-black text-rose-500 uppercase tracking-widest block">✦ THÔNG TIN SỬ DỤNG CA MỔ</span>
@@ -4184,7 +4184,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           {/* Set info */}
                           <div className="space-y-2">
                             <span className="text-[10px] text-zinc-400 font-black uppercase tracking-wider block">1. BỘ DỤNG CỤ ĐÃ SỬ DỤNG</span>
-                            <div className="bg-white border border-zinc-200 rounded-2xl p-4">
+                            <div className="bg-white border border-zinc-200 rounded-none p-4">
                               <Badge variant="purple" className="mb-1">{log.setCode}</Badge>
                               <p className="font-extrabold text-xs text-zinc-900 leading-tight">{log.setName}</p>
                               <p className="text-[10px] text-zinc-500 mt-1">Sát khuẩn & giao bởi: {log.operatorName}</p>
@@ -4194,7 +4194,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           {/* Reprocessing run validation */}
                           <div className="space-y-2">
                             <span className="text-[10px] text-zinc-400 font-black uppercase tracking-wider block">2. MẺ TIỆT TRÙNG LIÊN KẾT</span>
-                            <div className="bg-white border border-zinc-200 rounded-2xl p-4 space-y-1">
+                            <div className="bg-white border border-zinc-200 rounded-none p-4 space-y-1">
                               <div className="flex items-center gap-2">
                                 <span className="font-extrabold text-xs text-zinc-900">Mẻ hấp: {log.batchId || "BATCH-20260627-01"}</span>
                                 <Badge variant="success" className="text-[8px] py-0">ĐẠT CHUẨN</Badge>
@@ -4207,7 +4207,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           {/* Infection Control Validation */}
                           <div className="space-y-2">
                             <span className="text-[10px] text-zinc-400 font-black uppercase tracking-wider block">3. AN TOÀN NHIỄM KHUẨN</span>
-                            <div className="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-4 space-y-1">
+                            <div className="bg-emerald-50/50 border border-emerald-100 rounded-none p-4 space-y-1">
                               <p className="text-xs font-bold text-emerald-800">✓ Đầy đủ điều kiện pháp lý</p>
                               <p className="text-[10px] text-emerald-700 leading-relaxed">
                                 Hộp phẫu thuật đã trải qua 5 bước kiểm soát, lưu kho vô trùng hoàn chỉnh trước khi chuyển giao.
@@ -4217,7 +4217,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                         </div>
 
-                        <div className="bg-zinc-50 p-3 rounded-xl border border-zinc-200 text-xs text-zinc-600 font-semibold leading-relaxed">
+                        <div className="bg-zinc-50 p-3 rounded-none border border-zinc-200 text-xs text-zinc-600 font-semibold leading-relaxed">
                           Ghi chú sự vụ: {log.details}
                         </div>
                       </div>
@@ -4248,7 +4248,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
             <div className="space-y-6">
               {/* TOP HEADER SUMMARY */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs">
+                <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-xs">
                   <span className="text-[10px] text-zinc-400 font-extrabold uppercase tracking-wider block">Bộ dụng cụ cảnh báo</span>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-2xl font-black text-amber-600">
@@ -4259,7 +4259,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   <span className="text-[9px] text-zinc-500 font-semibold block mt-1">Hao mòn vượt ngưỡng 80%</span>
                 </div>
 
-                <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs">
+                <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-xs">
                   <span className="text-[10px] text-zinc-400 font-extrabold uppercase tracking-wider block">Dụng cụ lẻ hao mòn cao</span>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-2xl font-black text-rose-600">
@@ -4270,7 +4270,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   <span className="text-[9px] text-zinc-500 font-semibold block mt-1">Cần bảo dưỡng hoặc thanh lý</span>
                 </div>
 
-                <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs">
+                <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-xs">
                   <span className="text-[10px] text-zinc-400 font-extrabold uppercase tracking-wider block">Thiếu hụt định mức bộ</span>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-2xl font-black text-red-600">
@@ -4291,7 +4291,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   <span className="text-[9px] text-rose-500 font-bold block mt-1 animate-pulse">● Cần bổ sung lắp ráp gấp</span>
                 </div>
 
-                <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs">
+                <div className="bg-white border border-zinc-200 rounded-none p-4 shadow-xs">
                   <span className="text-[10px] text-zinc-400 font-extrabold uppercase tracking-wider block">Đề xuất mua sắm lẻ</span>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-2xl font-black text-tmmc-light">
@@ -4310,13 +4310,13 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 <div className="lg:col-span-2 space-y-6">
                   
                   {/* BỘ DỤNG CỤ: KHẤU HAO & BẢO DƯỠNG */}
-                  <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-4">
+                  <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <TrendingUp className="w-5 h-5 text-tmmc-light" />
                         <h3 className="font-black text-zinc-900 tracking-tight text-sm uppercase">Khấu Hao & Bảo Dưỡng Bộ Dụng Cụ</h3>
                       </div>
-                      <span className="text-[10px] font-extrabold text-zinc-400 bg-zinc-50 border border-zinc-200 px-2.5 py-1 rounded-xl">THEO VÒNG HẤP</span>
+                      <span className="text-[10px] font-extrabold text-zinc-400 bg-zinc-50 border border-zinc-200 px-2.5 py-1 rounded-none">THEO VÒNG HẤP</span>
                     </div>
                     <p className="text-xs text-zinc-500 leading-relaxed">
                       Bản phân tích thời gian thực thể hiện tuổi thọ hao mòn của cả bộ dựa trên tần suất vòng hấp tiệt trùng nhiệt độ cao / áp suất lò hơi. Cho phép kích hoạt bảo dưỡng chuyên sâu để đưa về trạng thái tối ưu.
@@ -4330,7 +4330,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                         const isExpanded = expandedMaintenanceSetIds[set.id || ''];
 
                         return (
-                          <div key={set.id} className="border border-zinc-150 rounded-2xl p-4 bg-white hover:border-zinc-300 hover:shadow-xs transition-all flex flex-col gap-4">
+                          <div key={set.id} className="border border-zinc-150 rounded-none p-4 bg-white hover:border-zinc-300 hover:shadow-xs transition-all flex flex-col gap-4">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                               <div className="space-y-1.5 flex-1 min-w-0">
                                 <div className="flex items-center gap-2">
@@ -4368,7 +4368,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                       [set.id || '']: !prev[set.id || '']
                                     }));
                                   }}
-                                  className="bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-black text-[10px] py-2 px-3 rounded-xl transition-colors flex items-center gap-1 cursor-pointer border-none uppercase tracking-wider"
+                                  className="bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-black text-[10px] py-2 px-3 rounded-none transition-colors flex items-center gap-1 cursor-pointer border-none uppercase tracking-wider"
                                 >
                                   <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", isExpanded && "rotate-180")} />
                                   {isExpanded ? "Ẩn công cụ" : "Xem công cụ"} ({set.items?.length || 0})
@@ -4403,7 +4403,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                       }
                                     );
                                   }}
-                                  className="bg-tmmc-light/10 hover:bg-tmmc-light/15 text-tmmc-dark font-black text-[10px] py-2 px-3 rounded-xl transition-colors flex items-center gap-1 cursor-pointer border-none uppercase tracking-wider"
+                                  className="bg-tmmc-light/10 hover:bg-tmmc-light/15 text-tmmc-dark font-black text-[10px] py-2 px-3 rounded-none transition-colors flex items-center gap-1 cursor-pointer border-none uppercase tracking-wider"
                                 >
                                   <Wrench className="w-3.5 h-3.5" />
                                   Bảo dưỡng
@@ -4436,7 +4436,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                       }
                                     );
                                   }}
-                                  className="bg-rose-50 hover:bg-rose-100 text-rose-600 font-black text-[10px] py-2 px-3 rounded-xl transition-colors flex items-center gap-1 cursor-pointer border-none uppercase tracking-wider"
+                                  className="bg-rose-50 hover:bg-rose-100 text-rose-600 font-black text-[10px] py-2 px-3 rounded-none transition-colors flex items-center gap-1 cursor-pointer border-none uppercase tracking-wider"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                   Thanh lý
@@ -4463,7 +4463,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                                     return (
                                       <div key={idx} className={cn(
-                                        "bg-zinc-50/50 border border-zinc-200/80 rounded-xl p-3 flex flex-col justify-between gap-2.5 shadow-3xs",
+                                        "bg-zinc-50/50 border border-zinc-200/80 rounded-none p-3 flex flex-col justify-between gap-2.5 shadow-3xs",
                                         isDeficient && "border-amber-300 bg-amber-50/10"
                                       )}>
                                         <div className="flex justify-between items-start gap-2">
@@ -4474,7 +4474,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                             </span>
                                           </div>
                                           {masterInst && (
-                                            <span className="text-[9px] font-extrabold text-zinc-600 bg-zinc-150 px-2 py-0.5 rounded-md uppercase shrink-0">
+                                            <span className="text-[9px] font-extrabold text-zinc-600 bg-zinc-150 px-2 py-0.5 rounded-none uppercase shrink-0">
                                               Kho sẵn sàng: {stockAvailable}
                                             </span>
                                           )}
@@ -4513,13 +4513,13 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   </div>
 
                   {/* DỤNG CỤ ĐƠN LẺ CẬN HAO MÒN CAO */}
-                  <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-4">
+                  <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <AlertTriangle className="w-5 h-5 text-amber-500" />
                         <h3 className="font-black text-zinc-900 tracking-tight text-sm uppercase">Cảnh báo hao mòn Dụng cụ đơn lẻ</h3>
                       </div>
-                      <span className="text-[10px] font-black text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg animate-pulse">{"WEAR >= 70%"}</span>
+                      <span className="text-[10px] font-black text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-none animate-pulse">{"WEAR >= 70%"}</span>
                     </div>
                     <p className="text-xs text-zinc-500 leading-relaxed">
                       Danh sách các dụng cụ lẻ trong kho có chu kỳ sử dụng thực tế vượt quá 70% định mức khấu hao kỹ thuật. Cần mài sắc hoặc mạ lại bề mặt kim loại chống rỉ sét.
@@ -4538,7 +4538,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           const wearPercent = Math.round((currentCycles / maxCycles) * 100);
 
                           return (
-                            <div key={inst.id} className="border border-amber-200 bg-amber-50/10 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
+                            <div key={inst.id} className="border border-amber-200 bg-amber-50/10 rounded-none p-4 flex flex-col justify-between gap-3 shadow-xs">
                               <div className="space-y-1">
                                 <h4 className="text-xs font-black text-zinc-900 leading-snug">{inst.name}</h4>
                                 <div className="flex items-center gap-2 text-[10px] font-bold text-zinc-400">
@@ -4582,7 +4582,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                       }
                                     );
                                   }}
-                                  className="bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-[9px] py-1 px-2.5 rounded-lg transition-colors border-none uppercase cursor-pointer"
+                                  className="bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-[9px] py-1 px-2.5 rounded-none transition-colors border-none uppercase cursor-pointer"
                                 >
                                   Mài sắc / Bảo dưỡng
                                 </button>
@@ -4605,7 +4605,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 <div className="space-y-6">
                   
                   {/* CẢNH BÁO THIẾU HỤT ĐỊNH MỨC VẬT TƯ */}
-                  <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-4">
+                  <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-4">
                     <div className="flex items-center gap-3">
                       <AlertTriangle className="w-5 h-5 text-red-500" />
                       <h3 className="font-black text-zinc-900 tracking-tight text-sm uppercase">Thiếu hụt so với định mức</h3>
@@ -4647,7 +4647,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           const stock = masterInst?.availableStock !== undefined ? masterInst.availableStock : 15;
 
                           return (
-                            <div key={idx} className="border border-red-100 bg-rose-50/10 p-3 rounded-2xl space-y-2">
+                            <div key={idx} className="border border-red-100 bg-rose-50/10 p-3 rounded-none space-y-2">
                               <div className="flex items-start justify-between gap-1.5">
                                 <div className="min-w-0">
                                   <span className="text-[10px] text-rose-600 font-black block uppercase tracking-wider">{def.setCode} - {def.setName}</span>
@@ -4664,7 +4664,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                   <button
                                     type="button"
                                     onClick={() => handleReplenishSetItem(def.setObj, def.itemName, def.required, def.actual)}
-                                    className="bg-tmmc-dark hover:bg-tmmc-dark text-white font-black text-[9px] py-1 px-2 rounded-lg transition-colors border-none cursor-pointer uppercase tracking-wider"
+                                    className="bg-tmmc-dark hover:bg-tmmc-dark text-white font-black text-[9px] py-1 px-2 rounded-none transition-colors border-none cursor-pointer uppercase tracking-wider"
                                   >
                                     Lắp ráp ngay
                                   </button>
@@ -4680,7 +4680,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                       });
                                       setIsNewPurchaseModalOpen(true);
                                     }}
-                                    className="bg-rose-600 hover:bg-rose-700 text-white font-black text-[9px] py-1 px-2 rounded-lg transition-colors border-none cursor-pointer uppercase tracking-wider"
+                                    className="bg-rose-600 hover:bg-rose-700 text-white font-black text-[9px] py-1 px-2 rounded-none transition-colors border-none cursor-pointer uppercase tracking-wider"
                                   >
                                     Đề xuất mua
                                   </button>
@@ -4694,7 +4694,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   </div>
 
                   {/* YÊU CẦU / ĐỀ XUẤT */}
-                  <div className="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm space-y-4">
+                  <div className="bg-white border border-zinc-200 rounded-none p-6 shadow-sm space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <ShoppingBag className="w-5 h-5 text-tmmc-light" />
@@ -4712,7 +4712,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                           });
                           setIsNewPurchaseModalOpen(true);
                         }}
-                        className="w-8 h-8 rounded-xl bg-tmmc-light/10 hover:bg-tmmc-light/15 flex items-center justify-center text-tmmc-light transition-colors border-none cursor-pointer"
+                        className="w-8 h-8 rounded-none bg-tmmc-light/10 hover:bg-tmmc-light/15 flex items-center justify-center text-tmmc-light transition-colors border-none cursor-pointer"
                         title="Tạo đề xuất mới (bảo dưỡng, thanh lý, mua mới)"
                       >
                         <Plus className="w-4 h-4" />
@@ -4753,14 +4753,14 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                         }
 
                         return (
-                          <div key={req.id} className="border border-zinc-150 rounded-2xl p-4 space-y-3 hover:border-zinc-200 hover:shadow-3xs transition-all bg-white relative">
+                          <div key={req.id} className="border border-zinc-150 rounded-none p-4 space-y-3 hover:border-zinc-200 hover:shadow-3xs transition-all bg-white relative">
                             <div className="flex justify-between items-start gap-1.5">
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className={cn("text-[9px] font-black uppercase px-2 py-0.5 rounded-md shrink-0 tracking-wider", typeBadgeClass)}>
+                                  <span className={cn("text-[9px] font-black uppercase px-2 py-0.5 rounded-none shrink-0 tracking-wider", typeBadgeClass)}>
                                     {type}
                                   </span>
-                                  <span className={cn("text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0", statusBadgeClass)}>
+                                  <span className={cn("text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-none shrink-0", statusBadgeClass)}>
                                     {status}
                                   </span>
                                 </div>
@@ -4786,7 +4786,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                     });
                                     setIsNewPurchaseModalOpen(true);
                                   }}
-                                  className="w-7 h-7 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-600 flex items-center justify-center transition-colors border-none cursor-pointer"
+                                  className="w-7 h-7 rounded-none bg-zinc-100 hover:bg-zinc-200 text-zinc-600 flex items-center justify-center transition-colors border-none cursor-pointer"
                                   title="Chỉnh sửa đề xuất"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
@@ -4794,7 +4794,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                                 <button
                                   type="button"
                                   onClick={() => handleDeletePurchaseRequest(req.id, req.instrumentName)}
-                                  className="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition-colors border-none cursor-pointer"
+                                  className="w-7 h-7 rounded-none bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition-colors border-none cursor-pointer"
                                   title="Xóa đề xuất"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -4802,7 +4802,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                               </div>
                             </div>
 
-                            <p className="text-[10px] text-zinc-500 italic font-semibold line-clamp-2 bg-zinc-50/50 p-2 rounded-lg">
+                            <p className="text-[10px] text-zinc-500 italic font-semibold line-clamp-2 bg-zinc-50/50 p-2 rounded-none">
                               Lý do: {req.reason || 'Bổ sung tồn kho định kỳ'}
                             </p>
 
@@ -4946,13 +4946,13 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
           </div>
 
           {/* INTERACTIVE INSTRUMENTS PICKER PANEL */}
-          <div className="border border-zinc-200 rounded-2xl p-4 bg-zinc-50 space-y-3">
+          <div className="border border-zinc-200 rounded-none p-4 bg-zinc-50 space-y-3">
             <span className="text-xs font-black text-zinc-700 block uppercase tracking-wider">
               DANH SÁCH DỤNG CỤ TRONG BỘ ({selectedItems.length})
             </span>
             
             {/* Quick entry form */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-end bg-white border border-zinc-200/60 p-3 rounded-xl shadow-xs">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-end bg-white border border-zinc-200/60 p-3 rounded-none shadow-xs">
               <div className="md:col-span-5">
                 <label className="text-[10px] font-bold text-zinc-500 block mb-1">Chọn Dụng Cụ từ danh mục</label>
                 <select
@@ -4964,7 +4964,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                       setSelectedUnit(inst.unit);
                     }
                   }}
-                  className="w-full h-10 border border-zinc-200 rounded-lg px-2.5 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white"
+                  className="w-full h-10 border border-zinc-200 rounded-none px-2.5 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white"
                 >
                   <option value="">-- Chọn dụng cụ đơn lẻ --</option>
                   {Array.from(new Map(masterInstruments.map(inst => [inst.name, inst])).values()).map((inst: any) => (
@@ -4982,7 +4982,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                     value={customInstrumentName}
                     onChange={(e) => setCustomInstrumentName(e.target.value)}
                     placeholder="Ví dụ: Kẹp nội soi"
-                    className="w-full h-10 border border-zinc-200 rounded-lg px-3 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white"
+                    className="w-full h-10 border border-zinc-200 rounded-none px-3 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white"
                   />
                 </div>
               )}
@@ -4994,7 +4994,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   min="1"
                   value={selectedQuantity}
                   onChange={(e) => setSelectedQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-                  className="w-full h-10 border border-zinc-200 rounded-lg px-3 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-tmmc-light"
+                  className="w-full h-10 border border-zinc-200 rounded-none px-3 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-tmmc-light"
                 />
               </div>
 
@@ -5005,7 +5005,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   value={selectedUnit}
                   onChange={(e) => setSelectedUnit(e.target.value)}
                   placeholder="Cái"
-                  className="w-full h-10 border border-zinc-200 rounded-lg px-3 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white"
+                  className="w-full h-10 border border-zinc-200 rounded-none px-3 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-tmmc-light bg-white"
                 />
               </div>
 
@@ -5024,7 +5024,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
             {/* List of currently added tools in the draft */}
             <div className="max-h-[180px] overflow-y-auto space-y-1.5 pr-1 custom-scrollbar">
               {selectedItems.map((item, idx) => (
-                <div key={idx} className="bg-white border border-zinc-200/50 p-2.5 rounded-xl flex items-center justify-between gap-3 text-xs">
+                <div key={idx} className="bg-white border border-zinc-200/50 p-2.5 rounded-none flex items-center justify-between gap-3 text-xs">
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-zinc-800 truncate leading-tight">{item.name}</p>
                     <p className="text-[10px] text-zinc-400 font-bold uppercase">{item.unit}</p>
@@ -5032,7 +5032,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                   <div className="flex items-center gap-2 shrink-0">
                     {/* Quantity control */}
-                    <div className="flex items-center border border-zinc-200 rounded-lg overflow-hidden h-7 bg-zinc-50">
+                    <div className="flex items-center border border-zinc-200 rounded-none overflow-hidden h-7 bg-zinc-50">
                       <button
                         type="button"
                         onClick={() => handleUpdateDraftQuantity(idx, item.quantity - 1)}
@@ -5053,7 +5053,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                     <button
                       type="button"
                       onClick={() => handleRemoveInstrumentFromDraft(idx)}
-                      className="text-rose-500 hover:text-rose-700 p-1.5 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                      className="text-rose-500 hover:text-rose-700 p-1.5 hover:bg-rose-50 rounded-none transition-colors cursor-pointer"
                       title="Xóa dụng cụ này khỏi bộ"
                     >
                       <X className="w-4 h-4" />
@@ -5099,7 +5099,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
         <div className="space-y-4">
           
           {selectedSetForAction && (
-            <div className="bg-slate-50 border border-zinc-200 p-4 rounded-2xl">
+            <div className="bg-slate-50 border border-zinc-200 p-4 rounded-none">
               <span className="text-[10px] font-mono font-bold text-zinc-400 block">{selectedSetForAction.setCode}</span>
               <span className="font-extrabold text-sm text-zinc-900 block leading-tight">{selectedSetForAction.name}</span>
               <span className="text-xs text-zinc-500 mt-1 block">Tuổi thọ vòng lặp: <span className="font-bold">{selectedSetForAction.loopCount}/{selectedSetForAction.maxLoops}</span></span>
@@ -5183,7 +5183,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 
                 <div className="space-y-2 max-h-[250px] overflow-y-auto pr-1 custom-scrollbar">
                   {selectedSetForAction.items.map((item, idx) => (
-                    <div key={idx} className="bg-zinc-50 border border-zinc-200/60 p-3 rounded-xl flex items-center justify-between gap-4">
+                    <div key={idx} className="bg-zinc-50 border border-zinc-200/60 p-3 rounded-none flex items-center justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-bold text-zinc-800 truncate leading-tight">{item.name}</p>
                         <p className="text-[10px] text-zinc-400 font-semibold">Master: {item.quantity} {item.unit}</p>
@@ -5213,7 +5213,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                             nextObj[item.name] = e.target.value;
                             setActionForm({ ...actionForm, damagedItems: nextObj });
                           }}
-                          className="border border-zinc-200 rounded-lg px-2 py-1 text-[10px] w-28 font-medium focus:outline-none focus:border-tmmc-light bg-white"
+                          className="border border-zinc-200 rounded-none px-2 py-1 text-[10px] w-28 font-medium focus:outline-none focus:border-tmmc-light bg-white"
                         />
                       </div>
                     </div>
@@ -5334,7 +5334,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                       }
                     }}
                     className={cn(
-                      "p-3 border rounded-xl flex items-center justify-between cursor-pointer transition-all",
+                      "p-3 border rounded-none flex items-center justify-between cursor-pointer transition-all",
                       isSelected ? "bg-tmmc-light/10 border-tmmc-light/40" : "bg-zinc-50 border-zinc-200 hover:bg-zinc-100"
                     )}
                   >
@@ -5343,7 +5343,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                       <p className="text-[10px] text-zinc-400 font-bold">{set.setCode} • {set.surgeryType}</p>
                     </div>
                     <div className={cn(
-                      "w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0",
+                      "w-5 h-5 rounded-none border flex items-center justify-center transition-colors shrink-0",
                       isSelected ? "bg-tmmc-dark border-indigo-700 text-white" : "bg-white border-zinc-300"
                     )}>
                       {isSelected && <Check className="w-3.5 h-3.5 stroke-[3px]" />}
@@ -5430,7 +5430,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
         size="md"
       >
         <form onSubmit={handleCreateTransaction} className="space-y-4">
-          <div className="bg-zinc-50 border border-zinc-100 p-3 rounded-xl text-xs font-semibold text-zinc-600">
+          <div className="bg-zinc-50 border border-zinc-100 p-3 rounded-none text-xs font-semibold text-zinc-600">
             Trạng thái tồn kho hiện tại: <strong className="text-zinc-900 font-extrabold">{selectedTxInstrument?.availableStock !== undefined ? selectedTxInstrument.availableStock : 15}</strong> {selectedTxInstrument?.unit || 'Cái'}
           </div>
 
@@ -5588,14 +5588,14 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               const diff = currentActual - standardQty;
 
               return (
-                <div key={item.name} className="flex items-center justify-between p-3.5 border border-zinc-100 rounded-2xl bg-zinc-50/20 hover:bg-zinc-50/50 transition-colors">
+                <div key={item.name} className="flex items-center justify-between p-3.5 border border-zinc-100 rounded-none bg-zinc-50/20 hover:bg-zinc-50/50 transition-colors">
                   <div>
                     <h5 className="text-xs font-black text-zinc-850 leading-snug">{item.name}</h5>
                     <span className="text-[10px] text-zinc-400 font-bold block mt-0.5">Tiêu chuẩn bộ: {standardQty} {item.unit || 'Cái'}</span>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center border border-zinc-200 bg-white rounded-xl overflow-hidden shadow-xs h-9">
+                    <div className="flex items-center border border-zinc-200 bg-white rounded-none overflow-hidden shadow-xs h-9">
                       <button
                         type="button"
                         onClick={() => setAuditQuantities({
@@ -5629,15 +5629,15 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
 
                     <div className="w-20 text-right shrink-0">
                       {diff < 0 ? (
-                        <span className="text-[10px] font-black text-red-600 bg-red-50 border border-red-200 px-2 py-1 rounded-lg">
+                        <span className="text-[10px] font-black text-red-600 bg-red-50 border border-red-200 px-2 py-1 rounded-none">
                           Thiếu {Math.abs(diff)} cái
                         </span>
                       ) : diff > 0 ? (
-                        <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-lg">
+                        <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-none">
                           Thừa {diff} cái
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold text-zinc-400 bg-zinc-100 px-2 py-1 rounded-lg">
+                        <span className="text-[10px] font-bold text-zinc-400 bg-zinc-100 px-2 py-1 rounded-none">
                           Đầy đủ
                         </span>
                       )}
@@ -5700,7 +5700,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
             <div className="relative">
               <input
                 type="text"
-                className="w-full h-10 px-3.5 text-xs bg-white border border-zinc-200 rounded-xl focus:border-tmmc-light outline-none font-semibold text-zinc-800"
+                className="w-full h-10 px-3.5 text-xs bg-white border border-zinc-200 rounded-none focus:border-tmmc-light outline-none font-semibold text-zinc-800"
                 placeholder={
                   newPurchaseForm.type === 'Bảo dưỡng' ? "Chọn hoặc nhập dụng cụ cần đem đi bảo dưỡng..." :
                   newPurchaseForm.type === 'Thanh lý' ? "Chọn hoặc nhập dụng cụ cần thanh lý tiêu hủy..." :
@@ -5712,7 +5712,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               />
               <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 <select
-                  className="bg-zinc-100 border-none text-[10px] font-extrabold text-zinc-600 py-1 px-2 rounded-lg cursor-pointer outline-none"
+                  className="bg-zinc-100 border-none text-[10px] font-extrabold text-zinc-600 py-1 px-2 rounded-none cursor-pointer outline-none"
                   onChange={e => {
                     if (e.target.value) {
                       setNewPurchaseForm({ ...newPurchaseForm, instrumentName: e.target.value });
@@ -5763,7 +5763,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               }
             </label>
             <textarea
-              className="w-full min-h-[90px] p-3 text-xs bg-white border border-zinc-200 rounded-xl focus:border-tmmc-light outline-none font-semibold text-zinc-800"
+              className="w-full min-h-[90px] p-3 text-xs bg-white border border-zinc-200 rounded-none focus:border-tmmc-light outline-none font-semibold text-zinc-800"
               placeholder={
                 newPurchaseForm.type === 'Bảo dưỡng' ? "Giải trình lý do bảo dưỡng (Ví dụ: Kéo bị lục khớp nhíp không khít, có vết gỉ ố bề mặt cần đánh bóng...)" :
                 newPurchaseForm.type === 'Thanh lý' ? "Giải trình lý do thanh lý (Ví dụ: Kim tiệt trùng bị nứt mỏi kim loại, mẻ hấp bị rỗ sâu quá giới hạn an toàn kỹ thuật...)" :
@@ -5815,11 +5815,11 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
           <div className="space-y-6">
             {/* Quick Status and Metadata Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-zinc-50 border border-zinc-100 p-4 rounded-2xl">
+              <div className="bg-zinc-50 border border-zinc-100 p-4 rounded-none">
                 <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-1">Mã mẻ hấp</span>
                 <p className="text-sm font-black text-zinc-900 font-mono">{selectedBatchForView.batchCode}</p>
               </div>
-              <div className="bg-zinc-50 border border-zinc-100 p-4 rounded-2xl">
+              <div className="bg-zinc-50 border border-zinc-100 p-4 rounded-none">
                 <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-1">Thời gian vận hành</span>
                 <p className="text-sm font-bold text-zinc-700">
                   {selectedBatchForView.createdAt 
@@ -5827,14 +5827,14 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                     : 'Vừa xong'}
                 </p>
               </div>
-              <div className="bg-zinc-50 border border-zinc-100 p-4 rounded-2xl">
+              <div className="bg-zinc-50 border border-zinc-100 p-4 rounded-none">
                 <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block mb-1">Kỹ thuật viên</span>
                 <p className="text-sm font-bold text-zinc-700">{selectedBatchForView.operatorName}</p>
               </div>
             </div>
 
             {/* Technical Specification details */}
-            <div className="border border-zinc-200 rounded-2xl overflow-hidden">
+            <div className="border border-zinc-200 rounded-none overflow-hidden">
               <div className="bg-zinc-50 border-b border-zinc-200 px-4 py-3">
                 <h5 className="text-[11px] font-black text-zinc-700 uppercase tracking-wider">Thông số kỹ thuật & Kiểm chuẩn</h5>
               </div>
@@ -5858,7 +5858,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   <div>
                     <span className="text-[10px] text-zinc-400 font-bold uppercase block mb-1">Chỉ thị hóa học:</span>
                     <span className={cn(
-                      "text-[10px] font-black uppercase px-2.5 py-1 rounded-lg border",
+                      "text-[10px] font-black uppercase px-2.5 py-1 rounded-none border",
                       selectedBatchForView.chemicalIndicator === 'Đạt' 
                         ? "bg-emerald-50 text-emerald-700 border-emerald-100" 
                         : "bg-rose-50 text-rose-700 border-rose-100"
@@ -5869,7 +5869,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   <div>
                     <span className="text-[10px] text-zinc-400 font-bold uppercase block mb-1">Chỉ thị sinh học:</span>
                     <span className={cn(
-                      "text-[10px] font-black uppercase px-2.5 py-1 rounded-lg border",
+                      "text-[10px] font-black uppercase px-2.5 py-1 rounded-none border",
                       selectedBatchForView.biologicalIndicator === 'Đạt' 
                         ? "bg-emerald-50 text-emerald-700 border-emerald-100" 
                         : "bg-rose-50 text-rose-700 border-rose-100"
@@ -5880,7 +5880,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                   <div>
                     <span className="text-[10px] text-zinc-400 font-bold uppercase block mb-1">Trạng thái mẻ hấp:</span>
                     <span className={cn(
-                      "text-[10px] font-black uppercase px-2.5 py-1 rounded-lg border",
+                      "text-[10px] font-black uppercase px-2.5 py-1 rounded-none border",
                       selectedBatchForView.status === 'completed' 
                         ? "bg-emerald-50 text-emerald-700 border-emerald-100" 
                         : selectedBatchForView.status === 'failed'
@@ -5903,7 +5903,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                 {selectedBatchForView.setIds?.map(setId => {
                   const setObj = sets.find(s => s.id === setId);
                   return (
-                    <div key={setId} className="bg-zinc-50 border border-zinc-200 p-3 rounded-2xl space-y-1.5">
+                    <div key={setId} className="bg-zinc-50 border border-zinc-200 p-3 rounded-none space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="font-extrabold text-xs text-zinc-800">{setObj?.name || 'Bộ dụng cụ'}</span>
                         <Badge variant="default" className="text-[8px] py-0 font-mono bg-zinc-200 text-zinc-700 border-none">{setObj?.setCode || 'SET-CODE'}</Badge>
@@ -5927,7 +5927,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
               </span>
               <div className="space-y-2 max-h-[160px] overflow-y-auto pr-1 custom-scrollbar">
                 {historyLogs.filter(log => log.batchId === selectedBatchForView.batchCode).map(log => (
-                  <div key={log.id} className="text-xs bg-zinc-50/50 border border-zinc-100 p-2.5 rounded-xl space-y-1">
+                  <div key={log.id} className="text-xs bg-zinc-50/50 border border-zinc-100 p-2.5 rounded-none space-y-1">
                     <div className="flex items-center justify-between text-[10px] font-bold text-zinc-400">
                       <span>{log.actionLabel} • {log.operatorName}</span>
                       <span>{log.timestamp ? format(log.timestamp, 'dd/MM/yyyy HH:mm') : ''}</span>
@@ -6069,7 +6069,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                       }
                     }}
                     className={cn(
-                      "p-2.5 border rounded-xl flex items-center justify-between cursor-pointer transition-all",
+                      "p-2.5 border rounded-none flex items-center justify-between cursor-pointer transition-all",
                       isSelected ? "bg-tmmc-light/10 border-tmmc-light/40" : "bg-zinc-50 border-zinc-200 hover:bg-zinc-100"
                     )}
                   >
@@ -6078,7 +6078,7 @@ export const CSSDManagement: React.FC<CSSDManagementProps> = ({ users, departmen
                       <p className="text-[10px] text-zinc-400 font-bold">{set.setCode} • Trạng thái hiện tại: {set.status}</p>
                     </div>
                     <div className={cn(
-                      "w-4 h-4 rounded-md border flex items-center justify-center transition-colors shrink-0",
+                      "w-4 h-4 rounded-none border flex items-center justify-center transition-colors shrink-0",
                       isSelected ? "bg-tmmc-dark border-indigo-700 text-white" : "bg-white border-zinc-300"
                     )}>
                       {isSelected && <Check className="w-3 h-3 stroke-[3px]" />}
