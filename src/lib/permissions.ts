@@ -4,6 +4,7 @@
  */
 
 import { UserProfile, UserRole } from '../types';
+import { isHardcodedOwner } from './ownerAccounts';
 
 export interface PermissionTreeNode {
   id: string; // ID của nút (có thể là key quyền hoặc mã định danh nhóm)
@@ -1758,13 +1759,9 @@ export function checkUserPermission(
   if (!profile) return false;
   
   // Đặc quyền siêu Admin của chủ ví hoặc vai trò owner
-  if (profile.email === 'nguyendinhtri1987@gmail.com' || 
-      profile.email === 'trind@bvtamtrisaigon.com.vn' || 
-      profile.email === '123456@bvtamtrisaigon.com.vn' ||
-      profile.role === 'owner' || 
+  if (profile.role === 'owner' ||
       (profile.roles && profile.roles.includes('owner')) ||
-      profile.uid === 'owner-uid-tri' || 
-      profile.uid === '074e408f-8137-42e7-80b9-f18464987406') {
+      isHardcodedOwner({ email: profile.email, uid: profile.uid })) {
     return true;
   }
 
@@ -1824,10 +1821,8 @@ export function checkUserPermission(
  */
 export function isSuperAdmin(profile: UserProfile | null): boolean {
   if (!profile) return false;
-  return profile.email === 'nguyendinhtri1987@gmail.com' || 
-         profile.uid === 'owner-uid-tri' || 
-         profile.uid === '074e408f-8137-42e7-80b9-f18464987406' || 
-         profile.role === 'owner' || 
+  return isHardcodedOwner({ email: profile.email, uid: profile.uid }) ||
+         profile.role === 'owner' ||
          !!(profile.roles && profile.roles.includes('owner'));
 }
 

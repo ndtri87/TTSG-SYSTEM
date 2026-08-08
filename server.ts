@@ -10,6 +10,38 @@ import PDFDocument from 'pdfkit';
 import nodemailer from 'nodemailer';
 import { GoogleGenAI } from '@google/genai';
 import * as pdfParse from 'pdf-parse';
+import bcrypt from 'bcryptjs';
+import {
+  PRIMARY_OWNER_EMAIL,
+  PRIMARY_OWNER_DISPLAY_NAME,
+  isHardcodedOwnerEmail,
+} from './src/lib/ownerAccounts';
+
+const BCRYPT_ROUNDS = 10;
+
+// Mật khẩu cũ (trước khi có bcrypt) được lưu dạng plaintext. Hash luôn bắt đầu bằng $2a$/$2b$/$2y$.
+function isBcryptHash(value: string | undefined | null): boolean {
+  return typeof value === 'string' && /^\$2[aby]\$/.test(value);
+}
+
+async function hashPassword(plain: string): Promise<string> {
+  return bcrypt.hash(plain, BCRYPT_ROUNDS);
+}
+
+/**
+ * So khớp mật khẩu hỗ trợ cả hash bcrypt (chuẩn mới) lẫn plaintext (dữ liệu cũ chưa migrate).
+ * Trả về { valid, needsRehash } để gọi nơi dùng tự động nâng cấp mật khẩu cũ sang bcrypt.
+ */
+async function verifyPassword(inputPlain: string, storedPassword: string | undefined | null): Promise<{ valid: boolean; needsRehash: boolean }> {
+  if (!storedPassword) return { valid: false, needsRehash: false };
+  if (isBcryptHash(storedPassword)) {
+    const valid = await bcrypt.compare(inputPlain, storedPassword);
+    return { valid, needsRehash: false };
+  }
+  // Legacy plaintext password
+  const valid = storedPassword === inputPlain;
+  return { valid, needsRehash: valid };
+}
 
 // Safely define currentFilename and currentDirname for both ESM (tsx dev) and CJS (esbuild production bundle) environments
 const currentFilename = typeof __filename !== 'undefined' ? __filename : (typeof import.meta !== 'undefined' && import.meta && typeof import.meta.url === 'string' ? fileURLToPath(import.meta.url) : '');
@@ -114,38 +146,35 @@ async function repairAndSyncUserAccounts() {
 
     for (const u of users) {
       if (!u.email) continue;
-      
+
       const emailLower = u.email.toLowerCase();
-      
+
       // Sync Admin / Tri Nguyen super roles and restore passwords if blank/missing
-      if (emailLower === 'trind@bvtamtrisaigon.com.vn' || emailLower === 'trind') {
+      if (emailLower === 'trind@bvtamtrisaigon.com.vn' || emailLower === 'trind' || emailLower === '123456@bvtamtrisaigon.com.vn' || emailLower === '123456') {
         if (!u.password) {
-          u.password = '123456';
+          u.password = await hashPassword('123456');
           updated = true;
         }
         if (u.role !== 'owner') {
           u.role = 'owner';
           updated = true;
         }
-      } else if (emailLower === '123456@bvtamtrisaigon.com.vn' || emailLower === '123456') {
-        if (!u.password) {
-          u.password = '123456';
-          updated = true;
-        }
-        if (u.role !== 'owner') {
-          u.role = 'owner';
-          updated = true;
-        }
-      } else if (emailLower === 'nguyendinhtri1987@gmail.com') {
+      } else if (emailLower === PRIMARY_OWNER_EMAIL) {
         if (u.role !== 'owner') {
           u.role = 'owner';
           updated = true;
         }
       }
+
+      // Nâng cấp mật khẩu cũ (plaintext, lưu từ trước khi hệ thống dùng bcrypt) sang dạng hash an toàn.
+      if (u.password && !isBcryptHash(u.password)) {
+        u.password = await hashPassword(u.password);
+        updated = true;
+      }
     }
 
     if (updated) {
-      console.log('Writing corrected user credentials back to local users.json file...');
+      console.log('Writing corrected user credentials back to local users.json file (bao gồm nâng cấp mật khẩu sang bcrypt)...');
       writeLocalCollection('users', users);
     }
 
@@ -1120,8 +1149,8 @@ app.post('/api/auth/signup', async (req, res) => {
       uid,
       email: formattedEmail,
       displayName,
-      password,
-      role: formattedEmail === 'nguyendinhtri1987@gmail.com' ? 'owner' : (role || 'member'),
+      password: await hashPassword(password),
+      role: isHardcodedOwnerEmail(formattedEmail) ? 'owner' : (role || 'member'),
       departmentId: departmentId || '',
       createdAt: new Date().toISOString()
     };
@@ -1141,14 +1170,14 @@ app.post('/api/auth/signin', async (req, res) => {
     let user = users.find(u => u.email?.toLowerCase() === formattedEmail.toLowerCase());
     
     if (!user) {
-      if (formattedEmail.toLowerCase() === 'nguyendinhtri1987@gmail.com') {
+      if (formattedEmail.toLowerCase() === PRIMARY_OWNER_EMAIL) {
         // Auto-register only the Super Admin on first login to bootstrap the application safely
         const uid = crypto.randomUUID();
         const newUser = {
           uid,
           email: formattedEmail,
-          displayName: 'Nguyễn Đình Trí',
-          password,
+          displayName: PRIMARY_OWNER_DISPLAY_NAME,
+          password: await hashPassword(password),
           role: 'owner',
           createdAt: new Date().toISOString()
         };
@@ -1158,10 +1187,19 @@ app.post('/api/auth/signin', async (req, res) => {
         // Strict error when user is not found
         return res.status(404).json({ error: 'auth/user-not-found' });
       }
-    } else if (user.password !== password) {
-      return res.status(400).json({ error: 'auth/wrong-password' });
+    } else {
+      const { valid, needsRehash } = await verifyPassword(password, user.password);
+      if (!valid) {
+        return res.status(400).json({ error: 'auth/wrong-password' });
+      }
+      if (needsRehash) {
+        // Tự động nâng cấp mật khẩu cũ (plaintext) sang bcrypt ngay khi đăng nhập thành công
+        const upgradedPassword = await hashPassword(password);
+        await updateDbDoc('users', user.uid || user.id, { password: upgradedPassword });
+        user.password = upgradedPassword;
+      }
     }
-    
+
     res.json({ uid: user.uid, email: user.email, displayName: user.displayName, role: user.role });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
@@ -1193,15 +1231,18 @@ app.post('/api/auth/change-password', async (req, res) => {
       return res.status(404).json({ error: 'auth/user-not-found' });
     }
 
-    if (user.password && user.password !== oldPassword) {
-      return res.status(400).json({ error: 'auth/wrong-password' });
+    if (user.password) {
+      const { valid } = await verifyPassword(oldPassword, user.password);
+      if (!valid) {
+        return res.status(400).json({ error: 'auth/wrong-password' });
+      }
     }
 
     const targetId = user.uid || user.id;
     const updatedAt = new Date().toISOString();
-    
+
     await updateDbDoc('users', targetId, {
-      password: newPassword,
+      password: await hashPassword(newPassword),
       passwordChangedAt: updatedAt
     });
 

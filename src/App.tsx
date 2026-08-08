@@ -68,6 +68,7 @@ import { AppNotification, ChatRoom } from './types';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { isSuperAdmin, hasRole } from './lib/permissions';
+import { isHardcodedOwner, resolveOwnerEmail } from './lib/ownerAccounts';
 
 /**
  * ============================================================================
@@ -203,7 +204,7 @@ const MainApp: React.FC = () => {
   const { user, profile, loading, hasPermission } = useDatabase();
   const { showToast } = useToast();
   // Điều kiện kiểm tra quyền Admin/IT Staff hoặc email chủ sở hữu đặc biệt
-  const isITStaffOrOwner = hasRole(profile, 'owner') || hasRole(profile, 'it_staff') || profile?.email === 'nguyendinhtri1987@gmail.com' || profile?.uid === 'owner-uid-tri';
+  const isITStaffOrOwner = hasRole(profile, 'owner') || hasRole(profile, 'it_staff') || isHardcodedOwner({ email: profile?.email, uid: profile?.uid });
   const isPurchasingOnly = hasRole(profile, 'purchasing_only');
   const isAssetsOnly = hasRole(profile, 'assets_only');
   const isCssdOnly = hasRole(profile, 'cssd_only');
@@ -440,17 +441,8 @@ const MainApp: React.FC = () => {
     const unsubscribeUsers = onSnapshot(qUsers, (snapshot) => {
       setUsers(snapshot.docs.map(doc => {
         const data = doc.data() as UserProfile;
-        const emailLower = data.email?.toLowerCase() || '';
-        const role = (
-          data.email === 'nguyendinhtri1987@gmail.com' || 
-          emailLower === 'trind@bvtamtrisaigon.com.vn' || 
-          emailLower === '123456@bvtamtrisaigon.com.vn' ||
-          emailLower === 'trind' ||
-          emailLower === '123456' ||
-          doc.id === 'owner-uid-tri' || 
-          doc.id === '074e408f-8137-42e7-80b9-f18464987406'
-        ) ? 'owner' : (data.role || 'member');
-        const email = (doc.id === 'owner-uid-tri' || doc.id === '074e408f-8137-42e7-80b9-f18464987406') ? 'nguyendinhtri1987@gmail.com' : (data.email || '');
+        const role = isHardcodedOwner({ email: data.email, uid: doc.id }) ? 'owner' : (data.role || 'member');
+        const email = resolveOwnerEmail(doc.id, data.email || '');
         return { id: doc.id, ...data, role, email } as any as UserProfile;
       }));
     }, (error) => {
@@ -543,7 +535,7 @@ const MainApp: React.FC = () => {
 
   // Auto-cleanup for Block A/B duplicates
   useEffect(() => {
-    if ((user?.email === 'nguyendinhtri1987@gmail.com' || user?.uid === 'owner-uid-tri') && !loading && departments.length > 0) {
+    if (isHardcodedOwner({ email: user?.email, uid: user?.uid }) && !loading && departments.length > 0) {
       const blocks = departments.filter(d => d.name.includes('Block A') || d.name.includes('Block B'));
       if (blocks.length > 0) {
         console.log('Automated cleanup: Removing duplicate Block A/B departments');

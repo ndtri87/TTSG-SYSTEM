@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useDatabase as useFirebase } from './FirebaseProvider';
 import { isSuperAdmin, hasRole } from '../lib/permissions';
+import { isHardcodedOwner } from '../lib/ownerAccounts';
 import { motion, AnimatePresence } from 'motion/react';
 import { Button, Badge } from './UI';
 import { cn } from '../lib/utils';
@@ -52,7 +53,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const { profile, logOut, hasPermission } = useFirebase();
 
-  const isITStaffOrOwner = hasRole(profile, 'owner') || hasRole(profile, 'it_staff') || profile?.email === 'nguyendinhtri1987@gmail.com';
+  const isITStaffOrOwner = hasRole(profile, 'owner') || hasRole(profile, 'it_staff') || isHardcodedOwner({ email: profile?.email, uid: profile?.uid });
   const isPurchasingOnly = hasRole(profile, 'purchasing_only');
   const isCssdOnly = hasRole(profile, 'cssd_only');
   const isAdmin = hasRole(profile, 'owner') || isSuperAdmin(profile);

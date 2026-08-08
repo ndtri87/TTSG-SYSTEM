@@ -21,6 +21,7 @@ import { auth, db, handleDbError } from '../lib/db';
 import { UserProfile, UserRole, OperationType } from '../types';
 import { ensureEmail } from '../lib/utils';
 import { DEFAULT_ROLE_PERMISSIONS, RolePermissions, checkUserPermission } from '../lib/permissions';
+import { isHardcodedOwner, resolveOwnerEmail } from '../lib/ownerAccounts';
 
 /**
  * Interface cấu hình kiểu dữ liệu của phiên đăng nhập và định dạng cơ sở dữ liệu (Database / Auth Context Type)
@@ -146,20 +147,10 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         unsubscribeProfile = onSnapshot(profileRef, async (docSnap) => {
           if (docSnap.exists()) {
             const data = docSnap.data();
-            const userEmailLower = user.email?.toLowerCase() || '';
-            
+
             // XỬ LÝ PHÂN QUYỀN ĐẶC BIỆT: Quyền tối cao (Owner) dành cho Admin chính thức và các tài khoản sáng lập
-            const role = (
-              user.email === 'nguyendinhtri1987@gmail.com' || 
-              userEmailLower === 'trind@bvtamtrisaigon.com.vn' || 
-              userEmailLower === '123456@bvtamtrisaigon.com.vn' ||
-              userEmailLower === 'trind' ||
-              userEmailLower === '123456' ||
-              user.uid === 'owner-uid-tri' || 
-              user.uid === '074e408f-8137-42e7-80b9-f18464987406'
-            ) ? 'owner' : (data.role || 'member');
-            
-            const email = user.uid === 'owner-uid-tri' ? 'nguyendinhtri1987@gmail.com' : (data.email || user.email || '');
+            const role = isHardcodedOwner({ email: user.email, uid: user.uid }) ? 'owner' : (data.role || 'member');
+            const email = resolveOwnerEmail(user.uid, data.email || user.email || '');
             setProfile({ uid: docSnap.id, ...data, role, email } as UserProfile);
           } else {
             // Trường hợp tài khoản mới đăng nhập lần đầu mà chưa có Profile lưu trong CSDL
@@ -170,17 +161,8 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             if (!querySnap.empty) {
                // Nếu trùng khớp với một bản ghi người dùng đã được Admin khởi tạo hoặc nhập khẩu (Import) trước đó
                const existingData = querySnap.docs[0].data() as UserProfile;
-               const userEmailLower = user.email?.toLowerCase() || '';
-               const role = (
-                 user.email === 'nguyendinhtri1987@gmail.com' || 
-                 userEmailLower === 'trind@bvtamtrisaigon.com.vn' || 
-                 userEmailLower === '123456@bvtamtrisaigon.com.vn' ||
-                 userEmailLower === 'trind' ||
-                 userEmailLower === '123456' ||
-                 user.uid === 'owner-uid-tri' || 
-                 user.uid === '074e408f-8137-42e7-80b9-f18464987406'
-               ) ? 'owner' : (existingData.role || 'member');
-               const email = user.uid === 'owner-uid-tri' ? 'nguyendinhtri1987@gmail.com' : (existingData.email || user.email || '');
+               const role = isHardcodedOwner({ email: user.email, uid: user.uid }) ? 'owner' : (existingData.role || 'member');
+               const email = resolveOwnerEmail(user.uid, existingData.email || user.email || '');
                
                // Cập nhật UID mới từ Firebase Auth vào bản ghi thông tin người dùng có sẵn
                const updatedProfile = { ...existingData, uid: user.uid, role, email };
@@ -188,23 +170,14 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
                setProfile(updatedProfile);
             } else {
                // CHẶN HOÀN TOÀN: Tài khoản tự ý đăng ký hoặc đăng nhập mà không được Admin tạo trước
-               const userEmailLower = user.email?.toLowerCase() || '';
-               const isHardcodedOwner = (
-                 user.email === 'nguyendinhtri1987@gmail.com' || 
-                 userEmailLower === 'trind@bvtamtrisaigon.com.vn' || 
-                 userEmailLower === '123456@bvtamtrisaigon.com.vn' ||
-                 userEmailLower === 'trind' ||
-                 userEmailLower === '123456' ||
-                 user.uid === 'owner-uid-tri' || 
-                 user.uid === '074e408f-8137-42e7-80b9-f18464987406'
-               );
+               const isOwnerAccount = isHardcodedOwner({ email: user.email, uid: user.uid });
 
-               if (isHardcodedOwner) {
+               if (isOwnerAccount) {
                  // Cho phép khởi tạo tự động duy nhất với các tài khoản Owner cứng sáng lập
                  const newProfile: UserProfile = {
                    uid: user.uid,
                    displayName: user.displayName || 'Quản trị viên',
-                   email: user.uid === 'owner-uid-tri' ? 'nguyendinhtri1987@gmail.com' : (user.email || ''),
+                   email: resolveOwnerEmail(user.uid, user.email || ''),
                    role: 'owner',
                    photoURL: user.photoURL || null
                  };
@@ -251,17 +224,8 @@ export const DatabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
    */
   const signInWithEmail = async (emailOrUsername: string, pass: string) => {
     const formattedEmail = ensureEmail(emailOrUsername);
-    const emailLower = formattedEmail.toLowerCase();
-    
-    // Check if it's one of the hardcoded owners/admin emails:
-    const isHardcodedOwner = 
-      emailLower === 'nguyendinhtri1987@gmail.com' ||
-      emailLower === 'trind@bvtamtrisaigon.com.vn' ||
-      emailLower === '123456@bvtamtrisaigon.com.vn' ||
-      emailLower === 'trind' ||
-      emailLower === '123456';
 
-    if (!isHardcodedOwner) {
+    if (!isHardcodedOwner({ email: formattedEmail })) {
       // Query the 'users' collection to check if the user has been pre-created
       const usersRef = collection(db, 'users');
       const q = query(usersRef, where('email', '==', formattedEmail));

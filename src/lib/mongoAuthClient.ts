@@ -155,30 +155,14 @@ export async function updateProfile(userObj: any, profileUpdates: { displayName?
 }
 
 export async function signInWithPopup(authInstance: any, provider: any) {
-  const email = 'nguyendinhtri1987@gmail.com';
-  const displayName = 'Nguyễn Đình Trí';
-  
-  await fetch('/api/auth/signup', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password: 'admin', displayName })
-  }).catch(() => null);
-
-  const mockUserObj = {
-    uid: 'owner-uid-tri',
-    email,
-    displayName,
-    photoURL: null,
-    emailVerified: true,
-    isAnonymous: false,
-    tenantId: null,
-    providerData: []
+  // Đăng nhập Google SSO CHƯA được triển khai thật (GoogleAuthProvider chỉ là lớp giả lập rỗng).
+  // Trước đây hàm này tự động đăng nhập với quyền Owner tuyệt đối mà KHÔNG xác thực gì cả — đây là
+  // một lỗ hổng bảo mật nghiêm trọng nếu có nơi nào trong UI gọi tới hàm này. Vô hiệu hoá hoàn toàn
+  // để tránh cấp quyền Owner trái phép; hãy dùng đăng nhập Email/Mật khẩu (signInWithEmail) thay thế.
+  throw {
+    code: 'auth/operation-not-supported',
+    message: 'Đăng nhập bằng Google SSO chưa được hỗ trợ trên hệ thống này. Vui lòng đăng nhập bằng Email/Mật khẩu nội bộ.'
   };
-  localStorage.setItem('p_auth_user', JSON.stringify(mockUserObj));
-  createSession(mockUserObj.uid);
-  notifyAuthChange(mockUserObj);
-  if (authInstance) authInstance.currentUser = mockUserObj;
-  return { user: mockUserObj };
 }
 
 export async function signOut(authInstance: any) {
